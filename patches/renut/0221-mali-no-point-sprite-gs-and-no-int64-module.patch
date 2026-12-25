@@ -1,0 +1,31 @@
+Dragon Fury (ported from Dragon-Burst renut/0120 + 0132): skip point_sprite_gs on Mali GPUs (vendor 0x13B5)
+avoiding SIGSEGV inside libGLES_mali.so on point-topology geometry shaders, and do not create the 64-bit
+point_sprite_gs SPIR-V module when PointSpriteUbo() is active (devices without shaderInt64).
+
+diff --git a/app/src/renut_engine/gpu/backend/video.cpp b/app/src/renut_engine/gpu/backend/video.cpp
+--- a/app/src/renut_engine/gpu/backend/video.cpp
++++ b/app/src/renut_engine/gpu/backend/video.cpp
+@@ -395,12 +395,20 @@
+   }
+   s.rectangle_list_gs =
+       CreateHostShader(s.device.get(), RENUT_HOST_SHADER(rectangle_list_gs), "rectangle_list_gs");
+-  s.point_sprite_gs =
+-      CreateHostShader(s.device.get(), RENUT_HOST_SHADER(point_sprite_gs), "point_sprite_gs");
++#if defined(__ANDROID__)
++  if (uint32_t(s.device->getDescription().vendor) == 0x13B5) {
++    RGPU_INFO("Mali: point_sprite_gs disabled (avoids libGLES_mali.so point GS crash; rectangle_list_gs kept)");
++    return;
++  }
++#endif
+   // Dragon Burst: without shaderInt64 (or swordman_renut_point_ubo) the variant reading SharedConstants from set 7.
++  // The 64-bit one is not even created then: its module declares Int64, which the driver does not have.
+   const bool point_ubo = IsVulkan() && PointSpriteUbo();
+   if (point_ubo && !DrawSetsCompact()) {
+     s.point_sprite_gs = s.device->createShader(g_point_sprite_ubo_gs_spirv, sizeof(g_point_sprite_ubo_gs_spirv), "main",
+                                                plume::RenderShaderFormat::SPIRV);
++  } else if (!point_ubo) {
++    s.point_sprite_gs =
++        CreateHostShader(s.device.get(), RENUT_HOST_SHADER(point_sprite_gs), "point_sprite_gs");
+   }
+   if (point_ubo && DrawSetsCompact()) {
+     RGPU_INFO("Point sprites: compact descriptor sets with UBO not implemented yet; drawn as points");

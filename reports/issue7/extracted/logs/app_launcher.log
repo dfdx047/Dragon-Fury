@@ -1,0 +1,130 @@
+2026-12-10 07:55:28.138 I Dragon Fury 0.8.0 started (com.dfdx047.dragonfury)
+2026-12-10 07:55:28.265 I Checking for updates
+2026-12-10 07:55:28.266 I Vulkan driver in use: system
+2026-12-10 07:55:28.270 I Game files: yae3_xenon.xex=MISSING, data_cmn.afs=MISSING, data_eng.afs=MISSING, data_fra.afs=MISSING, data_ger.afs=MISSING, data_ita.afs=MISSING, data_spn.afs=MISSING, data_usi.afs=MISSING, data_yah.afs=MISSING, adx_jpn.afs=MISSING, adx_usa.afs=MISSING, lang_jpn.afs=MISSING, lang_usa.afs=MISSING, opening.sfd=MISSING, Ending00.sfd=MISSING, Ending01.sfd=MISSING
+2026-12-10 07:55:28.276 I Device: INFINIX Infinix X6858 · Android 16 · SoC Mediatek MT6789 · CPU ARMv8.2: ok · RAM 7686 MB (2324 MB / avail)
+2026-12-10 07:55:28.292 I Settings: (1, 75) fps=60 fx=false/false/false rt_direct=true
+2026-12-10 07:55:29.612 I Update check: -
+2026-12-10 07:57:35.995 I Importing the game from content://com.android.externalstorage.documents/document/primary%3Abox360%2FDragon%20Ball%20Z%20-%20Budokai%20HD%20Collection%20(USA).iso
+2026-12-10 07:57:36.002 I Importing file: ISO
+2026-12-10 07:57:36.104 I Importing file: yae3_xenon.xex
+2026-12-10 07:57:36.311 I Importing file: adx_jpn.afs
+2026-12-10 07:57:36.319 I Importing file: adx_usa.afs
+2026-12-10 07:57:36.477 I Importing file: adx_jpn.afs
+2026-12-10 07:57:36.637 I Importing file: adx_usa.afs
+2026-12-10 07:57:36.645 I Importing file: adx_jpn.afs
+2026-12-10 07:57:36.883 I Importing file: adx_usa.afs
+2026-12-10 07:57:37.127 I Importing file: adx_jpn.afs
+2026-12-10 07:57:37.131 I Importing file: adx_usa.afs
+2026-12-10 07:57:37.409 I Importing file: adx_jpn.afs
+2026-12-10 07:57:37.432 I Importing file: adx_usa.afs
+2026-12-10 07:57:37.604 I Importing file: adx_jpn.afs
+2026-12-10 07:57:37.617 I Importing file: adx_usa.afs
+2026-12-10 07:57:37.779 I Importing file: adx_jpn.afs
+2026-12-10 07:57:37.804 I Importing file: adx_usa.afs
+2026-12-10 07:57:37.972 I Importing file: adx_jpn.afs
+2026-12-10 07:57:37.987 I Importing file: adx_usa.afs
+2026-12-10 07:57:38.154 I Importing file: adx_jpn.afs
+2026-12-10 07:57:38.172 I Importing file: adx_usa.afs
+2026-12-10 07:57:38.334 I Importing file: adx_jpn.afs
+2026-12-10 07:57:38.347 I Importing file: adx_usa.afs
+2026-12-10 07:57:38.499 I Importing file: adx_jpn.afs
+2026-12-10 07:57:38.510 I Importing file: adx_usa.afs
+2026-12-10 07:57:38.672 I Importing file: adx_jpn.afs
+2026-12-10 07:57:38.681 I Importing file: adx_usa.afs
+2026-12-10 07:57:38.850 I Importing file: adx_jpn.afs
+2026-12-10 07:57:38.855 I Importing file: adx_usa.afs
+2026-12-10 07:57:39.024 I Importing file: adx_jpn.afs
+2026-12-10 07:57:39.189 I Importing file: adx_usa.afs
+2026-12-10 07:57:39.191 I Importing file: adx_jpn.afs
+2026-12-10 07:57:39.353 I Importing file: adx_usa.afs
+2026-12-10 07:57:39.364 I Importing file: adx_jpn.afs
+2026-12-10 07:57:39.520 I Importing file: adx_usa.afs
+2026-12-10 07:57:39.536 I Importing file: adx_jpn.afs
+2026-12-10 07:57:39.701 I Importing file: adx_usa.afs
+2026-12-10 07:57:39.718 I Importing file: adx_jpn.afs
+2026-12-10 07:57:39.872 I Importing file: adx_usa.afs
+2026-12-10 07:57:39.897 I Importing file: adx_jpn.afs
+2026-12-10 07:57:39.926 I Importing file: adx_usa.afs
+2026-12-10 07:57:40.064 I Importing file: adx_jpn.afs
+2026-12-10 07:57:40.111 I Importing file: data_cmn.afs
+2026-12-10 07:57:40.184 I Importing file: adx_jpn.afs
+2026-12-10 07:57:40.275 I Importing file: data_cmn.afs
+2026-12-10 07:57:40.372 I Importing file: Ending01.sfd
+2026-12-10 07:57:40.440 I Importing file: data_cmn.afs
+2026-12-10 07:57:40.542 I Importing file: Ending01.sfd
+2026-12-10 07:57:40.618 I Importing file: data_cmn.afs
+2026-12-10 07:57:40.718 I Importing file: Ending01.sfd
+2026-12-10 07:57:40.801 I Importing file: data_cmn.afs
+2026-12-10 07:57:40.889 I Importing file: Ending01.sfd
+2026-12-10 07:57:40.968 I Importing file: data_cmn.afs
+2026-12-10 07:57:41.057 I Importing file: Ending01.sfd
+2026-12-10 07:57:41.142 I Importing file: data_cmn.afs
+2026-12-10 07:57:41.256 I Importing file: Ending00.sfd
+2026-12-10 07:57:41.317 I Importing file: data_cmn.afs
+2026-12-10 07:57:41.430 I Importing file: Ending00.sfd
+2026-12-10 07:57:41.442 I Importing file: data_cmn.afs
+2026-12-10 07:57:41.536 I Importing file: Ending00.sfd
+2026-12-10 07:57:41.638 I Importing file: opening.sfd
+2026-12-10 07:57:41.737 I Importing file: data_spn.afs
+2026-12-10 07:57:41.817 I Importing file: opening.sfd
+2026-12-10 07:57:41.895 I Importing file: data_spn.afs
+2026-12-10 07:57:42.057 I Importing file: data_fra.afs
+2026-12-10 07:57:42.087 I Importing file: data_usi.afs
+2026-12-10 07:57:42.224 I Importing file: data_fra.afs
+2026-12-10 07:57:42.239 I Importing file: data_usi.afs
+2026-12-10 07:57:42.339 I Importing file: lang_jpn.afs
+2026-12-10 07:57:42.347 I Importing file: lang_usa.afs
+2026-12-10 07:57:42.362 I Importing file: 
+2026-12-10 07:57:42.408 I Importing file: yae1_xenon.xex
+2026-12-10 07:57:42.584 I Importing file: data_sp.afs
+2026-12-10 07:57:42.585 I Importing file: adx_us.afs
+2026-12-10 07:57:42.743 I Importing file: data_sp.afs
+2026-12-10 07:57:42.903 I Importing file: adx_us.afs
+2026-12-10 07:57:42.914 I Importing file: data_sp.afs
+2026-12-10 07:57:43.067 I Importing file: adx_us.afs
+2026-12-10 07:57:43.082 I Importing file: data_sp.afs
+2026-12-10 07:57:43.245 I Importing file: adx_us.afs
+2026-12-10 07:57:43.260 I Importing file: data_sp.afs
+2026-12-10 07:57:43.418 I Importing file: adx_us.afs
+2026-12-10 07:57:43.443 I Importing file: data_sp.afs
+2026-12-10 07:57:43.596 I Importing file: adx_us.afs
+2026-12-10 07:57:43.633 I Importing file: data_sp.afs
+2026-12-10 07:57:43.772 I Importing file: adx_us.afs
+2026-12-10 07:57:43.812 I Importing file: data_sp.afs
+2026-12-10 07:57:43.947 I Importing file: adx_us.afs
+2026-12-10 07:57:43.956 I Importing file: data_sp.afs
+2026-12-10 07:57:44.109 I Importing file: adx_us.afs
+2026-12-10 07:57:44.143 I Importing file: data_us.afs
+2026-12-10 07:57:44.271 I Importing file: adx_us.afs
+2026-12-10 07:57:44.307 I Importing file: data_us.afs
+2026-12-10 07:57:44.441 I Importing file: adx_us.afs
+2026-12-10 07:57:44.481 I Importing file: data_us.afs
+2026-12-10 07:57:44.624 I Importing file: adx_us.afs
+2026-12-10 07:57:44.659 I Importing file: data_us.afs
+2026-12-10 07:57:44.793 I Importing file: adx_us.afs
+2026-12-10 07:57:44.833 I Importing file: data_us.afs
+2026-12-10 07:57:44.964 I Importing file: adx_us.afs
+2026-12-10 07:57:45.002 I Importing file: data_us.afs
+2026-12-10 07:57:45.137 I Importing file: adx_us.afs
+2026-12-10 07:57:45.183 I Importing file: data_us.afs
+2026-12-10 07:57:45.291 I Importing file: adx_us.afs
+2026-12-10 07:57:45.349 I Importing file: data_us.afs
+2026-12-10 07:57:45.487 I Importing file: data_fr.afs
+2026-12-10 07:57:45.498 I Importing file: data_us.afs
+2026-12-10 07:57:45.641 I Importing file: data_fr.afs
+2026-12-10 07:57:46.443 I Importing file: 
+2026-12-10 07:57:46.461 I Importing file: yae3_xenon.xex
+2026-12-10 07:57:46.537 I Importing file: libgame
+2026-12-10 07:57:46.647 I Importing file: yae1_xenon.xex
+2026-12-10 07:57:46.734 I Importing file: libgame
+2026-12-10 07:57:46.799 I Import finished in 10 s
+2026-12-10 07:58:12.308 I Starting the game · (1, 75) fps=60 fx=false/false/false driver=system
+2026-12-10 07:58:58.221 E The GPU crashed during the game (VK_ERROR_DEVICE_LOST), driver: system
+2026-12-10 07:58:58.223 E Error shown: The game closed with an error — The graphics driver stopped working (system driver): the GPU crashed or hung (VK_ERROR_DEVICE_LOST). This usually comes from the driver, not the game. In the Drivers tab, try the system driver or another Turnip version (or the Turnip compatibility option). If it keeps happening, save the log and send it on Discord. | VK_ERROR_DEVICE_LOST
+Renut: o driver nao tem vertexPipelineStoresAndAtomics (memexport nos vertex shaders sem garantia)
+dbz3 launcher: no system UI font found; using the default font
+SDL GameControllerDB: file 'gamecontrollerdb.txt' does not exist.
+dbz3 formas: sin fuente de texto: la capsula unica no tendra nombre
+Vulkan device lost: the GPU faulted or hung executing an earlier frame; nothing is drawn from here on (plume's messages are in the stderr log)
+Renut: GPU perdida (o Vulkan perdeu o dispositivo (sonda do Renut)): o jogo fecha

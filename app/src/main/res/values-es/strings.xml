@@ -563,4 +563,27 @@
     <string name="msg_ps2_ok">%1$s copiada. Ábrela en HUB → Gateway.</string>
     <string name="msg_ps2_failed">No se pudo copiar la ISO: %1$s</string>
     <string name="aspect_wide">Widescreen</string>
+    <string name="perf_preset_title">Perfil de rendimiento</string>
+    <string name="perf_preset_sub">Perfiles rápidos para aliviar GPUs de entrada o priorizar nitidez.</string>
+    <string name="perf_preset_pick">Perfil</string>
+    <string name="perf_preset_minimum">Mínimo (360p · 30 FPS · efectos apagados)</string>
+    <string name="perf_preset_light">Ligero (540p · 60 FPS · SGSR · efectos apagados)</string>
+    <string name="perf_preset_balanced">Equilibrado (720p · 60 FPS · SGSR)</string>
+    <string name="perf_preset_high">Alto (900p · 60 FPS · SGSR HQ)</string>
+    <string name="perf_preset_ultra">Ultra (1080p · 60 FPS · SGSR HQ)</string>
+    <string name="perf_zerofg_title">ZeroFG (Generación de Cuadros)</string>
+    <string name="perf_zerofg_sub">Generación de cuadros por flujo óptico (v1.3.0) en Renut. Duplica la fluidez (60 → 120 FPS en pantallas 120 Hz, o 30 → 60 FPS forzado).</string>
+    <string name="perf_zerofg_fast">Rápido</string>
+    <string name="perf_zerofg_quality">Calidad</string>
+    <string name="perf_zerofg_renut_only">ZeroFG requiere el renderizador nativo Renut.</string>
+    <string name="perf_zerofg_height">Resolución de flujo ZeroFG</string>
+    <string name="perf_zerofg_height_sub">Altura máxima usada para el flujo óptico. Menor ahorra GPU en 1080p+.</string>
+    <string name="perf_zerofg_force">Forzar ZeroFG</string>
+    <string name="perf_zerofg_force_sub">Permite activar ZeroFG incluso en pantallas de 60 Hz (ej. 30 → 60 FPS).</string>
+    <string name="perf_zerofg_60hz_hint">Pantalla detectada a %1$d Hz. Activa Forzar ZeroFG para usar 30 → 60 FPS.</string>
+    <string name="perf_fp16">Shaders FP16 (Renut)</string>
+    <string name="perf_fp16_sub">Usa media precisión en pixel shaders para reducir carga de GPU y calor.</string>
+    <string name="filter_sgsr_fast">Snapdragon SGSR (Rápido)</string>
+    <string name="filter_sgsr_hq">Snapdragon SGSR (Calidad)</string>
+    <string name="settings_sgsr_sharpness">Nitidez de SGSR</string>
 </resources>

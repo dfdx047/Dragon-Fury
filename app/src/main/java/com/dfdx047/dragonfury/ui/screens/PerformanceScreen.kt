@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BlurOn
 import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import com.dfdx047.dragonfury.R
 import com.dfdx047.dragonfury.data.DisplayRates
 import com.dfdx047.dragonfury.data.Game
 import com.dfdx047.dragonfury.data.GameConfig
+import com.dfdx047.dragonfury.data.GpuPreset
 import com.dfdx047.dragonfury.data.ScreenFit
 import com.dfdx047.dragonfury.ui.LauncherViewModel
 import com.dfdx047.dragonfury.ui.components.Level
@@ -34,13 +36,16 @@ import com.dfdx047.dragonfury.ui.components.StatusLine
 import kotlin.math.roundToInt
 
 /**
- * Aba Desempenho: tudo o que pesa na GPU (FPS, resolucao interna, efeitos do jogo,
- * filtros de imagem, proporcao). As otimizacoes internas do renderizador estao na Depuracao. Tudo vai para o
- * dbz3_user.toml (GameConfig), lido pelo jogo no arranque.
+ * Aba Desempenho: presets rapidos de GPU, renderizador, FPS, ZeroFG v1.3.0, resolucao interna
+ * (incluindo 900p e 1080p no Renut), proporcao (16:9 / Esticar / Ultrawide), efeitos do jogo e
+ * filtros de escala (Bilinear / CAS / FSR 1 / SGSR / SGSR HQ).
  */
 @Composable
 fun PerformanceScreen(vm: LauncherViewModel) {
     val c = vm.config
+    val context = LocalContext.current
+    val maxHz = remember { DisplayRates.maxRefreshHz(context) }
+    val has120 = maxHz >= DisplayRates.MIN_120_HZ
 
     Column(
         Modifier
@@ -49,9 +54,29 @@ fun PerformanceScreen(vm: LauncherViewModel) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        // ----------------------------------------------------- presets rapidos
+        SectionCard(
+            stringResource(R.string.perf_preset_title),
+            Icons.Filled.Tune,
+            subtitle = stringResource(R.string.perf_preset_sub),
+        ) {
+            val activePreset = c.matchingQuickPreset()
+            SettingDropdown(
+                title = stringResource(R.string.perf_preset_pick),
+                options = listOf(
+                    GpuPreset.MINIMUM to stringResource(R.string.perf_preset_minimum),
+                    GpuPreset.LIGHT to stringResource(R.string.perf_preset_light),
+                    GpuPreset.BALANCED to stringResource(R.string.perf_preset_balanced),
+                    GpuPreset.HIGH to stringResource(R.string.perf_preset_high),
+                    GpuPreset.ULTRA to stringResource(R.string.perf_preset_ultra),
+                ),
+                selected = activePreset ?: GpuPreset.BALANCED,
+                onSelect = { preset -> vm.updateConfig { it.withQuickPreset(preset) } },
+            )
+        }
+
         // ------------------------------------------------------------ desempenho
         SectionCard(stringResource(R.string.settings_performance), Icons.Filled.Speed) {
-            // Renderizador (30/10, decisao do dono): Auto = o Renut em todas as GPUs; o Xenia so por escolha do jogador.
             SettingSegmented(
                 title = stringResource(R.string.perf_renderer),
                 subtitle = stringResource(R.string.perf_renderer_sub),
@@ -63,14 +88,9 @@ fun PerformanceScreen(vm: LauncherViewModel) {
                 selected = c.renderer,
                 onSelect = { v -> vm.updateConfig { it.copy(renderer = v) } },
             )
-            // 30 grava dbz3_frame_cap = 30 e dbz3_frameskip = 1; 120 (interpolado, patch 0057) grava
-            // dbz3_frame_interpolation e a tela passa a 120 Hz. As opcoes de 120 so aparecem em
-            // telas de 110 Hz ou mais (DisplayRates).
-            val context = LocalContext.current
-            val maxHz = remember { DisplayRates.maxRefreshHz(context) }
-            val has120 = maxHz >= DisplayRates.MIN_120_HZ
+
             val fps = when {
-                c.frameInterp && has120 -> 120
+                !c.useRenut && c.frameInterp && has120 -> 120
                 c.frameCap == 30 -> 30
                 else -> 60
             }
@@ -80,7 +100,7 @@ fun PerformanceScreen(vm: LauncherViewModel) {
                 options = buildList {
                     add(30 to "30 FPS")
                     add(60 to "60 FPS")
-                    if (has120) add(120 to stringResource(R.string.perf_fps_120_interp))
+                    if (has120 && !c.useRenut) add(120 to stringResource(R.string.perf_fps_120_interp))
                 },
                 selected = fps,
                 onSelect = { v ->
@@ -93,17 +113,71 @@ fun PerformanceScreen(vm: LauncherViewModel) {
                     }
                 },
             )
-            // Resolucao: a altura em que o jogo e desenhado. 360p/540p (abaixo de 1x, patch 0055), 720p x 1-3 e,
-            // so no Renut, 1080p (escala 3/2 do render_scale.h).
+
+            // ZeroFG v1.3.0 (Renut Frame Generation — todas as opcoes expostas)
+            HorizontalDivider()
+            if (c.useRenut) {
+                SettingSegmented(
+                    title = stringResource(R.string.perf_zerofg_title),
+                    subtitle = stringResource(R.string.perf_zerofg_sub),
+                    options = listOf(
+                        "off" to stringResource(R.string.off),
+                        "reallyzero" to stringResource(R.string.perf_zerofg_fast),
+                        "zero" to stringResource(R.string.perf_zerofg_quality),
+                    ),
+                    selected = c.zeroFgMode,
+                    onSelect = { v ->
+                        vm.updateConfig {
+                            it.copy(
+                                zeroFgMode = v,
+                                frameInterp = if (v != "off") false else it.frameInterp,
+                            )
+                        }
+                    },
+                )
+            } else {
+                StatusLine(stringResource(R.string.perf_zerofg_renut_only), Level.INFO)
+            }
+            if (c.zeroFgOn) {
+                SettingDropdown(
+                    title = stringResource(R.string.perf_zerofg_height),
+                    subtitle = stringResource(R.string.perf_zerofg_height_sub),
+                    options = listOf(
+                        540 to "540p",
+                        720 to "720p",
+                        900 to "900p",
+                        1080 to "1080p",
+                    ),
+                    selected = c.zeroFgMaxHeight,
+                    onSelect = { h -> vm.updateConfig { it.copy(zeroFgMaxHeight = h) } },
+                )
+                SettingSwitch(
+                    stringResource(R.string.perf_zerofg_force),
+                    stringResource(R.string.perf_zerofg_force_sub),
+                    checked = c.zeroFgForce,
+                ) { on -> vm.updateConfig { it.copy(zeroFgForce = on) } }
+                if (!has120 && !c.zeroFgForce) {
+                    StatusLine(stringResource(R.string.perf_zerofg_60hz_hint, maxHz.roundToInt()), Level.INFO)
+                }
+            }
+
+            HorizontalDivider()
+            // Resolucao interna: Tela, 360p, 540p, 720p, 900p (Renut), 1080p (Renut), 1440p, 2160p.
             SettingDropdown(
                 title = stringResource(R.string.settings_resolution),
                 subtitle = stringResource(R.string.perf_resolution_sub),
                 options = buildList {
-                    add((1 to GameConfig.SCREEN_PERCENT) to stringResource(R.string.perf_resolution_screen,
-                        if (c.useRenut) ScreenFit.renutHeight(c.letterbox && !c.wideOn) else ScreenFit.xeniaPercent(c.letterbox) * 720 / 100))
+                    add(
+                        (1 to GameConfig.SCREEN_PERCENT) to stringResource(
+                            R.string.perf_resolution_screen,
+                            if (c.useRenut) ScreenFit.renutHeight(c.letterbox && !c.wideOn)
+                            else ScreenFit.xeniaPercent(c.letterbox) * 720 / 100,
+                        ),
+                    )
                     add((1 to 50) to "360p")
                     add((1 to 75) to "540p")
                     add((1 to 100) to "720p")
+                    if (c.useRenut) add((1 to GameConfig.PERCENT_900) to "900p")
                     if (c.useRenut) add((1 to GameConfig.PERCENT_1080) to "1080p")
                     add((2 to 100) to "1440p")
                     add((3 to 100) to "2160p")
@@ -117,8 +191,6 @@ fun PerformanceScreen(vm: LauncherViewModel) {
 
         // ------------------------------------------------------------------ tela
         SectionCard(stringResource(R.string.perf_display_title), Icons.Filled.PhotoSizeSelectLarge) {
-            // Proporcao: Original (16:9 com barras) ou Esticar. O ultrawide e um interruptor a parte (0.8), para
-            // combinar com qualquer resolucao (720p + ultrawide fica leve).
             SettingSegmented(
                 title = stringResource(R.string.settings_aspect),
                 subtitle = stringResource(R.string.perf_aspect_sub),
@@ -159,19 +231,42 @@ fun PerformanceScreen(vm: LauncherViewModel) {
                 checked = c.fxFxaa,
                 enabled = c.rtDirect || c.useRenut,
             ) { on -> vm.updateConfig { it.copy(fxFxaa = on) } }
+            if (c.useRenut) {
+                SettingSwitch(
+                    stringResource(R.string.perf_fp16),
+                    stringResource(R.string.perf_fp16_sub),
+                    checked = c.renutPsFp16,
+                ) { on -> vm.updateConfig { it.copy(renutPsFp16 = on) } }
+            }
             if (!c.rtDirect && !c.useRenut) StatusLine(stringResource(R.string.fx_needs_rt_direct), Level.WARN)
         }
 
         // ---------------------------------------------------------------- imagem
         SectionCard(stringResource(R.string.settings_image), Icons.Filled.Wallpaper) {
-            SettingSegmented(
+            SettingDropdown(
                 title = stringResource(R.string.settings_filter),
                 subtitle = stringResource(R.string.settings_filter_sub),
-                options = listOf("bilinear" to "Bilinear", "cas" to "AMD CAS", "fsr" to "AMD FSR 1"),
-                selected = c.presentEffect,
+                options = buildList {
+                    add("bilinear" to "Bilinear")
+                    add("cas" to "AMD CAS")
+                    add("fsr" to "AMD FSR 1")
+                    if (c.useRenut) {
+                        add("sgsr" to stringResource(R.string.filter_sgsr_fast))
+                        add("sgsr_hq" to stringResource(R.string.filter_sgsr_hq))
+                    }
+                },
+                selected = c.effectivePresentEffect,
                 onSelect = { v -> vm.updateConfig { it.copy(presentEffect = v) } },
             )
-            if (c.presentEffect == "fsr") {
+            if (c.effectivePresentEffect in GameConfig.SGSR_EFFECTS) {
+                SettingSlider(
+                    title = stringResource(R.string.settings_sgsr_sharpness),
+                    value = c.sgsrSharpness.toFloat(),
+                    range = 0f..2f,
+                    label = { v -> "${(v * 100).roundToInt()}%" },
+                ) { v -> vm.updateConfig { it.copy(sgsrSharpness = v.toDouble().coerceIn(0.0, 2.0)) } }
+            }
+            if (c.effectivePresentEffect == "fsr") {
                 if (!c.useRenut) {
                     SettingDropdown(
                         title = stringResource(R.string.settings_fsr_mode),
@@ -194,7 +289,7 @@ fun PerformanceScreen(vm: LauncherViewModel) {
                     label = { v -> "${(v / 2f * 100).roundToInt()}%" },
                 ) { v -> vm.updateConfig { it.copy(fsrSharpness = (2.0 - v).coerceIn(0.0, 2.0)) } }
             }
-            if (c.presentEffect == "cas") {
+            if (c.effectivePresentEffect == "cas") {
                 SettingSlider(
                     title = stringResource(R.string.settings_cas_sharpness),
                     value = c.casSharpness.toFloat(),
@@ -202,7 +297,6 @@ fun PerformanceScreen(vm: LauncherViewModel) {
                     label = { v -> "${(v * 100).roundToInt()}%" },
                 ) { v -> vm.updateConfig { it.copy(casSharpness = v.toDouble()) } }
             }
-            // Opcoes exclusivas do presenter/GPU do Xenia (no Renut nao tem efeito).
             if (!c.useRenut) {
                 HorizontalDivider()
                 SettingDropdown(
@@ -241,6 +335,5 @@ fun PerformanceScreen(vm: LauncherViewModel) {
                 ) { v -> vm.updateConfig { it.copy(rimLight = v.toDouble()) } }
             }
         }
-
     }
 }

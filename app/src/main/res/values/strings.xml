@@ -564,4 +564,27 @@
     <string name="msg_ps2_ok">%1$s copied. Open it in HUB → Gateway.</string>
     <string name="msg_ps2_failed">Could not copy the ISO: %1$s</string>
     <string name="aspect_wide">Widescreen</string>
+    <string name="perf_preset_title">Performance preset</string>
+    <string name="perf_preset_sub">Quick profiles to reduce GPU load on entry-level chips or push higher sharpness.</string>
+    <string name="perf_preset_pick">Profile</string>
+    <string name="perf_preset_minimum">Minimum (360p · 30 FPS · effects off)</string>
+    <string name="perf_preset_light">Light (540p · 60 FPS · SGSR · effects off)</string>
+    <string name="perf_preset_balanced">Balanced (720p · 60 FPS · SGSR)</string>
+    <string name="perf_preset_high">High (900p · 60 FPS · SGSR HQ)</string>
+    <string name="perf_preset_ultra">Ultra (1080p · 60 FPS · SGSR HQ)</string>
+    <string name="perf_zerofg_title">ZeroFG Frame Generation</string>
+    <string name="perf_zerofg_sub">Optical-flow frame generation (v1.3.0) in Renut. Doubles perceived smoothness (60 → 120 FPS on 120 Hz screens, or 30 → 60 FPS when forced).</string>
+    <string name="perf_zerofg_fast">Fast</string>
+    <string name="perf_zerofg_quality">Quality</string>
+    <string name="perf_zerofg_renut_only">ZeroFG requires the native Renut renderer.</string>
+    <string name="perf_zerofg_height">ZeroFG flow resolution</string>
+    <string name="perf_zerofg_height_sub">Max internal height used for optical flow. Lower saves GPU time on 1080p+.</string>
+    <string name="perf_zerofg_force">Force ZeroFG</string>
+    <string name="perf_zerofg_force_sub">Allows ZeroFG even on 60 Hz panels (e.g. 30 → 60 FPS).</string>
+    <string name="perf_zerofg_60hz_hint">Detected screen max is %1$d Hz. Enable Force ZeroFG to test 30 → 60 FPS.</string>
+    <string name="perf_fp16">FP16 pixel shaders (Renut)</string>
+    <string name="perf_fp16_sub">Uses half-precision math in fragment shaders to cut GPU load and heat.</string>
+    <string name="filter_sgsr_fast">Snapdragon SGSR (Fast)</string>
+    <string name="filter_sgsr_hq">Snapdragon SGSR (Quality)</string>
+    <string name="settings_sgsr_sharpness">SGSR sharpness</string>
 </resources>

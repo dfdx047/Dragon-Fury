@@ -1,0 +1,185 @@
+[2026-12-10 07:58:13.002] [info] [core] [t31595] dbz3: phase 'OnPreSetup' at 0 ms since start
+[2026-12-10 07:58:13.009] [info] [core] [t31595] dbz3: user settings loaded from /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/dbz3_user.toml
+[2026-12-10 07:58:13.009] [info] [core] [t31595] dbz3: LoadUserSettings done
+[2026-12-10 07:58:13.011] [info] [core] [t31595] dbz3: texture packs detected in '/storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/mods': 0 -> ''
+[2026-12-10 07:58:13.011] [info] [core] [t31595] dbz3: applied user settings -> present_effect=bilinear internal_scale=1x lang=English backend=vulkan preset=manual
+[2026-12-10 07:58:13.012] [info] [core] [t31595] dbz3: ApplyUserSettingsToSdk done
+[2026-12-10 07:58:13.012] [info] [core] [t31595] Renut: driver Vulkan do sistema
+[2026-12-10 07:58:13.015] [info] [core] [t31595] Renut: o driver nao tem texturas BC; descomprimidas no upload (swordman_renut_bc_decode = auto)
+[2026-12-10 07:58:13.015] [warning] [core] [t31595] Renut: o driver nao tem vertexPipelineStoresAndAtomics (memexport nos vertex shaders sem garantia)
+[2026-12-10 07:58:13.015] [info] [core] [t31595] Renut: D24_UNORM_S8_UINT ligado automaticamente (Mali)
+[2026-12-10 07:58:13.015] [info] [core] [t31595] Renut: limites maxBoundDescriptorSets 7 maxPerStageDescriptorUpdateAfterBindSampledImages 8388608 maxDescriptorSetUpdateAfterBindSampledImages 8388608 maxPerStageUpdateAfterBindResources 8388608 maxDescriptorSetUpdateAfterBindUniformBuffersDynamic 32 maxPushConstantsSize 256
+[2026-12-10 07:58:13.016] [info] [core] [t31595] Renut: Mali-G57 MC2 (Vulkan 1.3), geometryShader sim
+[2026-12-10 07:58:13.017] [info] [core] [t31595] graphics: Renut (Direct3D nativo do mgr-nx-deko, plume/Vulkan), sem PM4 nem EDRAM
+[2026-12-10 07:58:13.020] [info] [core] [t31595] dbz3: window focused
+[2026-12-10 07:58:14.600] [info] [core] [t31595] dbz3: quick settings menu ready (F1 / none)
+[2026-12-10 07:58:14.608] [warning] [core] [t31595] dbz3 launcher: no system UI font found; using the default font
+[2026-12-10 07:58:14.609] [info] [core] [t31595] dbz3: phase 'OnCreateDialogs' at 1606 ms since start
+[2026-12-10 07:58:14.610] [info] [core] [t31595] [renut] banjo_renut_exact_streams true; banjo_renut_keep_gpu_written true; banjo_renut_memory_policy false
+[2026-12-10 07:58:14.611] [info] [core] [t31595] [renut] pipeline cache /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/cache/renut_pipelines.bin (banjo_renut_pipeline_cache), key "renut|layout 7|spirv 108401 449862|entries 108"
+[2026-12-10 07:58:14.634] [info] [core] [t31595] [renut] pipeline robustness (banjo_gpu_robustness_off): off for the game's pipelines (VK_EXT_pipeline_robustness)
+[2026-12-10 07:58:14.634] [info] [renut_gpu] [t31595] Renderer: Vulkan on Mali-G57 MC2
+[2026-12-10 07:58:14.642] [info] [renut_gpu] [t31595] Swapchain: 3 images
+[2026-12-10 07:58:14.658] [info] [renut_gpu] [t31595] Draw layout: compact descriptor sets (7 bound at most)
+[2026-12-10 07:58:15.165] [info] [renut_gpu] [t31595] BC textures: decoded on the GPU (compute) (device BC formats: no, swordman_renut_bc_decode = auto)
+[2026-12-10 07:58:15.166] [info] [sys] [t31595] Guest memory arena mapped: virtual base 0x0000000100000000, physical base 0x0000000200000000
+[2026-12-10 07:58:15.172] [info] [sys] [t31595] dbz3 startup: memory at 6 ms
+[2026-12-10 07:58:15.172] [info] [sys] [t31595] dbz3 startup: input at 6 ms
+[2026-12-10 07:58:15.175] [info] [sys] [t31595] dbz3 startup: kernel at 8 ms
+[2026-12-10 07:58:15.273] [info] [sys] [t31595] dbz3 startup: audio at 107 ms
+[2026-12-10 07:58:15.274] [info] [sys] [t31595] dbz3 startup: vfs at 107 ms
+[2026-12-10 07:58:15.274] [info] [sys] [t31595] dbz3 startup: gpu at 107 ms
+[2026-12-10 07:58:15.278] [info] [core] [t31595] Function table initialized for module: code=82080000-8230EC00, image=82000000-826D0000
+[2026-12-10 07:58:15.286] [warning] [core] [t31761] SDL GameControllerDB: file 'gamecontrollerdb.txt' does not exist.
+[2026-12-10 07:58:15.287] [info] [core] [t31761] SDL input driver initialized successfully
+[2026-12-10 07:58:15.322] [info] [core] [t31595] dbz3: phase 'OnPostSetup' at 2319 ms since start
+[2026-12-10 07:58:15.322] [info] [core] [t31595] OnPostSetup - Runtime initialized, graphics system should be ready
+[2026-12-10 07:58:15.322] [info] [core] [t31595] dbz3: applied runtime settings -> internal_scale=1x vsync=true msaa=false aniso=5 hd_tex=0x fsr_quality=nativeaa fsr_sharpness=0.2 cas_sharpness=0 fxaa=none dither=false aspect=keep async_shaders=false occ_queries=true mnk_sens=1 audio_gain=1 mute=false mute_unfocused=true dim_unfocused=true host_present=true vrr=false cap=0
+[2026-12-10 07:58:15.322] [info] [core] [t31595] dbz3 datos: 0 ficheros cargados de /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/res/datos
+[2026-12-10 07:58:15.322] [info] [core] [t31595] dbz3: entorno os=? dbz3=? rexgpu-xenos=? rexruntime=1.4.5.1 amd_fidelityfx_dx12.dll=?
+[2026-12-10 07:58:15.322] [info] [core] [t31595] dbz3: skip_launcher set, booting directly
+[2026-12-10 07:58:15.349] [info] [core] [t31595] dbz3: phase 'OnPreLaunchModule' at 2347 ms since start
+[2026-12-10 07:58:15.349] [info] [core] [t31595] OnPreLaunchModule - about to launch guest thread
+[2026-12-10 07:58:15.349] [info] [core] [t31595] ResolveBootSource: /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/DBZ3/default.xex is missing - hunting for the real executable
+[2026-12-10 07:58:15.350] [info] [core] [t31595] FindGameExecutable: searching /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/DBZ3
+[2026-12-10 07:58:15.350] [info] [core] [t31595] FindGameExecutable: found yae3_xenon.xex (US/NA Budokai 3) at /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/DBZ3/yae3_xenon.xex -> data root /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/DBZ3
+[2026-12-10 07:58:15.350] [info] [core] [t31595] ResolveBootSource: /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/DBZ3/yae3_xenon.xex (US/NA Budokai 3) staged at /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/user_data/dbz3/xex_cache/default.xex; game data root /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/DBZ3
+[2026-12-10 07:58:15.350] [info] [core] [t31595] RemountGameDrive: MOUNTED /storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/DBZ3 at \Device\Harddisk0\Partition1
+[2026-12-10 07:58:15.350] [info] [core] [t31595] ApplyRegionMount: dbz3_region='us'
+[2026-12-10 07:58:15.351] [info] [core] [t31595] ApplyRegionMount: no override, using default us
+[2026-12-10 07:58:15.351] [info] [core] [t31595] dbz3: phase 'OnPostLaunchModule' at 2349 ms since start
+[2026-12-10 07:58:15.351] [info] [core] [t31595] OnPostLaunchModule - guest thread created and resumed
+[2026-12-10 07:58:15.351] [info] [core] [t31595] dbz3 roster: imagen US/NA
+[2026-12-10 07:58:15.353] [warning] [core] [t31595] dbz3 formas: sin fuente de texto: la capsula unica no tendra nombre
+[2026-12-10 07:58:15.353] [info] [core] [t31595] dbz3 escenarios: nombres (idioma 1): 0 World Tournament Stage, 1 Hyperbolic Time Chamber, 2 Archipelago, 3 Urban Area, 4 Mountains, 5 Plains, 6 Grandpa Gohan's House, 7 Planet Namek, 8 Cell Ring, 9 Supreme Kai's World, 10 Inside Buu, 11 Archipelago, 12 Urban Area, 13 Mountains, 14 Planet Namek, 15 Supreme Kai's World, 16 Red Ribbon Base
+[2026-12-10 07:58:15.354] [info] [renut_gpu] [t31771] Budokai 3 HD (yae3_xenon.xex), XDK 21119: all 26 guest interface guards match
+[2026-12-10 07:58:15.354] [info] [renut_gpu] [t31771] Renderer record arena: 8 MiB of guest physical memory
+[2026-12-10 07:58:15.358] [info] [renut_gpu] [t31771] Guest D3D device (type 1) created at 0x40101b00
+[2026-12-10 07:58:15.358] [info] [renut_gpu] [t31771] Render thread started
+[2026-12-10 07:58:15.360] [info] [core] [t31774] Renut: thread de render nos núcleos 6,7
+[2026-12-10 07:58:15.561] [info] [apu] [t31771] audio endpoint 'System audio playback device': 6 ch, 48000 Hz, format 0x8120; submitting 2 ch
+[2026-12-10 07:58:15.631] [info] [renut_gpu] [t31774] Render resolution 960x540 (0.75x)
+[2026-12-10 07:58:15.632] [info] [core] [t31771] SDL OnControllerDeviceAdded: "Dragon Fury Touch", JoystickType(1), GameControllerType(1), VendorID(0x1209), ProductID(0xDF03)
+[2026-12-10 07:58:15.633] [info] [core] [t31771] SDL OnControllerDeviceAdded: connection order 0, device 1.
+[2026-12-10 07:58:15.633] [info] [renut_gpu] [t31774] [mgr-surface] 40108AF0: colour 1280x720 info 14000500 colour 00000000 format 18280186 host 20 generation 1
+[2026-12-10 07:58:15.633] [info] [renut_gpu] [t31774] Depth target 40108F10: 1280x720 x1 samples, 24-bit unorm depth with stencil (banjo_deko3d_depth24)
+[2026-12-10 07:58:15.634] [info] [renut_gpu] [t31774] [mgr-surface] 40108F10: depth 1280x720 info 14000500 colour 00000530 format 2D200196 host 76 generation 2
+[2026-12-10 07:58:15.637] [info] [core] [t31771] Renut: render a 75% dos 1280x720 (540p)
+[2026-12-10 07:58:15.637] [info] [core] [t31771] Renut: thread principal do jogo nos núcleos 6,7
+[2026-12-10 07:58:15.637] [info] [renut_gpu] [t31771] [df-swap] front 40107CC0 (1280x720) scaler 401051DC: source 0,0-0,0 out 0x0 filter 00000000
+[2026-12-10 07:58:15.681] [info] [core] [t31774] Renut: FXAA desligado: entrada 40108A70 (resolve com limpeza do mesmo alvo) aprendida
+[2026-12-10 07:58:15.681] [info] [renut_gpu] [t31774] [df-sampler] slot 2: fetch dword0 8A000002 address 1 1 1 filter 2 2 border 1
+[2026-12-10 07:58:15.700] [info] [renut_gpu] [t31774] sa2-nx: the game's display gamma ramp at scan-out (sa2_renut_gamma_ramp): [0] 0, [64] 270, [128] 546, [255] 1023 of 1023 (red)
+[2026-12-10 07:58:15.718] [info] [core] [t31774] Renut: FXAA desligado: entrada 40108C80 (resolve com limpeza do mesmo alvo) aprendida
+[2026-12-10 07:58:15.729] [info] [core] [t31132] dbz3: tela a 60.00 Hz
+[2026-12-10 07:58:16.468] [info] [core] [t31778] dbz3 ui: 22 de 22 piezas y 38 caras sacadas del juego (/storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/DBZ3/us)
+[2026-12-10 07:58:16.689] [info] [renut_gpu] [t31774] [df-sampler] slot 3: fetch dword0 01004802 address 3 3 1 filter 2 2 border 1
+[2026-12-10 07:58:16.721] [info] [renut_gpu] [t31774] [df-sampler] slot 4: fetch dword0 01004802 address 3 3 1 filter 2 2 border 1
+[2026-12-10 07:58:17.136] [info] [apu] [t31771] audio endpoint 'System audio playback device': 2 ch, 48000 Hz, format 0x8120; submitting 2 ch
+[2026-12-10 07:58:17.284] [info] [renut_gpu] [t31774] [df-sampler] slot 5: fetch dword0 01000002 address 1 1 1 filter 2 2 border 1
+[2026-12-10 07:58:17.322] [info] [fs] [t31789] dbz3: video abierto: guest=us\opening.sfd host=/storage/emulated/0/Android/data/com.dfdx047.dragonfury/files/DBZ3/us/opening.sfd (73 MB)
+[2026-12-10 07:58:17.418] [info] [renut_gpu] [t31774] [df-sampler] slot 6: fetch dword0 04000002 address 1 1 1 filter 1 1 border 1
+[2026-12-10 07:58:21.480] [info] [renut_gpu] [t31774] [df-sampler] slot 7: fetch dword0 02004802 address 3 3 1 filter 2 2 border 1
+[2026-12-10 07:58:21.553] [info] [renut_gpu] [t31774] [df-sampler] slot 8: fetch dword0 02004802 address 3 3 1 filter 2 2 border 1
+[2026-12-10 07:58:25.653] [info] [core] [t31771] [renut] game thread, 10.0 s: 589 frames, 4.49 ms a frame from Swap to Swap (most 127.04 ms), 12.52 ms a frame paced; 8 frames late (sa2_renut_vblank_pacing)
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] game thread waits: 0.00 ms a frame at Swap (render thread), 2.71 ms a frame in BlockOnFence (1.0 a frame)
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] device snapshots (sa2_renut_snapshot_deltas): 8070 draws, 1334 bytes kept a draw on average (the whole device is 13088); 3.0 chunks and 2.9 constant groups a delta; 590 whole copies (the frames' first draws); 0 Begin*Vertices draws as whole copies
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] 10.0 s: 589 game frames (58.80 fps), render thread busy 2.08 ms a frame (589 frames), GPU 10.83 ms a frame (609 frames); 7482 draws, SharedConstants reused by 1313 (banjo_renut_shared_dedupe); cached streams: 0 checks of 0.0 MB (0 of them, 0.0 MB, of a copy already checked in the frame; 0 answered by the interval memo, 0.0 MB not read again; 2378 kicks, 905 fence queries), 0 stale caught (banjo_renut_exact_streams), 0 found stale late; 0 textures released under the reserve (banjo_renut_memory_policy); specialised bools: 0 draws, 0 of them on the generic pipeline while theirs was built, 0 pipelines built (banjo_gpu_bool_spec); tessellation: 0 grid vertices for 0 corners (banjo_gpu_tess_grid)
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] presented: game_fps=58.80 presented_fps=58.80 (589 shown, 0 of them generated)
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] passes: 2.3 por frame, 0.3 partidos (o mesmo framebuffer reaberto logo a seguir), 2.0 abertos com loadOp CLEAR (3.0 anexos que nao se leem da memoria)
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] passes partidos por: barreira 0.3, setFramebuffer 0.0, copias 0.0 / 0.0 / 0.0 / 0.0, fim da lista 0.0 (por frame)
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] texturas: 417 uploads no intervalo, 77.8 mil blocos BC descomprimidos no bc_decode_cs
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] record worker (banjo_renut_record_worker): 611 lists through it, 0 direct; 99194 commands in 610 chunks (609 wakes); worker playing 426.4 ms; the render thread waited 542.7 ms in 610 drains
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] draw kinds: 0 depth-only (0 of them without alpha test or alpha to coverage, with a pixel shader; 0 drawn without it, banjo_gpu_depth_only), 0 writing nothing, 0 writing part of a target's channels
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] depth resolve words: 0 binds through the resolve's own texture (banjo_gpu_depth_words_view), 0 with the copy (made only when resolved since); 0 binds of a depth resolve's float target; 0 colour resolves drawn (banjo_deko3d_draw_resolves); resolves of an unchanged source not done again (banjo_renut_resolve_skip): 0 colour, 0 depth; depth resolves without their words (banjo_renut_depth_words_lazy): 0, words written late 0, read stale 0
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] pushed constants (banjo_deko3d_push_constants): 0 draws, 0.0 KB of float constants and 0.0 KB of shared constants pushed
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [latency] no frame presented; late input: no delay
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] upload ring: 0.0 MB cleaned (render-thread proposal 23); ranges cleaned by the cleaner thread 0, by the render thread 0; command lists submitted at a kick 0 (banjo_deko3d_kick_submit)
+[2026-12-10 07:58:25.654] [info] [core] [t31771] [renut] depth hand-over (banjo_deko3d_depth_handover): 0 resolves not drawn, 0 binds of a target's image, 0 images taken at a whole clear; 0 drawn after all (0 from a taken image); 0 lost
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] game thread, 10.0 s: 600 frames, 4.69 ms a frame from Swap to Swap (most 25.99 ms), 12.00 ms a frame paced; 1 frames late (sa2_renut_vblank_pacing)
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] game thread waits: 0.00 ms a frame at Swap (render thread), 2.40 ms a frame in BlockOnFence (1.0 a frame)
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] device snapshots (sa2_renut_snapshot_deltas): 36231 draws, 561 bytes kept a draw on average (the whole device is 13088); 2.0 chunks and 3.0 constant groups a delta; 600 whole copies (the frames' first draws); 0 Begin*Vertices draws as whole copies
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] 10.0 s: 600 game frames (59.90 fps), render thread busy 6.24 ms a frame (600 frames), GPU 13.48 ms a frame (600 frames); 35631 draws, SharedConstants reused by 8615 (banjo_renut_shared_dedupe); cached streams: 0 checks of 0.0 MB (0 of them, 0.0 MB, of a copy already checked in the frame; 0 answered by the interval memo, 0.0 MB not read again; 2400 kicks, 603 fence queries), 0 stale caught (banjo_renut_exact_streams), 0 found stale late; 0 textures released under the reserve (banjo_renut_memory_policy); specialised bools: 0 draws, 0 of them on the generic pipeline while theirs was built, 0 pipelines built (banjo_gpu_bool_spec); tessellation: 0 grid vertices for 0 corners (banjo_gpu_tess_grid)
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] presented: game_fps=59.90 presented_fps=59.90 (600 shown, 0 of them generated)
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] passes: 2.0 por frame, 0.0 partidos (o mesmo framebuffer reaberto logo a seguir), 2.0 abertos com loadOp CLEAR (3.0 anexos que nao se leem da memoria)
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] passes partidos por: barreira 0.0, setFramebuffer 0.0, copias 0.0 / 0.0 / 0.0 / 0.0, fim da lista 0.0 (por frame)
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] texturas: 24 uploads no intervalo, 5.5 mil blocos BC descomprimidos no bc_decode_cs
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] record worker (banjo_renut_record_worker): 600 lists through it, 0 direct; 182110 commands in 601 chunks (601 wakes); worker playing 385.8 ms; the render thread waited 485.0 ms in 600 drains
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] draw kinds: 0 depth-only (0 of them without alpha test or alpha to coverage, with a pixel shader; 0 drawn without it, banjo_gpu_depth_only), 0 writing nothing, 0 writing part of a target's channels
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] depth resolve words: 0 binds through the resolve's own texture (banjo_gpu_depth_words_view), 0 with the copy (made only when resolved since); 0 binds of a depth resolve's float target; 0 colour resolves drawn (banjo_deko3d_draw_resolves); resolves of an unchanged source not done again (banjo_renut_resolve_skip): 0 colour, 0 depth; depth resolves without their words (banjo_renut_depth_words_lazy): 0, words written late 0, read stale 0
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] pushed constants (banjo_deko3d_push_constants): 0 draws, 0.0 KB of float constants and 0.0 KB of shared constants pushed
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [latency] no frame presented; late input: no delay
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] upload ring: 0.0 MB cleaned (render-thread proposal 23); ranges cleaned by the cleaner thread 0, by the render thread 0; command lists submitted at a kick 0 (banjo_deko3d_kick_submit)
+[2026-12-10 07:58:35.670] [info] [core] [t31771] [renut] depth hand-over (banjo_deko3d_depth_handover): 0 resolves not drawn, 0 binds of a target's image, 0 images taken at a whole clear; 0 drawn after all (0 from a taken image); 0 lost
+[2026-12-10 07:58:36.494] [info] [core] [t31771] dbz3 hub: menu principal estado 2 (filas 6, cursor 0)
+[2026-12-10 07:58:36.494] [info] [renut_gpu] [t31774] [df-sampler] slot 9: fetch dword0 01000002 address 1 1 1 filter 2 2 border 1
+[2026-12-10 07:58:36.542] [info] [renut_gpu] [t31774] [df-sampler] slot 10: fetch dword0 04000002 address 1 1 1 filter 2 2 border 1
+[2026-12-10 07:58:36.543] [info] [renut_gpu] [t31774] [df-sampler] slot 11: fetch dword0 00800002 address 1 1 1 filter 2 2 border 1
+[2026-12-10 07:58:37.132] [info] [core] [t31771] dbz3 menu: fila real del menu principal 0
+[2026-12-10 07:58:37.132] [info] [core] [t31771] dbz3 hub: menu principal estado 3 (filas 6, cursor 0)
+[2026-12-10 07:58:38.498] [info] [core] [t31771] dbz3 hub: menu principal estado 5 (filas 6, cursor 3)
+[2026-12-10 07:58:42.918] [info] [renut_gpu] [t31774] [df-sampler] slot 12: fetch dword0 00804802 address 3 3 1 filter 2 2 border 1
+[2026-12-10 07:58:44.456] [info] [renut_gpu] [t31774] [df-sampler] slot 13: fetch dword0 01004802 address 3 3 1 filter 1 1 border 1
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] game thread, 10.0 s: 452 frames, 10.49 ms a frame from Swap to Swap (most 2324.30 ms), 11.63 ms a frame paced; 11 frames late (sa2_renut_vblank_pacing)
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] game thread waits: 0.00 ms a frame at Swap (render thread), 8.00 ms a frame in BlockOnFence (1.0 a frame)
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] device snapshots (sa2_renut_snapshot_deltas): 22221 draws, 582 bytes kept a draw on average (the whole device is 13088); 1.6 chunks and 3.0 constant groups a delta; 452 whole copies (the frames' first draws); 0 Begin*Vertices draws as whole copies
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] 10.0 s: 452 game frames (45.20 fps), render thread busy 8.89 ms a frame (452 frames), GPU 13.50 ms a frame (452 frames); 21674 draws, SharedConstants reused by 8858 (banjo_renut_shared_dedupe); cached streams: 430 checks of 1.7 MB (0 of them, 0.0 MB, of a copy already checked in the frame; 0 answered by the interval memo, 0.0 MB not read again; 1807 kicks, 533 fence queries), 0 stale caught (banjo_renut_exact_streams), 0 found stale late; 0 textures released under the reserve (banjo_renut_memory_policy); specialised bools: 0 draws, 0 of them on the generic pipeline while theirs was built, 0 pipelines built (banjo_gpu_bool_spec); tessellation: 0 grid vertices for 0 corners (banjo_gpu_tess_grid)
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] presented: game_fps=45.20 presented_fps=45.20 (452 shown, 0 of them generated)
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] passes: 2.2 por frame, 0.2 partidos (o mesmo framebuffer reaberto logo a seguir), 2.0 abertos com loadOp CLEAR (3.0 anexos que nao se leem da memoria)
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] passes partidos por: barreira 0.2, setFramebuffer 0.0, copias 0.0 / 0.0 / 0.0 / 0.0, fim da lista 0.0 (por frame)
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] texturas: 82 uploads no intervalo, 54.0 mil blocos BC descomprimidos no bc_decode_cs
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] record worker (banjo_renut_record_worker): 452 lists through it, 0 direct; 123613 commands in 457 chunks (456 wakes); worker playing 400.3 ms; the render thread waited 468.2 ms in 452 drains
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] draw kinds: 0 depth-only (0 of them without alpha test or alpha to coverage, with a pixel shader; 0 drawn without it, banjo_gpu_depth_only), 0 writing nothing, 294 writing part of a target's channels
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] depth resolve words: 0 binds through the resolve's own texture (banjo_gpu_depth_words_view), 0 with the copy (made only when resolved since); 0 binds of a depth resolve's float target; 0 colour resolves drawn (banjo_deko3d_draw_resolves); resolves of an unchanged source not done again (banjo_renut_resolve_skip): 0 colour, 0 depth; depth resolves without their words (banjo_renut_depth_words_lazy): 0, words written late 0, read stale 0
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] pushed constants (banjo_deko3d_push_constants): 0 draws, 0.0 KB of float constants and 0.0 KB of shared constants pushed
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [latency] no frame presented; late input: no delay
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] upload ring: 0.0 MB cleaned (render-thread proposal 23); ranges cleaned by the cleaner thread 0, by the render thread 0; command lists submitted at a kick 0 (banjo_deko3d_kick_submit)
+[2026-12-10 07:58:45.670] [info] [core] [t31771] [renut] depth hand-over (banjo_deko3d_depth_handover): 0 resolves not drawn, 0 binds of a target's image, 0 images taken at a whole clear; 0 drawn after all (0 from a taken image); 0 lost
+[2026-12-10 07:58:45.702] [info] [renut_gpu] [t31774] Memory: process 265 MB private, 861 MB resident; GPU used/budget (local 205/6205 MB, shared 0/0 MB)
+[2026-12-10 07:58:45.702] [info] [renut_gpu] [t31774] Memory: GPU: 2 render targets 4 MB (x0.75 scale), 54 textures 36 MB (of which 3 resolve targets 6 MB), memexport 8 MB
+[2026-12-10 07:58:45.702] [info] [renut_gpu] [t31774] Memory: host: upload rings 64 MB, stream cache 0 MB in a 64 MB pool (55 streams, 20 index ranges), memexport readback 0 MB, command buffers 0 MB in 0 (0 live) + 0 MB in 0 spare, shader cache 0 MB, pipelines 25 built + 0 prebuilt unused (of 0 listed, 0 waiting for their shaders)
+[2026-12-10 07:58:52.672] [info] [renut_gpu] [t31774] [df-sampler] slot 14: fetch dword0 10004802 address 3 3 1 filter 2 2 border 1
+[2026-12-10 07:58:53.777] [info] [renut_gpu] [t31774] [df-sampler] slot 15: fetch dword0 02004802 address 3 3 1 filter 2 2 border 1
+[2026-12-10 07:58:53.777] [info] [renut_gpu] [t31774] [df-sampler] slot 16: fetch dword0 02004802 address 3 3 1 filter 1 1 border 1
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] game thread, 10.0 s: 578 frames, 7.69 ms a frame from Swap to Swap (most 194.82 ms), 9.63 ms a frame paced; 15 frames late (sa2_renut_vblank_pacing)
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] game thread waits: 0.00 ms a frame at Swap (render thread), 3.32 ms a frame in BlockOnFence (1.0 a frame)
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] device snapshots (sa2_renut_snapshot_deltas): 87148 draws, 493 bytes kept a draw on average (the whole device is 13088); 1.7 chunks and 4.2 constant groups a delta; 578 whole copies (the frames' first draws); 0 Begin*Vertices draws as whole copies
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] 10.0 s: 578 game frames (57.73 fps), render thread busy 6.29 ms a frame (578 frames), GPU 12.89 ms a frame (578 frames); 86665 draws, SharedConstants reused by 24958 (banjo_renut_shared_dedupe); cached streams: 50674 checks of 185.2 MB (0 of them, 0.0 MB, of a copy already checked in the frame; 16874 answered by the interval memo, 88.1 MB not read again; 2313 kicks, 1551 fence queries), 0 stale caught (banjo_renut_exact_streams), 0 found stale late; 0 textures released under the reserve (banjo_renut_memory_policy); specialised bools: 0 draws, 0 of them on the generic pipeline while theirs was built, 0 pipelines built (banjo_gpu_bool_spec); tessellation: 0 grid vertices for 0 corners (banjo_gpu_tess_grid)
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] presented: game_fps=57.73 presented_fps=57.73 (578 shown, 0 of them generated)
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] passes: 2.1 por frame, 0.1 partidos (o mesmo framebuffer reaberto logo a seguir), 2.0 abertos com loadOp CLEAR (3.0 anexos que nao se leem da memoria)
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] passes partidos por: barreira 0.1, setFramebuffer 0.0, copias 0.0 / 0.0 / 0.0 / 0.0, fim da lista 0.0 (por frame)
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] texturas: 139 uploads no intervalo, 36.9 mil blocos BC descomprimidos no bc_decode_cs
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] record worker (banjo_renut_record_worker): 578 lists through it, 0 direct; 416978 commands in 1494 chunks (1485 wakes); worker playing 995.3 ms; the render thread waited 513.1 ms in 578 drains
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] draw kinds: 0 depth-only (0 of them without alpha test or alpha to coverage, with a pixel shader; 0 drawn without it, banjo_gpu_depth_only), 0 writing nothing, 38954 writing part of a target's channels
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] depth resolve words: 0 binds through the resolve's own texture (banjo_gpu_depth_words_view), 0 with the copy (made only when resolved since); 0 binds of a depth resolve's float target; 0 colour resolves drawn (banjo_deko3d_draw_resolves); resolves of an unchanged source not done again (banjo_renut_resolve_skip): 0 colour, 0 depth; depth resolves without their words (banjo_renut_depth_words_lazy): 0, words written late 0, read stale 0
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] pushed constants (banjo_deko3d_push_constants): 0 draws, 0.0 KB of float constants and 0.0 KB of shared constants pushed
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [latency] no frame presented; late input: no delay
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] upload ring: 0.0 MB cleaned (render-thread proposal 23); ranges cleaned by the cleaner thread 0, by the render thread 0; command lists submitted at a kick 0 (banjo_deko3d_kick_submit)
+[2026-12-10 07:58:55.682] [info] [core] [t31771] [renut] depth hand-over (banjo_deko3d_depth_handover): 0 resolves not drawn, 0 binds of a target's image, 0 images taken at a whole clear; 0 drawn after all (0 from a taken image); 0 lost
+[2026-12-10 07:58:57.388] [info] [core] [t31771] dbz3 tag: empieza un combate
+[2026-12-10 07:58:57.397] [info] [core] [t31771] dbz3: anchor tabla 4E0215E0: 1 8 17 18 42 4 43 5 35 13 37 15 44 7 38 16 34 12 9 31 39 30 0 0 19 25 22 24 23 21 20 
+[2026-12-10 07:58:57.397] [info] [core] [t31771] dbz3: anchor tabla 4E00EEE0: 1 8 26 27 50 4 51 5 44 22 46 24 52 7 47 25 43 21 18 40 54 39 0 0 28 38 31 32 37 30 29 
+[2026-12-10 07:58:57.414] [info] [renut_gpu] [t31774] [df-sampler] slot 17: fetch dword0 01004002 address 1 3 1 filter 2 2 border 1
+[2026-12-10 07:58:57.429] [info] [renut_gpu] [t31774] [df-sampler] slot 18: fetch dword0 02004002 address 1 3 1 filter 2 2 border 1
+[2026-12-10 07:58:57.449] [info] [renut_gpu] [t31774] [mgr-surface] 40139CE0: colour 512x512 info 08000230 colour 00000000 format 18280186 host 20 generation 3
+[2026-12-10 07:58:57.804] [info] [renut_gpu] [t31774] [mgr-surface] 40108F80: colour 1280x720 info 14000500 colour 00000530 format 1A200186 host 20 generation 4
+[2026-12-10 07:58:57.855] [info] [renut_gpu] [t31774] [df-depth] colour 40108F80 over depth 40108F10, resolve 40108E90: handed 0 held 0
+[2026-12-10 07:58:57.860] [info] [renut_gpu] [t31774] [df-depth] depth 40108F10 restored from depth resolve 40108E90 (1280x720, drawn)
+[2026-12-10 07:58:57.861] [info] [renut_gpu] [t31774] [mgr-surface] 4045D9C0: colour 320x180 info 05000140 colour 00000514 format 1A200186 host 20 generation 5
+[2026-12-10 07:58:57.862] [info] [renut_gpu] [t31774] Depth target 40460760: 320x180 x1 samples, 24-bit unorm depth with stencil (banjo_deko3d_depth24)
+[2026-12-10 07:58:57.862] [info] [renut_gpu] [t31774] [mgr-surface] 40460760: depth 320x180 info 05000140 colour 00000514 format 2D200196 host 76 generation 6
+[2026-12-10 07:58:57.862] [info] [renut_gpu] [t31774] [mgr-surface] 40505C70: colour 320x180 info 05000140 colour 00000000 format 18280186 host 20 generation 7
+[2026-12-10 07:58:57.863] [info] [renut_gpu] [t31774] [mgr-surface] 40454DE0: colour 160x90 info 028000A0 colour 00000000 format 18280186 host 20 generation 8
+[2026-12-10 07:58:57.863] [info] [renut_gpu] [t31774] [mgr-surface] 40452DC0: colour 80x45 info 01800050 colour 00000000 format 18280186 host 20 generation 9
+[2026-12-10 07:58:57.864] [info] [renut_gpu] [t31774] [df-depth] colour 40108F80 over depth 40108F10, resolve 40108E90: handed 0 held 0
+[2026-12-10 07:58:57.864] [info] [renut_gpu] [t31774] [df-depth] depth 40108F10 restored from depth resolve 40108E90 (1280x720, drawn)
+[2026-12-10 07:58:57.869] [info] [renut_gpu] [t31774] [df-sampler] slot 19: fetch dword0 00804802 address 3 3 1 filter 2 2 border 1
+[2026-12-10 07:58:57.869] [info] [renut_gpu] [t31774] [df-sampler] slot 20: fetch dword0 00804802 address 3 3 1 filter 2 2 border 1
+[2026-12-10 07:58:57.870] [info] [renut_gpu] [t31774] [df-sampler] slot 21: fetch dword0 00800002 address 1 1 1 filter 2 2 border 1
+[2026-12-10 07:58:57.920] [info] [renut_gpu] [t31774] [df-depth] colour 40108F80 over depth 40108F10, resolve 40108E90: handed 0 held 0
+[2026-12-10 07:58:57.920] [info] [renut_gpu] [t31774] [df-depth] depth 40108F10 restored from depth resolve 40108E90 (1280x720, drawn)
+[2026-12-10 07:58:57.922] [info] [renut_gpu] [t31774] [df-depth] colour 40108F80 over depth 40108F10, resolve 40108E90: handed 0 held 0
+[2026-12-10 07:58:57.922] [info] [renut_gpu] [t31774] [df-depth] depth 40108F10 restored from depth resolve 40108E90 (1280x720, drawn)
+[2026-12-10 07:58:57.928] [info] [renut_gpu] [t31774] [df-depth] colour 4045D9C0 over depth 40460760: no depth resolve sampled (size) t0 type 2 page 1E130
+[2026-12-10 07:58:57.930] [error] [renut_gpu] [t31774] Vulkan device lost: the GPU faulted or hung executing an earlier frame; nothing is drawn from here on (plume's messages are in the stderr log)
+[2026-12-10 07:58:57.930] [error] [core] [t31774] Renut: GPU perdida (o Vulkan perdeu o dispositivo (sonda do Renut)): o jogo fecha

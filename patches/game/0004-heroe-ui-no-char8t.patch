@@ -1,0 +1,13 @@
+Dragon Fury: avoid std::u8string under -fno-char8_t in src/heroe_ui.cpp.
+
+--- a/src/heroe_ui.cpp
++++ b/src/heroe_ui.cpp
+@@ -1939,7 +1939,7 @@
+   g_codigo_clave = clave;
+   g_receta_aviso = T::T("Procesando código…", "Processing code…");
+   const std::string pedido = args + " --peticion " + clave;
+-  GenerarCon(clave, fs::path(std::u8string(pedido.begin(), pedido.end())).wstring() + L" --salida \"" + Vistas().wstring() + L"\"",
++  GenerarCon(clave, fs::path(pedido).wstring() + L" --salida \"" + Vistas().wstring() + L"\"",
+              Vistas() / (clave + ".json"), "recetas.py");
+ }
+ 

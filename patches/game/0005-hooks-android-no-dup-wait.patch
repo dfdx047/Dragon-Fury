@@ -1,0 +1,15 @@
+--- a/src/hooks.cpp	2026-12-25 14:23:36.064363757 +0000
++++ b/src/hooks.cpp	2026-12-25 14:46:28.717573584 +0000
+@@ -75,6 +75,7 @@
+     REX_CALL_INDIRECT_FUNC(handler);
+ }
+ 
++#if !defined(__ANDROID__)
+ // Espera del bucle principal (sub_82231110, EU sub_8222F8C0; unico llamador que
+ // la usa, medido en solLAT2). Cada espera gira como el original los primeros
+ // dbz3_espera_giro_us y solo despues duerme dbz3_espera_dormir_us por vuelta:
+@@ -136,3 +137,4 @@
+         m = Medida{};
+     }
+ }
++#endif  // !defined(__ANDROID__)

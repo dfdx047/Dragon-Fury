@@ -1,0 +1,121 @@
+Dragon Fury (upstream v1.5.7.2 offline SDK updates):
+- include/rex/dbz3_build.h: bump runtime build stamp to 1.5.7
+- include/rex/ui/immediate_drawer.h: add ImmediateDraw::additive for PS2 Gateway additive effects (iw_gs.h)
+- src/filesystem/afs.cpp: add OverrideIndex (fast AFS mod scan) and dbz3_afs_saltar_fuentes
+
+--- a/include/rex/dbz3_build.h
++++ b/include/rex/dbz3_build.h
+@@ -19,4 +19,4 @@
+ 
+ #pragma once
+ 
+-#define DBZ3_RUNTIME_BUILD "1.4.5.1"
++#define DBZ3_RUNTIME_BUILD "1.5.7"
+--- a/include/rex/ui/immediate_drawer.h
++++ b/include/rex/ui/immediate_drawer.h
+@@ -89,6 +89,9 @@
+   float scissor_top = 0.0f;
+   float scissor_right = 0.0f;
+   float scissor_bottom = 0.0f;
++
++  // dbz3: true to draw triangles with additive blending (src alpha, dst one) instead of alpha.
++  bool additive = false;
+ };
+ 
+ class ImmediateDrawer {
+--- a/src/filesystem/afs.cpp
++++ b/src/filesystem/afs.cpp
+@@ -49,7 +49,10 @@
+ REXCVAR_DEFINE_BOOL(dbz3_io_logging, false, "DBZ3/Dev",
+                     "Log AFS I/O statistics (read rate, latency, slow reads)");
+ REXCVAR_DEFINE_INT32(dbz3_io_slow_ms, 25, "DBZ3/Dev",
+                      "Log a line for AFS reads slower than this many milliseconds");
++// DBZ3 SLOTS_PJ-10: skip roster_build source folders (personaje.toml/traje.toml without us/ or eu/).
++REXCVAR_DEFINE_BOOL(dbz3_afs_saltar_fuentes, false, "DBZ3/Mods",
++                    "Skip roster_build source folders (personaje.toml/traje.toml without us/ or eu/) when scanning mods");
+ 
+ // DBZ3 - build stamp of THIS DLL (rexruntime). No la version del juego, sino la
+ // del runtime: el launcher la compara con la suya para detectar instalaciones
+@@ -358,6 +363,8 @@
+ // override). Antes cada lectura hacia 2 stat por mod instalado, con el mutex
+ // tomado; se vacia al reescanear los mods.
+ std::unordered_map<std::string, std::filesystem::path> g_override_cache;
++// ePRU 5/11: indice de overrides por AFS (nombre de fichero -> {entrada -> ruta}); se vacia al reescanear los mods.
++std::unordered_map<std::string, std::unordered_map<int64_t, std::filesystem::path>> g_ov_index;
+ 
+ void ScanModDirs() {
+   std::lock_guard<std::mutex> lock(g_mod_dirs_mutex);
+@@ -366,6 +373,7 @@
+   }
+   g_mod_dirs_cache.clear();
+   g_override_cache.clear();
++  g_ov_index.clear();
+   const std::filesystem::path mods_root = AfsModsRoot();
+   std::error_code ec;
+   if (std::filesystem::is_directory(mods_root, ec)) {
+@@ -387,6 +395,13 @@
+           std::filesystem::exists(mod_entry.path() / ".disabled", fec)) {
+         continue;
+       }
++      if (REXCVAR_GET(dbz3_afs_saltar_fuentes) &&
++          (std::filesystem::exists(mod_entry.path() / "personaje.toml", fec) ||
++           std::filesystem::exists(mod_entry.path() / "traje.toml", fec)) &&
++          !std::filesystem::exists(mod_entry.path() / "us", fec) &&
++          !std::filesystem::exists(mod_entry.path() / "eu", fec)) {
++        continue;
++      }
+       g_mod_dirs_cache.push_back(mod_entry.path());
+     }
+   }
+@@ -419,6 +434,33 @@
+   return first;
+ }
+ 
++// ePRU 5/11: indice de overrides de UN AFS (mods/<mod>/us/<afs>/<N> como fichero o carpeta).
++const std::unordered_map<int64_t, std::filesystem::path>& OverrideIndex(const std::filesystem::path& host_path) {
++  const std::string afs_key = host_path.filename().string();
++  if (const auto hit = g_ov_index.find(afs_key); hit != g_ov_index.end()) return hit->second;
++  auto& idx = g_ov_index[afs_key];
++  const std::string afs_name = host_path.filename().string();
++  for (const auto& mod_dir : g_mod_dirs_cache) {
++    std::error_code ec;
++    const auto dir = mod_dir / "us" / afs_name;
++    if (!std::filesystem::is_directory(dir, ec)) continue;
++    for (std::filesystem::directory_iterator it(dir, ec); !ec && it != std::filesystem::directory_iterator();
++         it.increment(ec)) {
++      const std::string name = it->path().filename().string();
++      if (name.empty() || name.size() > 9 || name.find_first_not_of("0123456789") != std::string::npos) continue;
++      const int64_t n = std::stoll(name);
++      if (std::to_string(n) != name || idx.count(n)) continue;
++      std::error_code fec;
++      if (it->is_regular_file(fec)) {
++        idx.emplace(n, it->path());
++      } else if (it->is_directory(fec)) {
++        if (const auto first = FirstFileIn(it->path()); !first.empty()) idx.emplace(n, first);
++      }
++    }
++  }
++  return idx;
++}
++
+ // Look for a mod-provided replacement for the given AFS entry. A mod is a
+ // subfolder under <exe>/mods/<mod>/us/<afs_filename>/<entry_index>. The first
+ // match (alphabetical mod order) wins. Returns true and fills out_path if found.
+@@ -448,6 +493,17 @@
+       return true;
+     }
+   }
++  if (!log_override_lookups) {
++    const auto& ix = OverrideIndex(host_path);
++    const auto f = ix.find(entry_index);
++    if (f == ix.end()) {
++      g_override_cache[cache_key].clear();
++      return false;
++    }
++    out_path = f->second;
++    g_override_cache[cache_key] = out_path;
++    return true;
++  }
+   for (const auto& mod_dir : g_mod_dirs_cache) {
+     auto candidate = mod_dir / "us" / afs_name / entry_name;
+     std::error_code ec;

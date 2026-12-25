@@ -1,0 +1,78 @@
+Dragon Fury (renut/0228): support ImmediateDraw::additive (src alpha, dst one) in Renut's OverlayDrawer
+for Gateway PS2 additive effects (Infinite World iw_gs.h).
+
+--- a/app/src/renut_engine/gpu/overlay/overlay_drawer.cpp
++++ b/app/src/renut_engine/gpu/overlay/overlay_drawer.cpp
+@@ -39,6 +39,7 @@
+   struct DrawCall {
+     uint32_t batch = 0;
+     bool lines = false;
++    bool additive = false;
+     uint32_t count = 0;
+     uint32_t index_offset = 0;
+     int32_t base_vertex = 0;
+@@ -83,6 +84,7 @@
+   std::unique_ptr<plume::RenderShader> vs;
+   std::unique_ptr<plume::RenderShader> ps;
+   std::unique_ptr<plume::RenderPipeline> triangles;
++  std::unique_ptr<plume::RenderPipeline> triangles_additive;
+   std::unique_ptr<plume::RenderPipeline> lines;
+   std::unique_ptr<plume::RenderTexture> white;
+   std::unique_ptr<plume::RenderTextureView> white_view;
+@@ -95,7 +97,8 @@
+ std::unique_ptr<plume::RenderPipeline> CreateOverlayPipeline(plume::RenderDevice *device,
+                                                              plume::RenderShader *vs,
+                                                              plume::RenderShader *ps,
+-                                                             plume::RenderPrimitiveTopology topology) {
++                                                             plume::RenderPrimitiveTopology topology,
++                                                             bool additive = false) {
+   const plume::RenderInputElement elements[] = {
+       plume::RenderInputElement("POSITION", 0, 0, plume::RenderFormat::R32G32_FLOAT, 0, 0),
+       plume::RenderInputElement("TEXCOORD", 0, 1, plume::RenderFormat::R32G32_FLOAT, 0, 8),
+@@ -109,7 +112,18 @@
+   desc.cullMode = plume::RenderCullMode::NONE;
+   desc.renderTargetCount = 1;
+   desc.renderTargetFormat[0] = plume::RenderFormat::B8G8R8A8_UNORM;
+-  desc.renderTargetBlend[0] = plume::RenderBlendDesc::AlphaBlend();
++  if (additive) {
++    plume::RenderBlendDesc b = plume::RenderBlendDesc::AlphaBlend();
++    b.srcBlend = plume::RenderBlend::SRC_ALPHA;
++    b.dstBlend = plume::RenderBlend::ONE;
++    b.blendOp = plume::RenderBlendOperation::ADD;
++    b.srcBlendAlpha = plume::RenderBlend::ONE;
++    b.dstBlendAlpha = plume::RenderBlend::ONE;
++    b.blendOpAlpha = plume::RenderBlendOperation::ADD;
++    desc.renderTargetBlend[0] = b;
++  } else {
++    desc.renderTargetBlend[0] = plume::RenderBlendDesc::AlphaBlend();
++  }
+   desc.depthTargetFormat = plume::RenderFormat::UNKNOWN;
+   desc.inputSlots = &kVertexSlot;
+   desc.inputSlotsCount = 1;
+@@ -159,6 +173,8 @@
+     return false;
+   r.triangles = CreateOverlayPipeline(device, r.vs.get(), r.ps.get(),
+                                       plume::RenderPrimitiveTopology::TRIANGLE_LIST);
++  r.triangles_additive = CreateOverlayPipeline(device, r.vs.get(), r.ps.get(),
++                                               plume::RenderPrimitiveTopology::TRIANGLE_LIST, true);
+   r.lines = CreateOverlayPipeline(device, r.vs.get(), r.ps.get(),
+                                   plume::RenderPrimitiveTopology::LINE_LIST);
+   if (!r.triangles || !r.lines) {
+@@ -261,6 +277,7 @@
+   Frame::DrawCall call;
+   call.batch = uint32_t(recording_->batches.size() - 1);
+   call.lines = draw.primitive_type == rex::ui::ImmediatePrimitiveType::kLines;
++  call.additive = draw.additive;
+   call.count = uint32_t(draw.count);
+   call.index_offset = uint32_t(draw.index_offset);
+   call.base_vertex = draw.base_vertex;
+@@ -355,7 +372,8 @@
+     if (right <= left || bottom <= top)
+       continue;
+     cmd->setScissors(plume::RenderRect(left, top, right, bottom));
+-    cmd->setPipeline(call.lines ? r.lines.get() : r.triangles.get());
++    cmd->setPipeline(call.lines ? r.lines.get()
++                                : (call.additive && r.triangles_additive ? r.triangles_additive.get() : r.triangles.get()));
+ 
+     UtilityPush push{};
+     push.scale[0] = frame->scale[0];

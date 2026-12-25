@@ -147,6 +147,7 @@ set(DBZ3_SOURCES
     ${DBZ3_ROOT}/src/launcher/launcher_state.cpp
     ${DBZ3_ROOT}/src/launcher/ui_kit.cpp
     ${DBZ3_ROOT}/src/launcher/mod_pipeline.cpp
+    ${DBZ3_ROOT}/src/launcher/ids_mods.cpp
     ${DBZ3_ROOT}/src/launcher/i18n.cpp
     ${DBZ3_ROOT}/src/launcher/update_check.cpp
     ${DBZ3_ROOT}/src/launcher/novas_mods.cpp
@@ -154,6 +155,7 @@ set(DBZ3_SOURCES
     ${DBZ3_ROOT}/src/ingame/quick_settings.cpp
     ${DBZ3_ROOT}/src/ingame/game_style.cpp
     ${DBZ3_ROOT}/src/ingame/native_ui.cpp
+    ${DBZ3_ROOT}/src/xma_propio.cpp
     ${DBZ3_ROOT}/src/ingame/menu_pilot.cpp
     ${DBZ3_ROOT}/src/ingame/online_panel.cpp
     ${DBZ3_ROOT}/src/ingame/tagteam_panel.cpp
@@ -177,28 +179,59 @@ set(DBZ3_SOURCES
     ${DBZ3_ROOT}/src/ingame/hub_panel.cpp
     ${DBZ3_ROOT}/src/modos.cpp
     ${DBZ3_ROOT}/src/rpg.cpp
+    ${DBZ3_ROOT}/src/rogue.cpp
+    ${DBZ3_ROOT}/src/rogue_evoluciones.cpp
+    ${DBZ3_ROOT}/src/rogue_caminos.cpp
+    ${DBZ3_ROOT}/src/rogue_resultado.cpp
+    ${DBZ3_ROOT}/src/rogue_fx.cpp
+    ${DBZ3_ROOT}/src/ranking_online.cpp
     ${DBZ3_ROOT}/src/heroe.cpp
+    ${DBZ3_ROOT}/src/heroe_avatar.cpp
     ${DBZ3_ROOT}/src/heroe_ui.cpp
     ${DBZ3_ROOT}/src/cac/cac.cpp
     ${DBZ3_ROOT}/src/fusion.cpp
     ${DBZ3_ROOT}/src/pasarela_iw.cpp
     ${DBZ3_ROOT}/src/pasarela_b2.cpp
     ${DBZ3_ROOT}/src/pasarela_nave.cpp
+    ${DBZ3_ROOT}/src/tactics/prueba_figuras.cpp
+    ${DBZ3_ROOT}/src/tactics/entrada.cpp
+    ${DBZ3_ROOT}/src/tactics/sim.cpp
+    ${DBZ3_ROOT}/src/tactics/catalogo.cpp
+    ${DBZ3_ROOT}/src/tactics/partida.cpp
+    ${DBZ3_ROOT}/src/survivors/sim.cpp
+    ${DBZ3_ROOT}/src/survivors/prueba.cpp
+    ${DBZ3_ROOT}/src/survivors/juego.cpp
+    ${DBZ3_ROOT}/src/survivors/entrada.cpp
+    ${DBZ3_ROOT}/src/survivors/recursos.cpp
+    ${DBZ3_ROOT}/src/survivors/impostores.cpp
+    ${DBZ3_ROOT}/src/survivors/modo.cpp
+    ${DBZ3_ROOT}/src/survivors/modo_mundo.cpp
+    ${DBZ3_ROOT}/src/survivors/modo_pantallas.cpp
+    ${DBZ3_ROOT}/src/survivors/modo_audio.cpp
+    ${DBZ3_ROOT}/src/survivors/tienda.cpp
+    ${DBZ3_ROOT}/src/survivors/ambiente.cpp
     ${DBZ3_ROOT}/src/iw_minijuegos.cpp
     ${DBZ3_ROOT}/src/cinematica.cpp
     ${DBZ3_ROOT}/src/freecam.cpp
     ${DBZ3_ROOT}/src/ports_guard.cpp
     ${DBZ3_ROOT}/src/ports_regs_luchadores.cpp
     ${DBZ3_ROOT}/src/combate.cpp
+    ${DBZ3_ROOT}/src/comp_aura.cpp
+    ${DBZ3_ROOT}/src/comp_hud.cpp
+    ${DBZ3_ROOT}/src/plugins.cpp
     ${DBZ3_ROOT}/src/transformaciones.cpp
     ${DBZ3_ROOT}/src/video_sfd.cpp
     ${DBZ3_ROOT}/src/anim_iw.cpp
+    ${DBZ3_ROOT}/src/boca.cpp
     ${DBZ3_ROOT}/src/suelo_iw.cpp
     ${DBZ3_ROOT}/src/ps2_modelo.cpp
     ${DBZ3_ROOT}/src/iw_mini_botones.cpp
     ${DBZ3_ROOT}/src/iw_mini_vuelo.cpp
     ${DBZ3_ROOT}/src/iw_mini_disparo.cpp
     ${DBZ3_ROOT}/src/iw_mini_extra.cpp
+    ${DBZ3_ROOT}/src/iw_mips.cpp
+    ${DBZ3_ROOT}/src/iw_gs_traductor.cpp
+    ${DBZ3_ROOT}/src/iw_trad_bucle.cpp
     ${DBZ3_ROOT}/src/datos.cpp
 )
 
@@ -210,6 +243,27 @@ endif()
 
 # Codigo recompilado do yae3_xenon.xex (define GENERATED_SOURCES).
 include("${DBZ3_GENERATED}/sources.cmake")
+if(EXISTS "${DBZ3_ROOT}/tools/gen_fusion_ki.py")
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(DBZ3_FK_OVERLAY "${CMAKE_CURRENT_BINARY_DIR}/fusion_ki/generated")
+    execute_process(COMMAND "${Python3_EXECUTABLE}" "${DBZ3_ROOT}/tools/gen_fusion_ki.py"
+                    "${DBZ3_GENERATED}" "${DBZ3_FK_OVERLAY}" "0"
+                    RESULT_VARIABLE DBZ3_FK_RC OUTPUT_VARIABLE DBZ3_FK_NAMES OUTPUT_STRIP_TRAILING_WHITESPACE)
+    if(DBZ3_FK_RC EQUAL 0)
+        set(_fk_result "")
+        foreach(_src IN LISTS GENERATED_SOURCES)
+            get_filename_component(_name "${_src}" NAME)
+            if(_name IN_LIST DBZ3_FK_NAMES)
+                list(APPEND _fk_result "${DBZ3_FK_OVERLAY}/${_name}")
+                set_source_files_properties("${DBZ3_FK_OVERLAY}/${_name}" PROPERTIES INCLUDE_DIRECTORIES
+                    "${DBZ3_GENERATED};${DBZ3_ROOT}/src")
+            else()
+                list(APPEND _fk_result "${_src}")
+            endif()
+        endforeach()
+        set(GENERATED_SOURCES "${_fk_result}")
+    endif()
+endif()
 
 # Opcoes do codigo recompilado:
 #  - so tabelas de linhas no debug info (os .o ficam pequenos e o link rapido,
@@ -261,6 +315,7 @@ target_compile_options(game_b3 PRIVATE
 target_link_libraries(game_b3 PRIVATE
     rex::runtime
     rex::gpu-xenos
+    libavcodec
     android
     log
     aaudio   # som dos modos de PS2 do Gateway (pasarela_b1.cpp)
@@ -275,7 +330,7 @@ rexglue_configure_target(game_b3 GPU_PLUGINS xenos)
 # lwarx/stwcx do PowerPC) e instrucoes que o armv8-a base nao tem. Fica depois
 # do rexglue_configure_target, que poe -march=armv8-a, para prevalecer.
 target_compile_options(game_b3 PRIVATE -march=${DF_MARCH})
-target_compile_definitions(game_b3 PRIVATE DF_GAME_B3=1)
+target_compile_definitions(game_b3 PRIVATE DF_GAME_B3=1 DBZ3_PLATFORM_HEADER="df_platform.h")
 # Chamadas entre funcoes do proprio libgame sem PLT (do Zandatsu/Dragon Burst): os hooks fortes continuam a ganhar as
 # definicoes fracas sub_X no link.
 target_link_options(game_b3 PRIVATE -Wl,-Bsymbolic-functions)

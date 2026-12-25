@@ -89,11 +89,6 @@ fun SettingsScreen(vm: LauncherViewModel) {
                     checked = c.tagTeam,
                 ) { on -> vm.updateConfig { it.copy(tagTeam = on) } }
                 SettingSwitch(
-                    stringResource(R.string.settings_online),
-                    stringResource(R.string.settings_online_sub),
-                    checked = c.online,
-                ) { on -> vm.updateConfig { it.copy(online = on) } }
-                SettingSwitch(
                     stringResource(R.string.settings_form_select),
                     stringResource(R.string.settings_form_select_sub),
                     checked = c.formSelect,

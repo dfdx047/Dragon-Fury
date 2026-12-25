@@ -221,9 +221,9 @@ private fun GameMenuPanel(prefs: LauncherPrefs, actions: InGameActions, nav: Men
             // dbz3_frame_interpolation a cada frame e a tela muda de taxa aqui.
             val has120 = remember { com.dfdx047.dragonfury.data.DisplayRates.maxRefreshHz(context) >=
                 com.dfdx047.dragonfury.data.DisplayRates.MIN_120_HZ }
-            val fpsValues = if (has120) listOf(30, 60, 120) else listOf(30, 60)
+            val fpsValues = if (has120 && !c.useRenut) listOf(30, 60, 120) else listOf(30, 60)
             val fps = when {
-                c.frameInterp && has120 -> 120
+                !c.useRenut && c.frameInterp && has120 -> 120
                 c.frameCap == 30 -> 30
                 else -> 60
             }
@@ -244,6 +244,51 @@ private fun GameMenuPanel(prefs: LauncherPrefs, actions: InGameActions, nav: Men
                     (context as? GameActivity)?.requestDisplayRate(next.outputHz)
                 },
             )
+            // ZeroFG v1.3.0 ao vivo no Renut.
+            if (c.useRenut) {
+                val zModes = listOf("off", "reallyzero", "zero")
+                add(
+                    MItem.Choice(
+                        stringResource(R.string.perf_zerofg_title),
+                        listOf(off, stringResource(R.string.perf_zerofg_fast), stringResource(R.string.perf_zerofg_quality)),
+                        zModes.indexOf(c.zeroFgMode).coerceAtLeast(0),
+                        hint = stringResource(R.string.perf_zerofg_sub),
+                    ) {
+                        val m = zModes[it]
+                        val next = c.copy(zeroFgMode = m, frameInterp = if (m != "off") false else c.frameInterp)
+                        set(next, mapOf(
+                            "swordman_zerofg_mode" to m,
+                            "dbz3_frame_interpolation" to next.frameInterp.toString(),
+                        ))
+                        (context as? GameActivity)?.requestDisplayRate(next.outputHz)
+                    },
+                )
+                if (c.zeroFgOn) {
+                    val zHeights = GameConfig.ZEROFG_HEIGHTS
+                    add(
+                        MItem.Choice(
+                            stringResource(R.string.perf_zerofg_height),
+                            zHeights.map { "${it}p" },
+                            zHeights.indexOf(c.zeroFgMaxHeight).coerceAtLeast(1),
+                            hint = stringResource(R.string.perf_zerofg_height_sub),
+                        ) {
+                            val h = zHeights[it]
+                            set(c.copy(zeroFgMaxHeight = h), mapOf("swordman_zerofg_max_height" to h.toString()))
+                        },
+                    )
+                    add(
+                        MItem.Toggle(
+                            stringResource(R.string.perf_zerofg_force),
+                            c.zeroFgForce,
+                            hint = stringResource(R.string.perf_zerofg_force_sub),
+                        ) { on ->
+                            val next = c.copy(zeroFgForce = on)
+                            set(next, mapOf("swordman_zerofg_force" to on.toString()))
+                            (context as? GameActivity)?.requestDisplayRate(next.outputHz)
+                        },
+                    )
+                }
+            }
             add(MItem.Toggle(stringResource(R.string.settings_show_fps), c.showFps) {
                 set(c.copy(showFps = it), mapOf("dbz3_show_fps" to it.toString()))
             })
@@ -265,16 +310,28 @@ private fun GameMenuPanel(prefs: LauncherPrefs, actions: InGameActions, nav: Men
                     set(n, n.aspectToml())
                 })
             }
-            val effects = listOf("bilinear", "cas", "fsr")
+            val effects = if (c.useRenut) listOf("bilinear", "cas", "fsr", "sgsr", "sgsr_hq") else listOf("bilinear", "cas", "fsr")
+            val effectLabels = if (c.useRenut) listOf("Bilinear", "CAS", "FSR", "SGSR", "SGSR+") else listOf("Bilinear", "CAS", "FSR 1")
             add(
                 MItem.Choice(
                     stringResource(R.string.settings_filter),
-                    listOf("Bilinear", "CAS", "FSR 1"),
-                    effects.indexOf(c.presentEffect).coerceAtLeast(0),
+                    effectLabels,
+                    effects.indexOf(c.effectivePresentEffect).coerceAtLeast(0),
                     hint = stringResource(R.string.settings_filter_sub),
                 ) { set(c.copy(presentEffect = effects[it]), mapOf("dbz3_present_effect" to effects[it])) },
             )
-            if (c.presentEffect == "fsr") {
+            if (c.effectivePresentEffect in GameConfig.SGSR_EFFECTS) {
+                add(
+                    MItem.Slider(
+                        stringResource(R.string.settings_sgsr_sharpness),
+                        c.sgsrSharpness.toFloat(), 0f..2f, 0.05f, ::pct,
+                    ) {
+                        val s = it.toDouble().coerceIn(0.0, 2.0)
+                        set(c.copy(sgsrSharpness = s), mapOf("swordman_renut_sgsr_sharpness" to TomlNum.d(s)))
+                    },
+                )
+            }
+            if (c.effectivePresentEffect == "fsr") {
                 add(
                     MItem.Slider(
                         stringResource(R.string.settings_fsr_sharpness),

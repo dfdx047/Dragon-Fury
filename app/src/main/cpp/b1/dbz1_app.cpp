@@ -34,7 +34,7 @@
 
 // As opcoes do launcher (mesmos nomes, tipos e valores por omissao do settings.cpp do Budokai 3).
 REXCVAR_DEFINE_INT32(dbz3_resolution_scale, 1, "DBZ1/Video", "Internal render scale (1x-4x of the 720p framebuffer)");
-REXCVAR_DEFINE_STRING(dbz3_present_effect, "fsr", "DBZ1/Video", "Upscaling effect: bilinear, cas, fsr");
+REXCVAR_DEFINE_STRING(dbz3_present_effect, "fsr", "DBZ1/Video", "Upscaling effect: bilinear, cas, fsr, sgsr, sgsr_hq");
 REXCVAR_DEFINE_STRING(dbz3_fsr_render, "native", "DBZ1/Video", "FSR render resolution");
 REXCVAR_DEFINE_DOUBLE(dbz3_fsr_sharpness, 0.2, "DBZ1/Video", "FSR sharpness reduction in stops (0.0 - 2.0)");
 REXCVAR_DEFINE_DOUBLE(dbz3_cas_sharpness, 0.0, "DBZ1/Video", "CAS additional sharpness (0.0 - 1.0)");

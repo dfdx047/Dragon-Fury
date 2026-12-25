@@ -70,6 +70,20 @@ if(TARGET o1heap AND NOT TARGET rex::o1heap)
     add_library(rex::o1heap ALIAS o1heap)
 endif()
 
+# ZeroFG v1.3.0 (Apache-2.0): optical-flow frame generation (HUD S.H.I.E.L.D., Motion R.A.N.G.E., Clean S.C.O.U.T.).
+set(SM_HAS_ZEROFG 0)
+if(EXISTS "${SM_ROOT}/third_party/zerofg/CMakeLists.txt")
+    set(ZEROFG_PREBUILT_SHADERS "ON" CACHE STRING "" FORCE)
+    set(ZEROFG_VULKAN_HEADERS_DIR "${REXSDK_ROOT}/thirdparty/vulkan-headers/include" CACHE PATH "" FORCE)
+    if(NOT TARGET zerofg)
+        add_subdirectory("${SM_ROOT}/third_party/zerofg" "${CMAKE_BINARY_DIR}/zerofg")
+    endif()
+    target_compile_options(zerofg PRIVATE -march=${DF_MARCH})
+    set_target_properties(zerofg PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    set(SM_HAS_ZEROFG 1)
+    message(STATUS "ZeroFG v1.3.0: on (prebuilt SPIR-V, march=${DF_MARCH})")
+endif()
+
 set(RENUT_GPU_SOURCES
     # O dispositivo, o frame e a thread de render.
     "${RENUT_GPU_DIR}/backend/backend.cpp"
@@ -149,9 +163,12 @@ target_include_directories(renut_gpu_${G} PRIVATE
     "${SM_GLUE_DIR}"
     "${REXSDK_ROOT}/thirdparty/imgui"
     "${CMAKE_BINARY_DIR}/rexglue-sdk/include")
-target_compile_definitions(renut_gpu_${G} PRIVATE MGR_RENUT_RENDERER=1 SA2_RENUT_RENDERER=1 RENUT_RECOMP)
+target_compile_definitions(renut_gpu_${G} PRIVATE MGR_RENUT_RENDERER=1 SA2_RENUT_RENDERER=1 RENUT_RECOMP SM_HAS_ZEROFG=${SM_HAS_ZEROFG})
 target_compile_options(renut_gpu_${G} PRIVATE -march=${DF_MARCH} -ffp-contract=off -fno-strict-aliasing)
 target_link_libraries(renut_gpu_${G} PRIVATE rex::runtime plume renut_zstd renut_smolv renut_xxhash rex::o1heap)
+if(SM_HAS_ZEROFG)
+    target_link_libraries(renut_gpu_${G} PRIVATE zerofg::zerofg)
+endif()
 endforeach()
 set_source_files_properties("${SM_RENUT_OUT}/b3/shader_cache.cpp" "${SM_RENUT_OUT}/b1/shader_cache.cpp"
     PROPERTIES SKIP_PRECOMPILE_HEADERS ON)

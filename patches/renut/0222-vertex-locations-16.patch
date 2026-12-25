@@ -1,0 +1,54 @@
+Dragon Fury renut/0222 (adapted from Dragon-Burst renut/0134): adds SetMaxVertexInputLocations so
+unused zero-stream vertex attributes above the device's maxVertexInputAttributes (16 on Adreno 610 /
+Xiaomi Mi A3) are dropped. Keeps Budokai's active Position 1..3 bone inputs in locations 1..3 (< 16).
+
+--- a/app/src/renut_engine/gpu/render/vertex_format.h
++++ b/app/src/renut_engine/gpu/render/vertex_format.h
+@@ -114,4 +114,8 @@
+ 
+ const char *UsageSemantic(u8 usage);
+ 
++// Dragon Fury (renut/0222): device maxVertexInputAttributes; drop elements and zero-streams above it
++// (Adreno 610 has 16).
++void SetMaxVertexInputLocations(u32 count);
++
+ } // namespace renut::gpu
+--- a/app/src/renut_engine/gpu/render/vertex_format.cpp
++++ b/app/src/renut_engine/gpu/render/vertex_format.cpp
+@@ -43,6 +43,9 @@
+     "BINORMAL", "TESSFACTOR", "POSITIONT", "COLOR", "FOG", "DEPTH", "SAMPLE",
+ };
+ 
++// Dragon Fury (renut/0222): SetMaxVertexInputLocations.
++u32 g_max_vertex_locations = 32;
++
+ // Shared with the shaders through shader_common.h.
+ bool InputLocation(u8 usage, u8 usage_index, u32 &location) {
+   struct Row {
+@@ -400,6 +403,8 @@
+   return type;
+ }
+ 
++void SetMaxVertexInputLocations(u32 count) { g_max_vertex_locations = count; }  // renut/0222
++
+ const char *UsageSemantic(u8 usage) {
+   return usage < std::size(kUsageSemantics) ? kUsageSemantics[usage] : "TEXCOORD";
+ }
+@@ -417,6 +422,8 @@
+     host.usage_index = element.UsageIndex;
+     if (!InputLocation(host.usage, host.usage_index, host.location))
+       continue;  // not an input any N&B shader declares
++    if (host.location >= g_max_vertex_locations)
++      continue;  // Dragon Fury (renut/0222): above the device's limit
+     // A repeated semantic would make the input layout invalid; the first wins.
+     const bool repeated = std::any_of(
+         std::begin(layout.streams), std::end(layout.streams), [&](const HostVertexStream &s) {
+@@ -481,6 +488,8 @@
+ #undef RENUT_ROW
+   };
+   for (const Row &row : kRows) {
++    if (row.location >= g_max_vertex_locations)  // Dragon Fury (renut/0222)
++      continue;
+     const bool present =
+         std::any_of(layout.input_elements.begin(), layout.input_elements.end(),
+                     [&](const plume::RenderInputElement &e) { return e.location == row.location; });

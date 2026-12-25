@@ -1,0 +1,28 @@
+Dragon Fury: allow Snapdragon Game Super Resolution (sgsr, sgsr_hq) in present_effect CVar.
+
+--- a/src/ui/presenter.cpp
++++ b/src/ui/presenter.cpp
+@@ -60,8 +60,8 @@
+ #if defined(REX_HAS_FIDELITYFX_SDK)
+ REXCVAR_DEFINE_STRING(present_effect, "bilinear", "UI/Presenter",
+-                      "Guest output effect: bilinear, cas, fsr, fsr2, fsr3, dlss (NVIDIA RTX, falls back "
+-                      "to fsr3)")
+-    .allowed({"bilinear", "cas", "fsr", "fsr2", "fsr3", "dlss"});
++                      "Guest output effect: bilinear, cas, fsr, sgsr, sgsr_hq, fsr2, fsr3, dlss (NVIDIA RTX, falls back "
++                      "to fsr3)")
++    .allowed({"bilinear", "cas", "fsr", "sgsr", "sgsr_hq", "fsr2", "fsr3", "dlss"});
+ 
+ REXCVAR_DEFINE_DOUBLE(present_cas_additional_sharpness,
+                       rex::ui::Presenter::GuestOutputPaintConfig::kCasAdditionalSharpnessDefault,
+@@ -88,8 +88,9 @@
+     "ultra_performance = 1x")
+     .allowed({"auto", "nativeaa", "quality", "balanced", "performance", "ultra_performance"});
+ #else
+-REXCVAR_DEFINE_STRING(present_effect, "bilinear", "UI/Presenter", "Guest output effect: bilinear")
+-    .allowed({"bilinear"});
++REXCVAR_DEFINE_STRING(present_effect, "bilinear", "UI/Presenter",
++                      "Guest output effect: bilinear, sgsr, sgsr_hq")
++    .allowed({"bilinear", "sgsr", "sgsr_hq"});
+ #endif
+ 
+ REXCVAR_DEFINE_BOOL(present_dither, false, "UI/Presenter",

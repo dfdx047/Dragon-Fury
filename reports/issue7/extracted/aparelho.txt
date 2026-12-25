@@ -1,0 +1,119 @@
+Dragon Fury 0.8.0 (38)
+Aparelho: INFINIX Infinix X6858 (Infinix-X6858)
+Android: 16 (API 36)
+SoC: Mediatek MT6789  GPU: Mali-G57 MC2 (MALI/LOW)
+Hardware: mt6789  Board: Infinix-X6858
+RAM: 7686 MB no total, 2690 MB disponiveis agora
+CPU ARMv8.2 (atomics): sim  Features: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+Nativo: ARMv8.2 (APK)
+Driver Vulkan ativo: sistema
+Drivers instalados: 
+
+Arquivos do jogo:
+  yae3_xenon.xex: OK
+  data_cmn.afs: OK
+  data_eng.afs: MISSING
+  data_fra.afs: OK
+  data_ger.afs: MISSING
+  data_ita.afs: MISSING
+  data_spn.afs: OK
+  data_usi.afs: OK
+  data_yah.afs: OK
+  adx_jpn.afs: DIFFERENT
+  adx_usa.afs: DIFFERENT
+  lang_jpn.afs: OK
+  lang_usa.afs: OK
+  opening.sfd: DIFFERENT
+  Ending00.sfd: OK
+  Ending01.sfd: OK
+
+Mods:
+
+getprop (graficos):
+  [debug.hwui.initialize_gl_always]: [1]
+  [debug.hwui.skia_tracing_enabled]: [false]
+  [debug.hwui.skia_use_perfetto_track_events]: [false]
+  [graphics.gpu.profiler.support]: [true]
+  [init.svc.gpu]: [running]
+  [init.svc.mainline_aconfigd_socket_service]: [stopped]
+  [init.svc.system_aconfigd_socket_service]: [stopped]
+  [persist.device_config.aconfig_flags.bluetooth.INIT_gd_hal_snoop_logger_socket]: [true]
+  [persist.log.tag.RIL-SocListen]: [I]
+  [persist.log.tag.RIL-Socket]: [I]
+  [persist.log.tag.RIL_UIM_SOCKET]: [I]
+  [persist.tr_power.brightness.gammalinear.convert]: [1]
+  [ro.board.platform]: [mt6789]
+  [ro.boot.boot_devices]: [bootdevice, soc/11270000.ufshci, 11270000.ufshci]
+  [ro.hardware.egl]: [meow]
+  [ro.hardware.vulkan]: [mali]
+  [ro.hwui.use_vulkan]: [true]
+  [ro.opengles.version]: [196610]
+  [ro.os_social_assistant_def_off_support]: [0]
+  [ro.os_social_turbo_disable_beauty]: [0]
+  [ro.os_social_turbo_disable_soundchange_80]: [0]
+  [ro.os_social_turbo_record]: [1]
+  [ro.os_social_turbo_soundchange]: [0]
+  [ro.soc.manufacturer]: [Mediatek]
+  [ro.soc.model]: [MT6789]
+  [ro.tr_aiservice.aicoreglobalsearch.feature.support]: [1]
+  [ro.tr_perf.secondary_home_hwui_task.support]: [false]
+  [ro.tr_social.beauty_disable.support]: [0]
+  [ro.tr_social.call_summary.support]: [1]
+  [ro.tr_social.call_translator.support]: [1]
+  [ro.tr_social.default_off.support]: [0]
+  [ro.tr_social.record.support]: [1]
+  [ro.tr_social.sound_change.support]: [1]
+  [ro.tr_social.turbo_mode.support]: [1]
+  [ro.tr_socialturbo.makeup.support]: [1]
+  [ro.vendor.arm.egl.configs.nv12.hal_format]: [0x200]
+  [ro.vendor.arm.egl.configs.nv12.recordable]: [true]
+  [ro.vendor.arm.egl.configs.nv16.hal_format]: [0x10]
+  [ro.vendor.arm.egl.configs.nv16.recordable]: [true]
+  [ro.vendor.arm.egl.configs.nv21.hal_format]: [0x201]
+  [ro.vendor.arm.egl.configs.nv21.recordable]: [true]
+  [ro.vendor.arm.egl.configs.p010.hal_format]: [0x204]
+  [ro.vendor.arm.egl.configs.p010.recordable]: [true]
+  [ro.vendor.arm.egl.configs.p210.hal_format]: [0x205]
+  [ro.vendor.arm.egl.configs.p210.recordable]: [true]
+  [ro.vendor.arm.egl.configs.q410.hal_format]: [0x20a]
+  [ro.vendor.arm.egl.configs.q410.recordable]: [true]
+  [ro.vendor.arm.egl.configs.r10_g10_b10_a2_32bit_fixed.framebuffer_target]: [false]
+  [ro.vendor.arm.egl.configs.r10_g10_b10_a2_32bit_fixed.hal_format]: [0x2b]
+  [ro.vendor.arm.egl.configs.r10_g10_b10_a2_32bit_fixed.recordable]: [false]
+  [ro.vendor.arm.egl.configs.r16_g16_b16_a16_64bit_float.framebuffer_target]: [false]
+  [ro.vendor.arm.egl.configs.r16_g16_b16_a16_64bit_float.hal_format]: [0x16]
+  [ro.vendor.arm.egl.configs.r16_g16_b16_a16_64bit_float.recordable]: [false]
+  [ro.vendor.arm.egl.configs.r5_g6_b5_a0_16bit_fixed.framebuffer_target]: [false]
+  [ro.vendor.arm.egl.configs.r5_g6_b5_a0_16bit_fixed.hal_format]: [0x4]
+  [ro.vendor.arm.egl.configs.r5_g6_b5_a0_16bit_fixed.recordable]: [false]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_fixed.framebuffer_target]: [false]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_fixed.hal_format]: [0x3]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_fixed.recordable]: [false]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_yuv_special.framebuffer_target]: [false]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a0_24bit_yuv_special.hal_format]: [0x23]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a0_32bit_fixed.framebuffer_target]: [false]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a0_32bit_fixed.hal_format]: [0x2]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a0_32bit_fixed.recordable]: [false]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a8_32bit_fixed.framebuffer_target]: [false]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a8_32bit_fixed.hal_format]: [0x1]
+  [ro.vendor.arm.egl.configs.r8_g8_b8_a8_32bit_fixed.recordable]: [true]
+  [ro.vendor.arm.egl.configs.y0l2.hal_format]: [0x203]
+  [ro.vendor.arm.egl.configs.y0l2.recordable]: [true]
+  [ro.vendor.arm.egl.configs.y210.hal_format]: [0x206]
+  [ro.vendor.arm.egl.configs.y210.recordable]: [true]
+  [ro.vendor.arm.egl.configs.y410.hal_format]: [0x207]
+  [ro.vendor.arm.egl.configs.y410.recordable]: [true]
+  [ro.vendor.arm.egl.configs.yuv420.hal_format]: [0x208]
+  [ro.vendor.arm.egl.configs.yuv420.recordable]: [true]
+  [ro.vendor.arm.egl.configs.yuyv.hal_format]: [0x202]
+  [ro.vendor.arm.egl.configs.yuyv.recordable]: [true]
+  [ro.vendor.arm.egl.configs.yvu420.hal_format]: [0x20e]
+  [ro.vendor.arm.egl.configs.yvu420.recordable]: [true]
+  [ro.vendor.mtk.gpu.sw3d]: [0]
+  [ro.vendor.soc.manufacturer]: [Mediatek]
+  [ro.vendor.soc.model]: [MT6789]
+  [ro.vendor.soc.model.external_name]: [MT6789J]
+  [ro.vendor.soc.model.part_name]: [MT6789J]
+  [ro.vendor.soc.model_ready]: [1]
+  [vendor.connsys.bt_fw_ver]: [t-neptune-main-soc2_2-2118-MOET_SOC2_2_E1_MT6631_ASIC_MINIROM_BLR-20260108192854]
+  [vendor.wlan.firmware.version]: [t-neptune-main-soc2_2-2118-MOET_SOC2_2_E1_MT6631_ASIC_MINIROM-20260109112949]

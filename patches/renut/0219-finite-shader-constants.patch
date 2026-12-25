@@ -1,0 +1,37 @@
+Dragon Fury (ported from Dragon-Burst renut/0129): +-inf in float shader constants becomes +-FLT_MAX on upload,
+so 0 x inf is 0 as on Xenos instead of NaN on Mali/Adreno.
+
+diff --git a/app/src/renut_engine/gpu/render/draw.cpp b/app/src/renut_engine/gpu/render/draw.cpp
+--- a/app/src/renut_engine/gpu/render/draw.cpp
++++ b/app/src/renut_engine/gpu/render/draw.cpp
+@@ -94,6 +94,17 @@
+ REXCVAR_DEFINE_BOOL(swordman_renut_depth_restore, true, "SwordMan",
+                     "Renut (Dragon Fury): a colour draw of a depth resolve over the depth buffer's EDRAM restores the "
+                     "depth (RestoreDepthThroughColorLocked)");
++// Zandatsu (renut/0041): +-inf in the shaders' float constants becomes +-FLT_MAX (0 x inf = 0, as on the Xenos).
++REXCVAR_DEFINE_BOOL(swordman_renut_finite_constants, true, "SwordMan",
++                    "Renut: infinite float shader constants become the largest finite float, so 0 x inf is 0 as on "
++                    "the Xenos (avoids NaN fog/sky glitches on Mali)")
++    .lifecycle(rex::cvar::Lifecycle::kInitOnly);
++namespace {
++bool FiniteConstantsOn() {
++  static const bool on = REXCVAR_GET(swordman_renut_finite_constants);
++  return on;
++}
++}  // namespace
+ REXCVAR_DEFINE_STRING(swordman_renut_skip_ps, "", "SwordMan",
+                       "Renut (diagnostic): pixel shader hashes (hex, comma separated) whose draws are skipped")
+     .lifecycle(rex::cvar::Lifecycle::kInitOnly);
+@@ -1828,6 +1839,12 @@
+     std::memcpy(last.bytes + group * kConstantGroupBytes, lanes, kConstantGroupBytes);
+     for (u32 &lane : lanes)
+       lane = std::byteswap(lane);
++    if (FiniteConstantsOn()) {
++      for (u32 &lane : lanes) {
++        if ((lane & 0x7FFFFFFFu) == 0x7F800000u)
++          lane = (lane & 0x80000000u) | 0x7F7FFFFFu;
++      }
++    }
+     std::memcpy(out + group * kConstantGroupBytes, lanes, kConstantGroupBytes);
+   }
+   // Every register of those groups is in the upload, with the bytes it has

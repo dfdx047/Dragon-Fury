@@ -1,0 +1,11 @@
+--- a/src/launcher/settings.cpp	2026-12-25 14:23:36.072363758 +0000
++++ b/src/launcher/settings.cpp	2026-12-25 14:46:43.504530131 +0000
+@@ -2397,7 +2397,7 @@
+ // #82: the Linux build has no FidelityFX (REXGLUE_ENABLE_FIDELITYFX=OFF) and its SDK only accepts
+ // present_effect=bilinear; the saved "fsr" (the default) was forwarded and rejected with a warning.
+ std::string PresentEffect() {
+-#if REX_PLATFORM_WIN32
++#if REX_PLATFORM_WIN32 || defined(__ANDROID__)
+   return REXCVAR_GET(dbz3_present_effect);
+ #else
+   return "bilinear";

@@ -1,0 +1,77 @@
+Dragon Fury (renut/0229): add linear/point WRAP samplers for OverlayDrawer::CreateTexture(..., is_repeated=true)
+so tiled PS2 Gateway textures (e.g. Babidi's Ship, Budokai 2, Infinite World) wrap instead of clamping edges.
+
+--- a/app/src/renut_engine/gpu/backend/video.h
++++ b/app/src/renut_engine/gpu/backend/video.h
+@@ -50,7 +50,9 @@
+ constexpr uint32_t kFirstDynamicTextureSlot = 3;
+ constexpr uint32_t kLinearClampSamplerSlot = 0;
+ constexpr uint32_t kPointClampSamplerSlot = 1;
+-constexpr uint32_t kFirstDynamicSamplerSlot = 2;
++constexpr uint32_t kLinearWrapSamplerSlot = 2;
++constexpr uint32_t kPointWrapSamplerSlot = 3;
++constexpr uint32_t kFirstDynamicSamplerSlot = 4;
+ 
+ // Depth resolve outputs (shaders/host/depth_resolve.hlsli): the destination
+ // texture, and the guest words for 8_8_8_8 textures over its memory.
+@@ -200,6 +202,8 @@
+   bool null_texture_initialized = false;
+   std::unique_ptr<plume::RenderSampler> linear_clamp_sampler;
+   std::unique_ptr<plume::RenderSampler> point_clamp_sampler;
++  std::unique_ptr<plume::RenderSampler> linear_wrap_sampler;
++  std::unique_ptr<plume::RenderSampler> point_wrap_sampler;
+ 
+   // Renderer-owned pipelines (overlay, present).
+   std::unique_ptr<plume::RenderPipelineLayout> utility_layout;
+--- a/app/src/renut_engine/gpu/backend/video.cpp
++++ b/app/src/renut_engine/gpu/backend/video.cpp
+@@ -178,6 +178,8 @@
+   s.texture_slot_used[kNullTextureSlot] = true;
+   s.sampler_slot_used[kLinearClampSamplerSlot] = true;
+   s.sampler_slot_used[kPointClampSamplerSlot] = true;
++  s.sampler_slot_used[kLinearWrapSamplerSlot] = true;
++  s.sampler_slot_used[kPointWrapSamplerSlot] = true;
+ 
+   plume::RenderPipelineLayoutBuilder layout;
+   layout.begin(false, true);
+@@ -211,12 +213,22 @@
+   point.mipmapMode = plume::RenderMipmapMode::NEAREST;
+   s.point_clamp_sampler = s.device->createSampler(point);
+ 
+-  if (!s.linear_clamp_sampler || !s.point_clamp_sampler) {
++  plume::RenderSamplerDesc linear_wrap = linear;
++  linear_wrap.addressU = linear_wrap.addressV = linear_wrap.addressW = plume::RenderTextureAddressMode::WRAP;
++  s.linear_wrap_sampler = s.device->createSampler(linear_wrap);
++
++  plume::RenderSamplerDesc point_wrap = point;
++  point_wrap.addressU = point_wrap.addressV = point_wrap.addressW = plume::RenderTextureAddressMode::WRAP;
++  s.point_wrap_sampler = s.device->createSampler(point_wrap);
++
++  if (!s.linear_clamp_sampler || !s.point_clamp_sampler || !s.linear_wrap_sampler || !s.point_wrap_sampler) {
+     RGPU_ERROR("Sampler creation failed");
+     return false;
+   }
+   SetSamplerSlot(s, kLinearClampSamplerSlot, s.linear_clamp_sampler.get());
+   SetSamplerSlot(s, kPointClampSamplerSlot, s.point_clamp_sampler.get());
++  SetSamplerSlot(s, kLinearWrapSamplerSlot, s.linear_wrap_sampler.get());
++  SetSamplerSlot(s, kPointWrapSamplerSlot, s.point_wrap_sampler.get());
+   return true;
+ }
+ 
+--- a/app/src/renut_engine/gpu/overlay/overlay_drawer.cpp
++++ b/app/src/renut_engine/gpu/overlay/overlay_drawer.cpp
+@@ -250,12 +250,11 @@
+ std::unique_ptr<rex::ui::ImmediateTexture>
+ OverlayDrawer::CreateTexture(uint32_t width, uint32_t height, rex::ui::ImmediateTextureFilter filter,
+                              bool is_repeated, const uint8_t *data) {
+-  (void)is_repeated;
+   if (!data || width == 0 || height == 0)
+     return nullptr;
+   const uint32_t sampler = filter == rex::ui::ImmediateTextureFilter::kNearest
+-                               ? kPointClampSamplerSlot
+-                               : kLinearClampSamplerSlot;
++                               ? (is_repeated ? kPointWrapSamplerSlot : kPointClampSamplerSlot)
++                               : (is_repeated ? kLinearWrapSamplerSlot : kLinearClampSamplerSlot);
+   return std::make_unique<OverlayTexture>(
+       std::make_shared<OverlayTextureData>(width, height, sampler, data));
+ }

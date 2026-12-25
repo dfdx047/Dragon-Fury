@@ -1,0 +1,1 @@
+o Vulkan perdeu o dispositivo (sonda do Renut)

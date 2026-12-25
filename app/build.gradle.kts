@@ -53,12 +53,11 @@ android {
 
     defaultConfig {
         applicationId = "com.dfdx047.dragonfury"
-        // API 30 (Android 11): memfd, posix_spawn, strtod_l e ASharedMemory
-        // estao todos disponiveis no bionic.
-        minSdk = 30
+        // API 29 (Android 10) ate Android 17 (API 37).
+        minSdk = 29
         targetSdk = 35
-        versionCode = 38
-        versionName = "0.8.0"
+        versionCode = 39
+        versionName = "0.9.0"
         // O APK traz o conjunto ARMv8.0 (assets/legacy/, NativeLibs.kt).
         buildConfigField("boolean", "LEGACY_SET", (!noLegacy && !uiOnly).toString())
 
@@ -173,7 +172,7 @@ val legacyConfigure = tasks.register<Exec>("legacyNativeConfigure") {
     val ndk = androidComponents.sdkComponents.ndkDirectory.get().asFile.absolutePath
     commandLine(
         cmakeBin, "-H" + file("src/main/cpp").absolutePath, "-B" + legacyCxx.absolutePath, "-GNinja",
-        "-DCMAKE_SYSTEM_NAME=Android", "-DCMAKE_SYSTEM_VERSION=30", "-DANDROID_PLATFORM=android-30",
+        "-DCMAKE_SYSTEM_NAME=Android", "-DCMAKE_SYSTEM_VERSION=29", "-DANDROID_PLATFORM=android-29",
         "-DANDROID_ABI=arm64-v8a", "-DCMAKE_ANDROID_ARCH_ABI=arm64-v8a",
         "-DANDROID_NDK=$ndk", "-DCMAKE_ANDROID_NDK=$ndk",
         "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake", "-DCMAKE_MAKE_PROGRAM=$ninjaBin",
@@ -218,11 +217,23 @@ val legacyNativeBuild = tasks.register("legacyNativeBuild") {
     }
 }
 
+// Recursos auxiliares do Budokai 3 v1.5.7+ (res/datos, res/heroe e ingame_ui).
+val stageDbz3Res = tasks.register<Sync>("stageDbz3Res") {
+    val srcRes = rootProject.file("external/dbz3/res")
+    into(layout.buildDirectory.dir("dragonfury-assets/dbz3_res"))
+    from(File(srcRes, "datos")) { into("res/datos") }
+    from(File(srcRes, "heroe")) { into("res/heroe") }
+    from(File(srcRes, "ingame_ui")) { into("ingame_ui") }
+}
+
 // Os assets juntam-se depois do CMake (que escreve os libgame_*.zdat).
 tasks.configureEach {
     val m = Regex("merge(\\w+)Assets").matchEntire(name)
-    if (m != null && !uiOnly) {
-        dependsOn("externalNativeBuild" + m.groupValues[1])
-        if (!noLegacy) dependsOn(legacyNativeBuild)
+    if (m != null) {
+        dependsOn(stageDbz3Res)
+        if (!uiOnly) {
+            dependsOn("externalNativeBuild" + m.groupValues[1])
+            if (!noLegacy) dependsOn(legacyNativeBuild)
+        }
     }
 }

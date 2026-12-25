@@ -3,6 +3,7 @@ package com.dfdx047.dragonfury.data
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.Context
+import android.os.Build
 import android.system.OsConstants
 import java.io.File
 
@@ -92,6 +93,7 @@ object SystemCheck {
      * jogador fechou, o launcher terminou-o, o sistema matou-o em segundo plano) dao null.
      */
     fun lastGameExit(context: Context, sinceMs: Long): GameExit? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         val am = context.getSystemService(ActivityManager::class.java) ?: return null
         val list = try {
             am.getHistoricalProcessExitReasons(context.packageName, 0, 16)

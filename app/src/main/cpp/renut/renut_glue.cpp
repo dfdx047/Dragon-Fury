@@ -31,6 +31,12 @@ REXCVAR_DECLARE(std::string, present_effect);  // SDK (ui/presenter.cpp)
 REXCVAR_DECLARE(std::string, swordman_renut_bc_decode);  // Renut (renut/0020): texturas BC sem suporte do driver
 REXCVAR_DECLARE(bool, swordman_renut_d24s8);  // Renut (renut/0013): profundidade 24-bit unorm + stencil
 REXCVAR_DECLARE(bool, swordman_renut_resolve_mips_lazy);  // Renut (renut/0021): mips de resolve sob demanda
+REXCVAR_DECLARE(bool, banjo_gpu_robustness_off);  // Renut: desligar VK_EXT_pipeline_robustness (mantido ligado na Mali antiga)
+REXCVAR_DECLARE(bool, adrenotools_turbo);  // SDK (0081): forcar clock maximo da GPU KGSL em Adreno
+
+namespace rex::ui::vulkan {
+void RequestGpuPowerControlIfDue();  // SDK (0081): KGSL power control em Adreno
+}  // namespace rex::ui::vulkan
 
 REXCVAR_DEFINE_STRING(swordman_renderer, "xenos", "SwordMan",
                       "Renderizador, escolhido no arranque. xenos = GPU do Xbox emulada (Xenia, plugin xenos). "
@@ -59,6 +65,9 @@ void SwordManRenutPlaceMainThreadOnSwap();  // abaixo
 // Jogo fora da tela: o render thread do Renut espera sem acordar a cada 2 ms.
 extern "C" void dragonfury_renut_background(bool background) {
   renut::gpu::render_thread::SetBackground(background);
+  if (background && REXCVAR_GET(adrenotools_turbo)) {
+    adrenotools_set_turbo(false);
+  }
 }
 
 REX_EXTERN(RENUT_IMP(RENUT_SUB_SWAP));
@@ -67,6 +76,7 @@ REX_HOOK_RAW(RENUT_SUB_SWAP) {  // D3DDevice_Swap (MGR sub_826B3510)
     // No Renut o CBlocker::Check (android_hooks.cpp) nao corre a cada frame: a pausa e a base ficam aqui.
     DragonFuryFramePoint(base);
     DragonFuryWaitForeground();
+    rex::ui::vulkan::RequestGpuPowerControlIfDue();
     SwordManRenutShotOnSwap();
     SwordManRenutOverlayStatsOnSwap();
     SwordManRenutPlaceMainThreadOnSwap();
@@ -218,6 +228,7 @@ namespace renut::gpu {
 void SetPointSpriteUbo(bool on);  // renut/0108
 void SetTextureDescriptorCount(uint32_t count);  // renut/0212
 void SetForceDepth24Fallback(bool on);  // renut/0212
+void SetMaxVertexInputLocations(uint32_t count);  // renut/0222
 }
 
 // O Renut sem shaderInt64 (o driver da Qualcomm no Adreno 650 nao o tem): nos shaders so o point_sprite_gs (endereco de
@@ -317,15 +328,19 @@ bool SwordManRenutDeviceSupported(std::string* why) {
              di.descriptorBindingVariableDescriptorCount && di.descriptorBindingSampledImageUpdateAfterBind,
          "descriptorIndexing");
     const uint32_t max_tex_descriptors =
-        std::min(dip.maxDescriptorSetUpdateAfterBindSampledImages, dip.maxPerStageDescriptorUpdateAfterBindSampledImages);
-    need(max_tex_descriptors >= 2048, "2048-texturas");
-    if (max_tex_descriptors >= 2048) {
+        dip.maxPerStageDescriptorUpdateAfterBindSampledImages > 0
+            ? std::min(dip.maxDescriptorSetUpdateAfterBindSampledImages, dip.maxPerStageDescriptorUpdateAfterBindSampledImages)
+            : dip.maxDescriptorSetUpdateAfterBindSampledImages;
+    need(max_tex_descriptors >= 1024, "1024-texturas");
+    if (max_tex_descriptors >= 1024) {
       const uint32_t chosen = std::min<uint32_t>(8192u, max_tex_descriptors);
       renut::gpu::SetTextureDescriptorCount(chosen);
       if (chosen < 8192u) {
         REXLOG_INFO("Renut: tabela bindless ajustada para {} texturas (limite do driver)", chosen);
       }
     }
+    // Adreno 610 (Xiaomi Mi A3 / SD665) tem maxVertexInputAttributes = 16 (renut/0222).
+    renut::gpu::SetMaxVertexInputLocations(p.properties.limits.maxVertexInputAttributes);
     // Identificacao das familias de GPU para afinacao automatica (Mali, Adreno/Qualcomm, Turnip, Xclipse/AMD).
     const bool is_mali = p.properties.vendorID == 0x13B5;
     const bool is_adreno = p.properties.vendorID == 0x5143;
@@ -334,6 +349,36 @@ bool SwordManRenutDeviceSupported(std::string* why) {
     const bool is_xclipse = std::strstr(p.properties.deviceName, "Xclipse") != nullptr ||
                             p.properties.vendorID == 0x1002 || p.properties.vendorID == 0x144D;
     const bool radv_xclipse = is_xclipse && drv.driverID == VK_DRIVER_ID_MESA_RADV;
+    // Deteccao de fallback silencioso de driver alternativo (X360-0474).
+    const char* wanted_driver = std::getenv("REX_VULKAN_DRIVER_NAME");
+    const bool custom_driver_fell_back = wanted_driver && *wanted_driver &&
+                                         drv.driverID == VK_DRIVER_ID_QUALCOMM_PROPRIETARY;
+    if (custom_driver_fell_back) {
+      REXLOG_ERROR("Renut: driver alternativo '{}' falhou ao carregar e voltou ao driver do sistema ({})",
+                   wanted_driver, p.properties.deviceName);
+    }
+    // Driver Turnip alternativo (Mesa KGSL): ativa KGSL turbo genericamente para evitar clock minimo (180 MHz).
+    if (is_turnip && !REXCVAR_GET(adrenotools_turbo)) {
+      REXCVAR_SET(adrenotools_turbo, true);
+      REXLOG_INFO("Renut: driver Turnip ({}), ativando KGSL turbo (adrenotools_turbo = true)",
+                  p.properties.deviceName);
+    }
+    // GPUs Mali legadas (Bifrost / Valhall Gen 1-3: G31/G51/G52/G57/G68/G71/G72/G76/G77/G78): manter
+    // VK_EXT_pipeline_robustness ativo evita GPU page faults / VK_ERROR_DEVICE_LOST (Issue #7).
+    const auto is_legacy_broken_mali = [](const char* name) {
+      if (!name) return true;
+      return std::strstr(name, "Mali-G31") != nullptr || std::strstr(name, "Mali-G51") != nullptr ||
+             std::strstr(name, "Mali-G52") != nullptr || std::strstr(name, "Mali-G57") != nullptr ||
+             std::strstr(name, "Mali-G68") != nullptr || std::strstr(name, "Mali-G71") != nullptr ||
+             std::strstr(name, "Mali-G72") != nullptr || std::strstr(name, "Mali-G76") != nullptr ||
+             std::strstr(name, "Mali-G77") != nullptr || std::strstr(name, "Mali-G78") != nullptr ||
+             std::strstr(name, "Mali-T") != nullptr;
+    };
+    if (is_mali && is_legacy_broken_mali(p.properties.deviceName) && REXCVAR_GET(banjo_gpu_robustness_off)) {
+      REXCVAR_SET(banjo_gpu_robustness_off, false);
+      REXLOG_INFO("Renut: Mali legada ({}) detetada, pipeline robustness mantido ligado (banjo_gpu_robustness_off = false)",
+                  p.properties.deviceName);
+    }
     // RADV nas Xclipse (Samsung/AMD): BC4/BC5/BC7 emulados pelo driver (convertidos para EAC/BC3, e uma copia de volta
     // devolve o convertido): auto -> descompressao por compute, exata.
     if (radv_xclipse && REXCVAR_GET(swordman_renut_bc_decode) == "auto") {
@@ -375,8 +420,12 @@ bool SwordManRenutDeviceSupported(std::string* why) {
     // O layout dos draws do Renut usa 8 descriptor sets (texturas 2D/3D/cubo/array, samplers, 3 de constantes). A Mali-G57
     // (r40) so liga 7 e o driver corrompe a pilha em vez de falhar no vkCreatePipelineLayout: abaixo de 8 o Renut compacta
     // o layout em 5 (renut/0020, SetDrawSetsCompact). No Adreno nao: o Turnip diz 4 mas sempre ligou os 8.
+    // renut/0220 (X360-0469): qualquer GPU nao-Turnip com < 5 descriptor sets usa o layout mesclado de 4 sets.
     if (!is_adreno) {
-      need(p.properties.limits.maxBoundDescriptorSets >= 5, "5-descriptor-sets");
+      need(p.properties.limits.maxBoundDescriptorSets >= 4, "4-descriptor-sets");
+    }
+    if (!missing.empty() && custom_driver_fell_back) {
+      missing = std::string(" turnip-load-failed") + missing;
     }
     REXLOG_INFO("Renut: limites maxBoundDescriptorSets {} maxPerStageDescriptorUpdateAfterBindSampledImages {} "
                 "maxDescriptorSetUpdateAfterBindSampledImages {} maxPerStageUpdateAfterBindResources {} "
@@ -419,9 +468,11 @@ void SwordManRenutOverlayStatsOnSwap() {
   const std::string &effect = REXCVAR_GET(present_effect);
   if (effect != shown) {
     shown = effect;
-    rex::perf::SetUpscalerOverride(effect == "fsr"   ? "Renut \xC2\xB7 AMD FSR 1"
-                                   : effect == "cas" ? "Renut \xC2\xB7 AMD CAS"
-                                                     : "Renut \xC2\xB7 bilinear");
+    rex::perf::SetUpscalerOverride(effect == "fsr"       ? "Renut \xC2\xB7 AMD FSR 1"
+                                   : effect == "cas"     ? "Renut \xC2\xB7 AMD CAS"
+                                   : effect == "sgsr"    ? "Renut \xC2\xB7 SGSR"
+                                   : effect == "sgsr_hq" ? "Renut \xC2\xB7 SGSR HQ"
+                                                         : "Renut \xC2\xB7 bilinear");
   }
   rex::perf::RecordGuestSwap();
 }
@@ -435,9 +486,9 @@ void SwordManRenutOverlayStatsOnSwap() {
 #include <fstream>
 #include <vector>
 
-REXCVAR_DEFINE_INT32(swordman_renut_cores, 1, "SwordMan",
-                     "Renut: núcleos da thread principal e da de render. 0 = livres; 1 = as duas nos núcleos grandes "
-                     "(padrão em SoCs big.LITTLE); 2 = principal no mais rápido, render nos outros grandes")
+REXCVAR_DEFINE_INT32(swordman_renut_cores, 0, "SwordMan",
+                     "Renut: núcleos da thread principal e da de render. 0 = livres (padrão X360-0475); "
+                     "1 = as duas nos núcleos grandes; 2 = principal no mais rápido, render nos outros grandes")
     .range(0, 2)
     .lifecycle(rex::cvar::Lifecycle::kInitOnly);
 

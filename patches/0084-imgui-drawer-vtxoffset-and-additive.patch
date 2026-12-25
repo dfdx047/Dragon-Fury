@@ -1,0 +1,120 @@
+Dragon Fury (upstream v1.5.7.2 offline SDK):
+- Add kImDrawBlendAdditive / kImDrawBlendAlpha sentinel callbacks in imgui_drawer.h
+- Enable ImGuiBackendFlags_RendererHasVtxOffset + range-split batches by VtxOffset in ImGuiDrawer::RenderDrawLists
+  so complex PS2 Gateway 3D/2D scenes (>65535 vertices) never wrap indices or corrupt textures/meshes
+- Forward kImDrawBlendAdditive / kImDrawBlendAlpha to ImmediateDraw::additive
+
+--- a/include/rex/ui/imgui_drawer.h
++++ b/include/rex/ui/imgui_drawer.h
+@@ -26,9 +26,18 @@
+ #include <rex/ui/window.h>
+ #include <rex/ui/window_listener.h>
+ 
++struct ImDrawList;
++struct ImDrawCmd;
++
+ namespace rex {
+ namespace ui {
+ 
++// dbz3: sentinel ImDrawCallback values (never actually called, the renderer treats them as state
++// changes). Use dl->AddCallback(rex::ui::kImDrawBlendAdditive, nullptr) ... kImDrawBlendAlpha.
++using ImDrawCallbackFn = void (*)(const ImDrawList*, const ImDrawCmd*);
++inline const ImDrawCallbackFn kImDrawBlendAdditive = reinterpret_cast<ImDrawCallbackFn>(intptr_t(-16));
++inline const ImDrawCallbackFn kImDrawBlendAlpha = reinterpret_cast<ImDrawCallbackFn>(intptr_t(-17));
++
+ class ImGuiDialog;
+ class Window;
+ 
+--- a/src/ui/imgui_drawer.cpp
++++ b/src/ui/imgui_drawer.cpp
+@@ -398,6 +398,8 @@
+   ImGui::SetCurrentContext(internal_state_);
+ 
+   ImGuiIO& io = ImGui::GetIO();
++  // Enable VtxOffset so large Gateway PS2 scenes (>65535 vertices) split cleanly instead of corrupting meshes.
++  io.BackendFlags |= ImGuiBackendFlags_RendererHasVtxOffset;
+ 
+   uint64_t current_frame_time_ticks = rex::chrono::Clock::QueryHostTickCount();
+   io.DeltaTime =
+@@ -453,30 +455,72 @@
+   for (int i = 0; i < data->CmdListsCount; ++i) {
+     const auto cmd_list = data->CmdLists[i];
+-
+-    ImmediateDrawBatch batch;
+-    batch.vertices = reinterpret_cast<ImmediateVertex*>(cmd_list->VtxBuffer.Data);
+-    batch.vertex_count = cmd_list->VtxBuffer.size();
+-    batch.indices = cmd_list->IdxBuffer.Data;
+-    batch.index_count = cmd_list->IdxBuffer.size();
+-    immediate_drawer_->BeginDrawBatch(batch);
++    const bool offsets = (io.BackendFlags & ImGuiBackendFlags_RendererHasVtxOffset) != 0;
++    bool additive = false;
++    bool batch_open = false;
++    unsigned vertex_start = 0, index_start = 0;
++    std::vector<unsigned> vertex_ranges;
++    if (offsets) {
++      for (const auto& cmd : cmd_list->CmdBuffer)
++        vertex_ranges.push_back(cmd.VtxOffset);
++      std::sort(vertex_ranges.begin(), vertex_ranges.end());
++      vertex_ranges.erase(std::unique(vertex_ranges.begin(), vertex_ranges.end()), vertex_ranges.end());
++    }
++    auto begin_batch = [&](unsigned vs, unsigned ve, unsigned is, unsigned ie) {
++      ImmediateDrawBatch batch;
++      batch.vertices = reinterpret_cast<const ImmediateVertex*>(cmd_list->VtxBuffer.Data);
++      if (vs) batch.vertices += vs;
++      batch.vertex_count = static_cast<int>(ve - vs);
++      batch.indices = cmd_list->IdxBuffer.Data;
++      if (is) batch.indices += is;
++      batch.index_count = static_cast<int>(ie - is);
++      immediate_drawer_->BeginDrawBatch(batch);
++      batch_open = true;
++      vertex_start = vs;
++      index_start = is;
++    };
++    if (!offsets) begin_batch(0, cmd_list->VtxBuffer.Size, 0, cmd_list->IdxBuffer.Size);
+ 
+     for (int j = 0; j < cmd_list->CmdBuffer.size(); ++j) {
+       const auto& cmd = cmd_list->CmdBuffer[j];
++      if (cmd.UserCallback) {
++        if (cmd.UserCallback == kImDrawBlendAdditive) {
++          additive = true;
++        } else if (cmd.UserCallback == kImDrawBlendAlpha ||
++                   cmd.UserCallback == ImDrawCallback_ResetRenderState) {
++          additive = false;
++        }
++        continue;
++      }
++      if (offsets && !cmd.ElemCount) continue;
++      if (offsets && (!batch_open || vertex_start != cmd.VtxOffset)) {
++        if (batch_open) immediate_drawer_->EndDrawBatch();
++        const auto next_v = std::upper_bound(vertex_ranges.begin(), vertex_ranges.end(), cmd.VtxOffset);
++        const unsigned ve = next_v == vertex_ranges.end() ? unsigned(cmd_list->VtxBuffer.Size) : *next_v;
++        unsigned ie = unsigned(cmd_list->IdxBuffer.Size);
++        for (int k = j + 1; k < cmd_list->CmdBuffer.Size; ++k) {
++          const auto& next = cmd_list->CmdBuffer[k];
++          if (next.VtxOffset == cmd.VtxOffset) continue;
++          ie = next.IdxOffset;
++          break;
++        }
++        begin_batch(cmd.VtxOffset, ve, cmd.IdxOffset, ie);
++      }
+ 
+       ImmediateDraw draw;
+       draw.primitive_type = ImmediatePrimitiveType::kTriangles;
+       draw.count = cmd.ElemCount;
+-      draw.index_offset = cmd.IdxOffset;
++      draw.index_offset = cmd.IdxOffset - index_start;
+       draw.texture = reinterpret_cast<ImmediateTexture*>(cmd.GetTexID());
+       draw.scissor = true;
+       draw.scissor_left = cmd.ClipRect.x;
+       draw.scissor_top = cmd.ClipRect.y;
+       draw.scissor_right = cmd.ClipRect.z;
+       draw.scissor_bottom = cmd.ClipRect.w;
++      draw.additive = additive;
+       immediate_drawer_->Draw(draw);
+     }
+ 
+-    immediate_drawer_->EndDrawBatch();
++    if (batch_open) immediate_drawer_->EndDrawBatch();
+   }
+ 
+   immediate_drawer_->End();

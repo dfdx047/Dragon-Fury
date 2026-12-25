@@ -1,0 +1,349 @@
+Dragon Fury (renut/0227): Snapdragon Game Super Resolution 1.0 (SGSR) single-pass spatial upscaler
+in Renut present (present_effect = sgsr / sgsr_hq, swordman_renut_sgsr_sharpness in [0.0, 2.0]) and
+lower kMinTextureDescriptorCount from 2048 to 1024 for Mali-G52/G57 drivers.
+
+--- a/app/src/renut_engine/gpu/backend/video.h
++++ b/app/src/renut_engine/gpu/backend/video.h
+@@ -34,6 +34,6 @@
+ #endif
+ constexpr uint32_t kTextureDescriptorCount = 8192;
+-constexpr uint32_t kMinTextureDescriptorCount = 2048;
++constexpr uint32_t kMinTextureDescriptorCount = 1024;
+ constexpr uint32_t kSamplerDescriptorCount = 256;
+ constexpr uint32_t kInvalidDescriptor = UINT32_MAX;
+ 
+--- /dev/null
++++ b/app/src/renut_engine/gpu/shaders/host/present_sgsr_ps.hlsl
+@@ -0,0 +1,93 @@
++// Dragon Fury (renut/0227): Snapdragon Game Super Resolution 1.0 (SGSR) — Fast / Performance mobile variant.
++// Based on Qualcomm Innovation Center SGSR 1.0 (BSD-3-Clause) and the revised 3-gather edge-aware Lanczos-2 pass.
++// Runs in a single fullscreen pass directly into the swapchain (no intermediate render target), then PresentOutput.
++//   samplerIndex low 16 bits = linear clamp sampler slot; high 16 bits = round(edgeSharpness * 1000) in [0, 2000].
++#include "utility.hlsli"
++#include "present_output.hlsli"
++
++#define SGSR_EDGE_THRESHOLD (8.0 / 255.0)
++#define SGSR_DIRECTION_EPSILON 6.5e-05
++#define SGSR_DEVIATION_FLOOR 6.0e-02
++
++struct PSInput
++{
++    float4 position : SV_Position;
++    float2 uv : TEXCOORD0;
++};
++
++min16float4 SgsrFastLanczos2(min16float4 x)
++{
++    min16float4 wA = x - 4.0h;
++    min16float4 wB = x * wA - wA;
++    wA *= wA;
++    return wB * wA;
++}
++
++min16float2 SgsrEdgeDirection(min16float4 left, min16float4 right)
++{
++    min16float RxLz = right.x - left.z;
++    min16float RwLy = right.w - left.y;
++    min16float2 delta = min16float2(RxLz + RwLy, RxLz - RwLy);
++    min16float lengthInv = rsqrt((delta.x * delta.x + min16float(SGSR_DIRECTION_EPSILON)) + delta.y * delta.y);
++    return delta * lengthInv;
++}
++
++min16float4 SgsrWeightY(min16float4 dx, min16float4 dy, min16float4 c, min16float stdVal, min16float2 dir)
++{
++    min16float4 edgeDis = dx * dir.y + dy * dir.x;
++    min16float4 x = (dx * dx + dy * dy) +
++                    (edgeDis * edgeDis) * (saturate((c * c) * stdVal) * 0.7h - 1.0h);
++    return SgsrFastLanczos2(x);
++}
++
++float4 main(PSInput input) : SV_Target0
++{
++    const uint texIdx = g_Push.textureIndex;
++    const uint sampIdx = g_Push.samplerIndex & 0xFFFFu;
++    const min16float edgeSharpness = min16float(float(g_Push.samplerIndex >> 16) * 0.001);
++
++    uint w, h;
++    g_Textures[texIdx].GetDimensions(w, h);
++    const float2 srcSize = float2(w, h);
++    const float2 invSrcSize = 1.0 / max(srcSize, float2(1.0, 1.0));
++
++    float4 color = g_Textures[texIdx].SampleLevel(g_Samplers[sampIdx], input.uv, 0.0);
++
++    const float2 icoord = input.uv * srcSize + float2(-0.5, 0.5);
++    const float2 icoordPixel = floor(icoord);
++    const float2 coord = icoordPixel * invSrcSize;
++    const min16float2 pl = min16float2(icoord - icoordPixel);
++
++    min16float4 left = min16float4(g_Textures[texIdx].GatherGreen(g_Samplers[sampIdx], coord));
++    min16float4 right = min16float4(g_Textures[texIdx].GatherGreen(g_Samplers[sampIdx], coord + float2(2.0 * invSrcSize.x, 0.0)));
++    min16float4 upDown = min16float4(
++        g_Textures[texIdx].GatherGreen(g_Samplers[sampIdx], coord + float2(invSrcSize.x, -invSrcSize.y)).wz,
++        g_Textures[texIdx].GatherGreen(g_Samplers[sampIdx], coord + float2(invSrcSize.x, +invSrcSize.y)).yx);
++
++    const float edgeVote = abs(float(left.z) - float(left.y)) + abs(color.g - float(left.y)) + abs(color.g - float(left.z));
++    if (edgeVote > SGSR_EDGE_THRESHOLD)
++    {
++        const min16float meanVal = (left.y + left.z + right.x + right.w) * 0.25h;
++        left -= meanVal;
++        right -= meanVal;
++        upDown -= meanVal;
++
++        const min16float sum = dot(abs(left) + abs(right) + abs(upDown), min16float4(1.0h, 1.0h, 1.0h, 1.0h));
++        const min16float sumMean = min16float(1.014185e+01) / max(sum, min16float(SGSR_DEVIATION_FLOOR));
++        const min16float stdVal = sumMean * sumMean;
++        const min16float2 dir = SgsrEdgeDirection(left, right);
++
++        const min16float4 w0 = SgsrWeightY(pl.xxxx + min16float4(1.0h, 0.0h, 0.0h, 1.0h), pl.yyyy + min16float4(-1.0h, -1.0h, 0.0h, 0.0h), left, stdVal, dir);
++        const min16float4 w1 = SgsrWeightY(pl.xxxx + min16float4(-1.0h, -2.0h, -2.0h, -1.0h), pl.yyyy + min16float4(-1.0h, -1.0h, 0.0h, 0.0h), right, stdVal, dir);
++        const min16float4 w2 = SgsrWeightY(pl.xxxx + min16float4(0.0h, -1.0h, -1.0h, 0.0h), pl.yyyy + min16float4(1.0h, 1.0h, -2.0h, -2.0h), upDown, stdVal, dir);
++
++        const min16float sumW = dot(w0 + w1 + w2, min16float4(1.0h, 1.0h, 1.0h, 1.0h));
++        const min16float sumWC = dot(w0 * left + w1 * right + w2 * upDown, min16float4(1.0h, 1.0h, 1.0h, 1.0h));
++        const min16float minY = min(min(left.y, left.z), min(right.x, right.w));
++        const min16float maxY = max(max(left.y, left.z), max(right.x, right.w));
++        const min16float fy = clamp((sumWC / max(sumW, min16float(1e-4))) * edgeSharpness, minY, maxY);
++        const float dy = clamp(float(fy) - color.g + float(meanVal), -23.0 / 255.0, 23.0 / 255.0);
++        color.rgb = saturate(color.rgb + dy);
++    }
++    return float4(PresentOutput(color.rgb), 1.0);
++}
+--- /dev/null
++++ b/app/src/renut_engine/gpu/shaders/host/present_sgsr_hq_ps.hlsl
+@@ -0,0 +1,104 @@
++// Dragon Fury (renut/0227): Snapdragon Game Super Resolution 1.0 (SGSR) — Quality / Edge-Direction FP32 variant.
++// Based on Qualcomm Innovation Center SGSR 1.0 (BSD-3-Clause). Single fullscreen pass directly to swapchain.
++//   samplerIndex low 16 bits = linear clamp sampler slot; high 16 bits = round(edgeSharpness * 1000) in [0, 2000].
++#include "utility.hlsli"
++#include "present_output.hlsli"
++
++#define SGSR_EDGE_THRESHOLD (8.0 / 255.0)
++#define SGSR_DEVIATION_FLOOR 6.0e-02
++
++struct PSInput
++{
++    float4 position : SV_Position;
++    float2 uv : TEXCOORD0;
++};
++
++float SgsrFastLanczos2(float x)
++{
++    float wA = x - 4.0;
++    float wB = x * wA - wA;
++    wA *= wA;
++    return wB * wA;
++}
++
++float2 SgsrWeightYEdge(float dx, float dy, float c, float3 data)
++{
++    float stdVal = data.x;
++    float2 dir = data.yz;
++    float edgeDis = (dx * dir.y) + (dy * dir.x);
++    float x = ((dx * dx) + (dy * dy)) +
++              ((edgeDis * edgeDis) * ((saturate((c * c) * stdVal) * 0.7) - 1.0));
++    float w = SgsrFastLanczos2(x);
++    return float2(w, w * c);
++}
++
++float2 SgsrEdgeDirection(float4 left, float4 right)
++{
++    float RxLz = right.x - left.z;
++    float RwLy = right.w - left.y;
++    float2 delta = float2(RxLz + RwLy, RxLz - RwLy);
++    float lengthInv = rsqrt((delta.x * delta.x + 3.075740e-05) + (delta.y * delta.y));
++    return delta * lengthInv;
++}
++
++float4 main(PSInput input) : SV_Target0
++{
++    const uint texIdx = g_Push.textureIndex;
++    const uint sampIdx = g_Push.samplerIndex & 0xFFFFu;
++    const float edgeSharpness = float(g_Push.samplerIndex >> 16) * 0.001;
++
++    uint w, h;
++    g_Textures[texIdx].GetDimensions(w, h);
++    const float2 srcSize = float2(w, h);
++    const float2 invSrcSize = 1.0 / max(srcSize, float2(1.0, 1.0));
++
++    float4 color = g_Textures[texIdx].SampleLevel(g_Samplers[sampIdx], input.uv, 0.0);
++
++    const float2 imgCoord = input.uv * srcSize + float2(-0.5, 0.5);
++    const float2 imgCoordPixel = floor(imgCoord);
++    float2 coord = imgCoordPixel * invSrcSize;
++    const float2 pl = imgCoord - imgCoordPixel;
++
++    float4 left = g_Textures[texIdx].GatherGreen(g_Samplers[sampIdx], coord);
++    const float edgeVote = abs(left.z - left.y) + abs(color.g - left.y) + abs(color.g - left.z);
++    if (edgeVote > SGSR_EDGE_THRESHOLD)
++    {
++        coord.x += invSrcSize.x;
++        float4 right = g_Textures[texIdx].GatherGreen(g_Samplers[sampIdx], coord + float2(invSrcSize.x, 0.0));
++        float4 upDown;
++        upDown.xy = g_Textures[texIdx].GatherGreen(g_Samplers[sampIdx], coord + float2(0.0, -invSrcSize.y)).wz;
++        upDown.zw = g_Textures[texIdx].GatherGreen(g_Samplers[sampIdx], coord + float2(0.0, invSrcSize.y)).yx;
++
++        const float meanVal = (left.y + left.z + right.x + right.w) * 0.25;
++        left -= meanVal;
++        right -= meanVal;
++        upDown -= meanVal;
++        const float centerY = color.g - meanVal;
++
++        const float sum = dot(abs(left) + abs(right) + abs(upDown), float4(1.0, 1.0, 1.0, 1.0));
++        const float sumMean = 1.014185e+01 / max(sum, SGSR_DEVIATION_FLOOR);
++        const float stdVal = sumMean * sumMean;
++
++        const float3 data = float3(stdVal, SgsrEdgeDirection(left, right));
++        float2 aWY = SgsrWeightYEdge(pl.x, pl.y + 1.0, upDown.x, data);
++        aWY += SgsrWeightYEdge(pl.x - 1.0, pl.y + 1.0, upDown.y, data);
++        aWY += SgsrWeightYEdge(pl.x - 1.0, pl.y - 2.0, upDown.z, data);
++        aWY += SgsrWeightYEdge(pl.x, pl.y - 2.0, upDown.w, data);
++        aWY += SgsrWeightYEdge(pl.x + 1.0, pl.y - 1.0, left.x, data);
++        aWY += SgsrWeightYEdge(pl.x, pl.y - 1.0, left.y, data);
++        aWY += SgsrWeightYEdge(pl.x, pl.y, left.z, data);
++        aWY += SgsrWeightYEdge(pl.x + 1.0, pl.y, left.w, data);
++        aWY += SgsrWeightYEdge(pl.x - 1.0, pl.y - 1.0, right.x, data);
++        aWY += SgsrWeightYEdge(pl.x - 2.0, pl.y - 1.0, right.y, data);
++        aWY += SgsrWeightYEdge(pl.x - 2.0, pl.y, right.z, data);
++        aWY += SgsrWeightYEdge(pl.x - 1.0, pl.y, right.w, data);
++
++        const float finalY = aWY.y / max(aWY.x, 1e-5);
++        const float maxY = max(max(left.y, left.z), max(right.x, right.w));
++        const float minY = min(min(left.y, left.z), min(right.x, right.w));
++        float deltaY = clamp(edgeSharpness * finalY, minY, maxY) - centerY;
++        deltaY = clamp(deltaY, -23.0 / 255.0, 23.0 / 255.0);
++        color.rgb = saturate(color.rgb + deltaY);
++    }
++    return float4(PresentOutput(color.rgb), 1.0);
++}
+--- a/app/src/renut_engine/gpu/backend/present.cpp
++++ b/app/src/renut_engine/gpu/backend/present.cpp
+@@ -85,9 +85,16 @@
+ REXCVAR_DECLARE(std::string, present_effect);
+ REXCVAR_DECLARE(double, present_fsr_sharpness_reduction);
+ REXCVAR_DECLARE(double, present_cas_additional_sharpness);
++// Dragon Fury (renut/0227): Snapdragon Game Super Resolution 1.0 (SGSR) sharpness (0.0 .. 2.0, default 1.0).
++REXCVAR_DEFINE_DOUBLE(swordman_renut_sgsr_sharpness, 1.0, "SwordMan",
++                      "Renut, present_effect = sgsr/sgsr_hq: edge sharpness in [0.0, 2.0] (1.0 = Qualcomm default)")
++    .range(0.0, 2.0)
++    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+ #include "host_shaders/present_cas_ps.spirv.h"
+ #include "host_shaders/present_easu_ps.spirv.h"
+ #include "host_shaders/present_rcas_ps.spirv.h"
++#include "host_shaders/present_sgsr_ps.spirv.h"
++#include "host_shaders/present_sgsr_hq_ps.spirv.h"
+ #include "host_shaders/frame_interp_ps.spirv.h"  // Zandatsu (renut/0025)
+ #endif
+ #if defined(SM_HAS_ZEROFG) && SM_HAS_ZEROFG
+@@ -424,13 +430,13 @@
+ constexpr plume::RenderFormat kEffectFormat = plume::RenderFormat::R8G8B8A8_UNORM;  // kSwapChainFormat (video.cpp)
+ 
+ // Dragon Burst (2026-10-29): kFsrScaled, FSR at swordman_renut_fsr_max_height, then the bilinear scan-out.
+-enum class Effect { kBilinear, kFsr, kCas, kFsrScaled };
++enum class Effect { kBilinear, kFsr, kCas, kFsrScaled, kSgsr, kSgsrHq };
+ 
+ 
+ struct PresentEffect {
+   bool built = false, failed = false;
+-  std::unique_ptr<plume::RenderShader> easu_ps, rcas_ps, cas_ps;
+-  std::unique_ptr<plume::RenderPipeline> easu, linear, rcas, cas;  // linear: present_ps into the image
++  std::unique_ptr<plume::RenderShader> easu_ps, rcas_ps, cas_ps, sgsr_ps, sgsr_hq_ps;
++  std::unique_ptr<plume::RenderPipeline> easu, linear, rcas, cas, sgsr, sgsr_hq;  // linear: present_ps into the image
+   std::unique_ptr<plume::RenderTexture> target;
+   std::unique_ptr<plume::RenderTextureView> view;
+   std::unique_ptr<plume::RenderFramebuffer> framebuffer;
+@@ -468,18 +474,24 @@
+   e.easu_ps = CreateHostShader(s.device.get(), RENUT_HOST_SHADER(present_easu_ps), "present_easu_ps");
+   e.rcas_ps = CreateHostShader(s.device.get(), RENUT_HOST_SHADER(present_rcas_ps), "present_rcas_ps");
+   e.cas_ps = CreateHostShader(s.device.get(), RENUT_HOST_SHADER(present_cas_ps), "present_cas_ps");
++  e.sgsr_ps = CreateHostShader(s.device.get(), RENUT_HOST_SHADER(present_sgsr_ps), "present_sgsr_ps");
++  e.sgsr_hq_ps = CreateHostShader(s.device.get(), RENUT_HOST_SHADER(present_sgsr_hq_ps), "present_sgsr_hq_ps");
+   if (e.easu_ps && e.rcas_ps && e.cas_ps && s.present_ps) {
+     e.easu = EffectPipeline(s, e.easu_ps.get(), "renut present: FSR EASU");
+     e.linear = EffectPipeline(s, s.present_ps.get(), "renut present: bilinear to the effect image");
+     e.rcas = EffectPipeline(s, e.rcas_ps.get(), "renut present: FSR RCAS");
+     e.cas = EffectPipeline(s, e.cas_ps.get(), "renut present: CAS");
+   }
++  if (e.sgsr_ps)
++    e.sgsr = EffectPipeline(s, e.sgsr_ps.get(), "renut present: SGSR");
++  if (e.sgsr_hq_ps)
++    e.sgsr_hq = EffectPipeline(s, e.sgsr_hq_ps.get(), "renut present: SGSR HQ");
+   e.built = e.easu && e.linear && e.rcas && e.cas;
+   e.failed = !e.built;
+   if (e.failed)
+-    RGPU_ERROR("present_effect: the FSR/CAS pipelines failed to build; bilinear scan-out");
++    RGPU_ERROR("present_effect: the FSR/CAS/SGSR pipelines failed to build; bilinear scan-out");
+   else
+-    RGPU_INFO("present_effect: FSR 1 (EASU + RCAS) and CAS pipelines ready");
++    RGPU_INFO("present_effect: FSR 1 (EASU + RCAS), CAS and SGSR (Fast/HQ) pipelines ready");
+   return e.built;
+ }
+ 
+@@ -561,9 +573,19 @@
+ // (RecordEffectScanOut), bilinear when there is none.
+ Effect RecordEffectPrePass(VideoState &s, const PresentImage &image, uint32_t out_w, uint32_t out_h) {
+   const std::string &name = REXCVAR_GET(present_effect);
+-  const Effect effect = name == "fsr" ? Effect::kFsr : name == "cas" ? Effect::kCas : Effect::kBilinear;
++  const Effect effect = name == "fsr"     ? Effect::kFsr
++                        : name == "cas"   ? Effect::kCas
++                        : name == "sgsr"  ? Effect::kSgsr
++                        : name == "sgsr_hq" ? Effect::kSgsrHq
++                                          : Effect::kBilinear;
+   if (effect == Effect::kBilinear || image.gamma > 0.0f)  // image.gamma: banjo_renut_diag_show_texture, as it is
+     return Effect::kBilinear;
++  if (effect == Effect::kSgsr || effect == Effect::kSgsrHq) {
++    if (!BuildEffectPipelines(s))
++      return Effect::kBilinear;
++    plume::RenderPipeline *p = effect == Effect::kSgsrHq ? g_effect.sgsr_hq.get() : g_effect.sgsr.get();
++    return p ? effect : Effect::kBilinear;
++  }
+   const uint32_t src_w = image.source_width ? image.source_width : image.width;
+   const uint32_t src_h = image.source_height ? image.source_height : image.height;
+   const FrameFit fit = FitFrame(out_w, out_h, src_w, src_h);
+@@ -649,6 +671,47 @@
+     RecordScanOut(s, sharp, out_w, out_h);
+     return;
+   }
++  if (effect == Effect::kSgsr || effect == Effect::kSgsrHq) {
++    plume::RenderCommandList *cmd = s.command_list;
++    if (image.layout && *image.layout != plume::RenderTextureLayout::SHADER_READ) {
++      cmd->barriers(plume::RenderBarrierStage::GRAPHICS,
++                    plume::RenderTextureBarrier(image.texture, plume::RenderTextureLayout::SHADER_READ));
++      *image.layout = plume::RenderTextureLayout::SHADER_READ;
++    }
++    const uint32_t src_w = image.source_width ? image.source_width : image.width;
++    const uint32_t src_h = image.source_height ? image.source_height : image.height;
++    const FrameFit fit = FitFrame(out_w, out_h, src_w, src_h);
++    const plume::RenderViewport &vp = fit.viewport;
++    cmd->setViewports(vp);
++    cmd->setScissors(plume::RenderRect(int32_t(vp.x), int32_t(vp.y), int32_t(vp.x + vp.width),
++                                       int32_t(vp.y + vp.height)));
++    cmd->setGraphicsPipelineLayout(s.utility_layout.get());
++    cmd->setPipeline(effect == Effect::kSgsrHq ? e.sgsr_hq.get() : e.sgsr.get());
++    cmd->setGraphicsDescriptorSet(s.texture_set.get(), 0);
++    cmd->setGraphicsDescriptorSet(s.sampler_set.get(), 1);
++    UtilityPush push{};
++    const float frame_u = image.width ? float(src_w) / float(image.width) : 1.0f;
++    const float frame_v = image.height ? float(src_h) / float(image.height) : 1.0f;
++    push.scale[0] = frame_u * fit.visible[0];
++    push.scale[1] = frame_v * fit.visible[1];
++    push.translate[0] = frame_u * (1.0f - fit.visible[0]) * 0.5f;
++    push.translate[1] = frame_v * (1.0f - fit.visible[1]) * 0.5f;
++    push.texture_index = image.descriptor;
++    const float sharp = std::clamp(float(REXCVAR_GET(swordman_renut_sgsr_sharpness)), 0.0f, 2.0f);
++    const uint32_t sharp_q = uint32_t(std::lround(sharp * 1000.0f)) & 0xFFFFu;
++    push.sampler_index = (kLinearClampSamplerSlot & 0xFFFFu) | (sharp_q << 16);
++    push.param0 = s.output_gamma;
++    const uint32_t ramp_slot =
++        g_gamma.uploaded && g_gamma.slot != kInvalidDescriptor && REXCVAR_GET(sa2_renut_gamma_ramp) ? g_gamma.slot : 0u;
++    push.param1 = std::bit_cast<float>(ramp_slot);
++    cmd->setGraphicsPushConstants(0, &push, 0, sizeof(push));
++    swordman::gpu_markers::Info marker_info;
++    marker_info.kind = swordman::gpu_markers::kScanOut;
++    const uint32_t marker = swordman::gpu_markers::Before(cmd, marker_info);
++    cmd->drawInstanced(3, 1, 0, 0);
++    swordman::gpu_markers::After(cmd, marker);
++    return;
++  }
+   plume::RenderCommandList *cmd = s.command_list;
+   const uint32_t src_w = image.source_width ? image.source_width : image.width;
+   const uint32_t src_h = image.source_height ? image.source_height : image.height;

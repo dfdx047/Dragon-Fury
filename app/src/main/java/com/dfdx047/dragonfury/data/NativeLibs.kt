@@ -67,19 +67,35 @@ object NativeLibs {
         val dir = File(context.filesDir, "legacy-lib").apply { mkdirs() }
         val manifest = context.assets.open("$ASSET_DIR/manifest.txt").use { it.readBytes().decodeToString() }
         val stamp = File(dir, "manifest.txt")
-        if (stamp.isFile && stamp.readText() == manifest) return dir
+        if (stamp.isFile && stamp.readText() == manifest) {
+            // Android 14+ / 17 (W^X): garante que todas as .so ja extraidas fiquem somente leitura.
+            dir.listFiles()?.filter { it.name.endsWith(".so") && it.canWrite() }?.forEach { it.setReadOnly() }
+            return dir
+        }
         RandomAccessFile(File(context.filesDir, "legacy-lib.lock"), "rw").use { lock ->
             lock.channel.lock().use {
-                if (stamp.isFile && stamp.readText() == manifest) return dir
+                if (stamp.isFile && stamp.readText() == manifest) {
+            // Android 14+ / 17 (W^X): garante que todas as .so ja extraidas fiquem somente leitura.
+            dir.listFiles()?.filter { it.name.endsWith(".so") && it.canWrite() }?.forEach { it.setReadOnly() }
+            return dir
+        }
                 val started = System.currentTimeMillis()
                 stamp.delete()
                 val names = manifest.lines().filter { it.isNotBlank() }.map { it.substringBefore(' ') }
                 for (name in names) {
+                    val dst = File(dir, name)
+                    if (dst.exists()) dst.setWritable(true)
                     val part = File(dir, "$name.part")
+                    if (part.exists()) part.setWritable(true)
                     context.assets.open("$ASSET_DIR/$name").use { input -> part.outputStream().use { input.copyTo(it, 1 shl 20) } }
-                    if (!part.renameTo(File(dir, name))) throw java.io.IOException("legacy-lib/$name")
+                    part.setReadOnly()
+                    if (!part.renameTo(dst)) throw java.io.IOException("legacy-lib/$name")
+                    dst.setReadOnly()
                 }
-                dir.listFiles()?.filter { it.name.endsWith(".so") && it.name !in names }?.forEach { it.delete() }
+                dir.listFiles()?.filter { it.name.endsWith(".so") && it.name !in names }?.forEach {
+                    it.setWritable(true)
+                    it.delete()
+                }
                 stamp.writeText(manifest)
                 android.util.Log.i(
                     "DragonFury",

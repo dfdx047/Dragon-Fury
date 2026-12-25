@@ -27,13 +27,12 @@
 
 std::atomic<uint8_t*> g_dragonfury_guest_base{nullptr};
 
-// Ultima vez (ms do steady_clock) que o jogo correu o estado "voar pelo mapa" do Dragon
-// Universe (sub_821C4DA0). Definido no campaigns.cpp do jogo (patches/game/0004). O Budokai 1
-// nao tem mapa: fica sempre a 0.
+// Ultima vez que o jogo correu o estado "voar pelo mapa" do Dragon Universe (sub_821C4DA0).
+// No upstream v1.5.7+, dbz3::campaigns::VolandoMapa() ja acompanha isso. O Budokai 1 nao tem mapa.
 #if defined(DF_GAME_B3)
-extern std::atomic<int64_t> g_dbz3_map_fly_ms;
-#else
-std::atomic<int64_t> g_dbz3_map_fly_ms{0};
+namespace dbz3::campaigns {
+bool VolandoMapa();
+}
 #endif
 
 namespace {
@@ -116,11 +115,13 @@ FightPositions ReadFight(const uint8_t* base) {
   return f;
 }
 
-// A voar pelo mapa do Dragon Universe agora (o estado do mapa correu ha menos de [ms]).
-bool MapFlying(int64_t ms) {
-  const int64_t now = std::chrono::duration_cast<std::chrono::milliseconds>(
-                          std::chrono::steady_clock::now().time_since_epoch()).count();
-  return now - g_dbz3_map_fly_ms.load(std::memory_order_relaxed) < ms;
+// A voar pelo mapa do Dragon Universe agora.
+bool MapFlying(int64_t /*ms*/) {
+#if defined(DF_GAME_B3)
+  return dbz3::campaigns::VolandoMapa();
+#else
+  return false;
+#endif
 }
 
 struct Tracker {
