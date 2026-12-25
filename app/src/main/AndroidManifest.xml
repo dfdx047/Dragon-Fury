@@ -15,6 +15,14 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Notificacoes de atualizacoes disponiveis (Android 13+). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- SandFly's speech API (docs/speech-api.md in aaron-gh/SandFly): the Budokai 3
+         reader can speak in the user's own SandFly voice, once they allow this app in
+         SandFly > Apps > Let other apps speak. -->
+    <uses-permission android:name="io.github.aaron_gh.sandfly.permission.SPEAK" />
+
+    <queries>
+        <package android:name="io.github.aaron_gh.sandfly" />
+    </queries>
 
     <application
         android:name=".DragonFuryApp"

@@ -1,0 +1,586 @@
+b2_babidi_0	He he he he! How many of you came to play today?
+b2_babidi_1	First, let's see how good you are. You keep defeating the opponents as long as your strength lasts. I can revive the ones you've defeated.
+b2_babidi_10	I will let you choose who is going to fight, and who you will fight against, so decide now!
+b2_babidi_11	Where do you want to fight? It doesn't matter to me where your grave is.
+b2_babidi_12	Now, choose where you will fight. I'll take you there with my magic.
+b2_babidi_13	Where do you want to fight? I'll take you there with my magic.
+b2_babidi_2	All you have to do is endure your opponent's attacks. Hold out as long as you can for my amusement. Oh, and it's no use trying to fight back!
+b2_babidi_3	He he he! How many hits can you land before time runs out? Make this enjoyable for me!
+b2_babidi_4	Understand? See how many Ki blasts you can volley within a limited period of time. I'm sure you can easily do 100 of them. Hee, hee!
+b2_babidi_5	While your opponent makes a combat move against you, you leave a bomb on his body. If you hold a bomb too long, it'll go BOOM! Heh, heh!
+b2_babidi_6	I'll cast a spell that powers you up every time you land a hit. Beat your opponent in one blow! If you miss, my magic will reinvigorate you.
+b2_babidi_7	You throw the opponent out of the ring! The harder you get hit, the farther you fly away.
+b2_babidi_8	My magic will lock your health and Ki levels together. Use too many Ki attacks or finishing moves, and you will die!
+b2_babidi_9	So, who's going to fight? Now, choose your opponent.
+b2_cap_1	King Kai Fist x20
+b2_cap_10	Continuous Kamehameha
+b2_cap_100	Rolling Attack Hercule Punch
+b2_cap_101	Hercule Special
+b2_cap_102	Present For You
+b2_cap_103	Hercule Crnitical Attack
+b2_cap_104	Hercule Ultra Dynamite
+b2_cap_105	Hercule Miracle Bomber
+b2_cap_106	Eagle Kick
+b2_cap_107	Videl's Close Call
+b2_cap_108	Leopard Shoot
+b2_cap_109	Falcon Rush
+b2_cap_11	Super Dragon Fist
+b2_cap_110	Bear Blowthrough
+b2_cap_111	Shockwave
+b2_cap_112	Holiness Break
+b2_cap_113	Energy Rain
+b2_cap_114	Majestic Rush
+b2_cap_115	Noble Throw
+b2_cap_116	Double Sunday
+b2_cap_117	Saturday Crush
+b2_cap_118	Exciting Year
+b2_cap_119	Weekly Special
+b2_cap_12	Dragonthrow
+b2_cap_120	Dynamite Monday
+b2_cap_121	Day Crush
+b2_cap_122	Break Cannon
+b2_cap_123	Bomber DX
+b2_cap_124	Giant Attack
+b2_cap_125	Breakstorm
+b2_cap_126	Megaton Throw
+b2_cap_127	Special Fighting Pose 3
+b2_cap_128	Special Fighting Pose 4
+b2_cap_129	Recoome Eraser Gun
+b2_cap_13	Super Saiyan
+b2_cap_130	Recoome Kick
+b2_cap_131	Recoome Bomber
+b2_cap_132	Recoome Buster Magnum
+b2_cap_133	Recoome Max Vulcan
+b2_cap_134	Recoome Hyper Swing
+b2_cap_135	Special Fighting Pose 1
+b2_cap_136	Special Fighting Pose 2
+b2_cap_137	Milky Cannon
+b2_cap_138	Body Change
+b2_cap_139	Processed Power Crush
+b2_cap_14	Super Saiyan 2
+b2_cap_140	Parmesan Shower
+b2_cap_141	Ginyu Special
+b2_cap_142	Ginyu Stnke
+b2_cap_143	Death Beam
+b2_cap_144	Death Wave
+b2_cap_145	Death Ball
+b2_cap_146	Frieza Nightmare
+b2_cap_147	Killer Ball
+b2_cap_148	Evil Dance
+b2_cap_149	Meteor Crash
+b2_cap_15	Kamehameha
+b2_cap_150	Rocket Punch
+b2_cap_151	Hell Flash
+b2_cap_152	Devil Crush
+b2_cap_153	Fimshing Splash
+b2_cap_154	Kiling Neck Throw
+b2_cap_155	Power Blitz
+b2_cap_156	Energy Field
+b2_cap_157	Power Strike
+b2_cap_158	Power Falling Star
+b2_cap_159	Buster Swing
+b2_cap_16	Father-Son Kamehameha
+b2_cap_160	Power Blitz
+b2_cap_161	Energy Field
+b2_cap_162	Destructo Disc
+b2_cap_163	Power Strike
+b2_cap_164	Power Falling Star
+b2_cap_165	Buster Swing
+b2_cap_166	Photon Wave
+b2_cap_167	Ki Blast Absorption
+b2_cap_168	Life Drain
+b2_cap_169	Power Break
+b2_cap_17	Instant Killquick
+b2_cap_170	Precise Cannon
+b2_cap_171	Rolling Crush
+b2_cap_172	Kamehameha
+b2_cap_173	Energy Field
+b2_cap_174	Spirit Bomb
+b2_cap_175	Ultimate Attack
+b2_cap_176	Negative Power Rain
+b2_cap_177	Cybernetic Radar
+b2_cap_178	Lasso
+b2_cap_179	Demonic Will
+b2_cap_18	High-Speed Hammer
+b2_cap_180	Hell Blitz
+b2_cap_181	Evil Blast
+b2_cap_182	Hell Blade Rush
+b2_cap_183	Hell Blow Shoot
+b2_cap_184	Hate Ray Cannon
+b2_cap_185	Hate Dancing
+b2_cap_186	Evil Tornado
+b2_cap_187	Innocence Cannon
+b2_cap_188	Angry Explosion
+b2_cap_189	Innocence Strike
+b2_cap_19	Fierce Ranma
+b2_cap_190	Enjoy Browning
+b2_cap_191	Innocence Dance
+b2_cap_192	Merry Swing
+b2_cap_193	Absorption
+b2_cap_194	Il Flash
+b2_cap_195	Vice Break
+b2_cap_196	Assault Rain
+b2_cap_197	Vice Browning
+b2_cap_198	Badness Throw
+b2_cap_199	Victory Cannon
+b2_cap_2	Super Saiyan
+b2_cap_20	Jackhammer
+b2_cap_200	Super Ghost Kamikaze Attack
+b2_cap_201	Kamehameha
+b2_cap_202	Super Kamehameha
+b2_cap_203	Galick Gun
+b2_cap_204	Final Flash
+b2_cap_205	Energy Field
+b2_cap_206	Spirit Bomb
+b2_cap_207	Death Beam
+b2_cap_208	Death Ball
+b2_cap_209	Ki Blast Cannon
+b2_cap_21	Super Saiyan
+b2_cap_210	Wolf Fang Fist
+b2_cap_211	Volleyball Fist
+b2_cap_212	Spirit Ball Attack
+b2_cap_213	Vanishing Ball
+b2_cap_214	Kamehameha
+b2_cap_215	Warp Kamehameha
+b2_cap_216	Crazy Smash
+b2_cap_217	Mad Kill Spike
+b2_cap_218	Savage Rush
+b2_cap_219	Vanishing Drop
+b2_cap_22	Super Saiyan 2
+b2_cap_220	Fusion <Gotenks>
+b2_cap_221	Super Saiyan
+b2_cap_222	Super Saiyan 3
+b2_cap_223	Kamehameha
+b2_cap_224	Zanku Fist
+b2_cap_225	Continuous Kamehameha
+b2_cap_226	Jackhammer
+b2_cap_227	Double Buster
+b2_cap_228	Blast Attack
+b2_cap_229	Energy Burst
+b2_cap_23	Elder Kai Unlock Ability
+b2_cap_230	Grand Impulse
+b2_cap_231	Victory Cannon
+b2_cap_232	Galactica Donuts
+b2_cap_233	Super Ghost Kamikaze Attack
+b2_cap_234	Ultra Missile Parfait
+b2_cap_235	Continuous Die-Die Missiles
+b2_cap_236	Hyper Plasma Shortcake
+b2_cap_237	Fusion <Tiencha>
+b2_cap_238	Dodompa
+b2_cap_239	Jackhammer Fist Flash
+b2_cap_24	Kamehameha
+b2_cap_240	Domination Blast
+b2_cap_241	Machinegun Fist
+b2_cap_242	Jackhammer Fist
+b2_cap_243	Kamehameha
+b2_cap_244	Wolf Slice Fist
+b2_cap_245	Wolf Fang Blast
+b2_cap_246	Tiger Jackhammer
+b2_cap_247	Dodohameha
+b2_cap_248	Wolf Fang Volleyball Fist
+b2_cap_249	Sinus Hammerfist
+b2_cap_25	Super Kamehameha
+b2_cap_250	Wolf Fang Jackhammer Fist
+b2_cap_251	Wolf Fang Machinegun Fist
+b2_cap_252	Whirlwind Impact Fist
+b2_cap_253	Potara <Vegito>
+b2_cap_254	Super Vegito
+b2_cap_255	Kamehameha
+b2_cap_256	Zanku Fist
+b2_cap_257	Continuous Kamehameha
+b2_cap_258	Super Dragon Fist
+b2_cap_259	Dragonthrow
+b2_cap_26	Zanku Fist
+b2_cap_260	Spntz Cannon
+b2_cap_261	Spntz Sword
+b2_cap_262	Spirit Might
+b2_cap_263	Surf Chain
+b2_cap_264	Dragon Dnive
+b2_cap_265	Dinosaur Throw
+b2_cap_266	Potara <Vegito>
+b2_cap_267	Super Vegito
+b2_cap_268	Galick Gun
+b2_cap_269	Final Bash
+b2_cap_27	Continuous Kamehameha
+b2_cap_270	Meteor Flash
+b2_cap_271	Meteor Break
+b2_cap_272	Nose Dive Crash
+b2_cap_273	Spntz Cannon
+b2_cap_274	Spntz Sword
+b2_cap_275	Proud Crush
+b2_cap_276	Shiming Star Rain
+b2_cap_277	Disdain Blow
+b2_cap_278	Disdain Throw
+b2_cap_279	Potara <Gokule>
+b2_cap_28	Super Dragon Fist
+b2_cap_280	Kamehameha
+b2_cap_281	Zanku Fist
+b2_cap_282	Continuous Kamehameha
+b2_cap_283	Super Dragon Fist
+b2_cap_284	Dragonthrow
+b2_cap_285	Trick Beam
+b2_cap_286	Ultra Spirit Bomb
+b2_cap_287	Super Fimsh Gokule Attack
+b2_cap_288	Super Dragon Dynamite
+b2_cap_289	Miracle Dragon Bomber
+b2_cap_29	Jackhammer Smash
+b2_cap_290	Potara <Gokule>
+b2_cap_291	Dynamite Kick
+b2_cap_292	Rolling Attack Hercule Punch
+b2_cap_293	Hercule Crnitical Attack
+b2_cap_294	Hercule Ultra Dynamite
+b2_cap_295	Hercule Miracle Bomber
+b2_cap_296	Trick Beam
+b2_cap_297	Ultra Spirit Bomb
+b2_cap_298	Gokule Cntical Attack
+b2_cap_299	Gokule Ultra Dynamite
+b2_cap_3	Super Saiyan 2
+b2_cap_30	Super Saiyan
+b2_cap_300	Gokule Miracle Bomber
+b2_cap_301	Potara <Kibitoshin>
+b2_cap_302	Shockwave
+b2_cap_303	Holiness Break
+b2_cap_304	Energy Rain
+b2_cap_305	Majestic Rush
+b2_cap_306	Noble Throw
+b2_cap_307	Acid
+b2_cap_308	Pumpkin Crush
+b2_cap_309	Gatling Carrot
+b2_cap_31	Kamehameha
+b2_cap_310	Kamehameha
+b2_cap_311	Ultimate Attack
+b2_cap_312	Cybernetic Shooter
+b2_cap_313	Machine Gun Attack
+b2_cap_314	Breakthrough
+b2_cap_315	Breakthrough
+b2_cap_316	Breakthrough
+b2_cap_317	Breakthrough
+b2_cap_318	Breakthrough
+b2_cap_319	Breakthrough
+b2_cap_32	Zanku Fist
+b2_cap_320	Breakthrough
+b2_cap_321	Breakthrough
+b2_cap_322	Breakthrough
+b2_cap_323	Breakthrough
+b2_cap_324	Breakthrough
+b2_cap_325	Breakthrough
+b2_cap_326	Breakthrough
+b2_cap_327	Breakthrough
+b2_cap_328	Breakthrough
+b2_cap_329	Breakthrough
+b2_cap_33	Continuous Kamehameha
+b2_cap_330	Breakthrough
+b2_cap_331	Breakthrough
+b2_cap_332	Breakthrough
+b2_cap_333	Breakthrough
+b2_cap_334	Breakthrough
+b2_cap_335	Breakthrough
+b2_cap_336	Breakthrough
+b2_cap_337	Breakthrough
+b2_cap_338	Breakthrough
+b2_cap_339	Breakthrough
+b2_cap_34	Jackhammer
+b2_cap_340	Breakthrough
+b2_cap_341	Breakthrough
+b2_cap_342	Breakthrough
+b2_cap_343	General Vest
+b2_cap_344	Training Vest
+b2_cap_345	Sturdy Vest
+b2_cap_346	Mysterious Vest
+b2_cap_347	Normal Tribe Uniform
+b2_cap_348	Evil Traming Umiform
+b2_cap_349	Evil Sturdy Umform
+b2_cap_35	Super Saiyan
+b2_cap_350	Evil Mystery Umform
+b2_cap_351	Normal Fiber Jacket
+b2_cap_352	Quality Fiber Jacket
+b2_cap_353	Sturdy Fiber Jacket
+b2_cap_354	Mystery Fiber Jacket
+b2_cap_355	Kami's Qutfit
+b2_cap_356	King Kai's Qutfit
+b2_cap_357	Grand Kai's OQutfit
+b2_cap_358	Supreme Kai's Outfit
+b2_cap_359	Old Traiming Vest
+b2_cap_36	Super Saiyan 2
+b2_cap_360	Wedding Vest
+b2_cap_361	World Champion Vest
+b2_cap_362	High-tech Vest
+b2_cap_363	Champion Belt
+b2_cap_364	T-shirt
+b2_cap_365	Black Belt Vest
+b2_cap_366	Sparring Outfit
+b2_cap_367	Great Saiyawoman's Wardrobe
+b2_cap_368	Old Style Armor
+b2_cap_369	Rit Armor
+b2_cap_37	Galick Gun
+b2_cap_370	New Style Armor
+b2_cap_371	Bulma's Armor
+b2_cap_372	Special Coating
+b2_cap_373	Improved Special Coating
+b2_cap_374	Nanomachine
+b2_cap_375	Improved Nanomachine
+b2_cap_376	Life Extract for 10
+b2_cap_377	Life Extract for 100
+b2_cap_378	Life Extract for 1000
+b2_cap_379	Life Extract for 10000
+b2_cap_38	Atomic Blast
+b2_cap_380	Demon Realm Guard
+b2_cap_381	Mage Guard
+b2_cap_382	Babidi's Guard
+b2_cap_383	Bibidi's Guard
+b2_cap_384	Z-Sword
+b2_cap_385	Dabura's Sword
+b2_cap_386	Trunks' Sword
+b2_cap_387	Cheering
+b2_cap_388	1/3 Senzu Bean
+b2_cap_389	Senzu Bean
+b2_cap_39	Final Flash
+b2_cap_390	Frieza's Space Ship
+b2_cap_391	Babidi's Mind Control
+b2_cap_392	Saiyan Hentage
+b2_cap_393	Viral Heart Disease
+b2_cap_394	Vaccine
+b2_cap_395	Super Holy Water
+b2_cap_396	Piccolo's Regeneration
+b2_cap_397	Cell's Regeneration
+b2_cap_398	Majin Buu's Regeneration
+b2_cap_399	Dende's Recovery
+b2_cap_4	Super Saiyan 3
+b2_cap_40	Big Bang Attack
+b2_cap_400	Kibito's Revival Power
+b2_cap_401	Medical Machine
+b2_cap_402	Automatic Restoration
+b2_cap_403	Mixed Blood Power
+b2_cap_404	Rage!
+b2_cap_405	Ragel!!
+b2_cap_406	Ragel!!
+b2_cap_407	Serious!
+b2_cap_408	Serious!!
+b2_cap_409	Serious!!!
+b2_cap_41	Final Explosion
+b2_cap_410	Power Near the Limit
+b2_cap_411	Desperate Resolution
+b2_cap_412	Desperate Power
+b2_cap_413	Prnide of the Strongest
+b2_cap_414	Last Ounce of Strength
+b2_cap_415	Pressure on the Champ
+b2_cap_416	Dabura Cookie
+b2_cap_417	Moon Light
+b2_cap_418	Potential
+b2_cap_419	Universal Power
+b2_cap_42	Final Bash
+b2_cap_420	Miracle Power
+b2_cap_421	Ultimate Power
+b2_cap_422	King's Confidence
+b2_cap_423	Mode-switching Systems
+b2_cap_424	Saiyans' Awakening
+b2_cap_425	Nature of Ewvil
+b2_cap_426	Toxic Chocolate
+b2_cap_427	Saiyan Spirit
+b2_cap_428	Ginyu Force Badge
+b2_cap_429	Hercule's False Courage
+b2_cap_43	Meteor Flash
+b2_cap_430	Super Kami Water
+b2_cap_431	Gero's Perpetual Energy R&D
+b2_cap_432	Ki Flash
+b2_cap_433	Android's Barrier
+b2_cap_434	Cell's Barrier
+b2_cap_435	Babidi's Barrier
+b2_cap_436	Gero's Deflection R&D
+b2_cap_437	Gero's Deflect-Back R&D
+b2_cap_438	Gero's Energy R&D
+b2_cap_439	Scouter
+b2_cap_44	Meteor Break
+b2_cap_440	Babidi's Scope
+b2_cap_441	Ki Control
+b2_cap_442	Meditation
+b2_cap_443	Yakon
+b2_cap_444	Angel's Halo
+b2_cap_445	Human Candy
+b2_cap_446	Trunks' Toy
+b2_cap_447	Marron's Wish
+b2_cap_448	Chiaotzu's Wish
+b2_cap_449	Puar's Wish
+b2_cap_45	Nose Dive Crash
+b2_cap_450	Chi-Chi's Wish
+b2_cap_451	Dende's Wish
+b2_cap_452	Bulma's Wish
+b2_cap_453	World's Expectations
+b2_cap_454	Loyalty to Frieza
+b2_cap_455	Universal Ambition
+b2_cap_456	Androids' Goals
+b2_cap_457	Essence of the Mighty
+b2_cap_458	Loyalty to Babidi
+b2_cap_459	Kibito's Wish
+b2_cap_46	Super Saiyan
+b2_cap_460	King Kai's Wish
+b2_cap_461	Goku
+b2_cap_462	Teen Gohan
+b2_cap_463	Gohan
+b2_cap_464	Goten
+b2_cap_465	Vegeta
+b2_cap_466	Kid Trunks
+b2_cap_467	Trunks
+b2_cap_468	Piccolo
+b2_cap_469	Knllin
+b2_cap_47	Double Buster
+b2_cap_470	Tien
+b2_cap_471	Yamcha
+b2_cap_472	Gt. Saiyaman
+b2_cap_473	Hercule
+b2_cap_474	Videl
+b2_cap_475	Supreme Kai
+b2_cap_476	Raditz
+b2_cap_477	Nappa
+b2_cap_478	Recoome
+b2_cap_479	Captain Ginyu
+b2_cap_48	Buster Cannon
+b2_cap_480	Frieza
+b2_cap_481	Android 16
+b2_cap_482	Android 17
+b2_cap_483	Android 18
+b2_cap_484	Dr. Gero
+b2_cap_485	Cell
+b2_cap_486	Dabura
+b2_cap_487	Mainn Buu
+b2_cap_488	Super Buu
+b2_cap_489	Kid Buu
+b2_cap_49	Blast Attack
+b2_cap_490	Master Roshi's Teachings
+b2_cap_491	Korin's Teachings
+b2_cap_492	Kami's Teachings
+b2_cap_493	King Kai's Teachings
+b2_cap_494	Elder Kai's Teachings
+b2_cap_495	Goku's Teachings
+b2_cap_496	Green Membership Card
+b2_cap_497	Silver Membership Card
+b2_cap_498	Gold Membership Card
+b2_cap_499	Black Membership Card
+b2_cap_5	Kamehameha
+b2_cap_50	Energy Burst
+b2_cap_51	Grand Impulse
+b2_cap_52	Super Saiyan
+b2_cap_53	Super Saiyan 2
+b2_cap_54	Buster Cannon
+b2_cap_55	Fimsh Buster
+b2_cap_56	Burning Attack
+b2_cap_57	Burning Slash
+b2_cap_58	Blast Attack
+b2_cap_59	Energy Burst
+b2_cap_6	Warp Kamehameha
+b2_cap_60	Meteor Break
+b2_cap_61	Rapid Fall Slash
+b2_cap_62	Sync With Nail
+b2_cap_63	Fuse With Kami
+b2_cap_64	Destructive Wave
+b2_cap_65	Light Grenade
+b2_cap_66	Special Beam Cannon
+b2_cap_67	Hellzone Grenade
+b2_cap_68	Instant Killquick
+b2_cap_69	Fierce Ranma
+b2_cap_7	Spirit Bomb
+b2_cap_70	Demon Roundhouse
+b2_cap_71	Unlock Potential
+b2_cap_72	Kamehameha
+b2_cap_73	Destructo Disc
+b2_cap_74	Fierce Destructo Disc
+b2_cap_75	Zanku Fist
+b2_cap_76	Valiant Fist
+b2_cap_77	Jackhammer
+b2_cap_78	Ki Blast Cannon
+b2_cap_79	Dodompa
+b2_cap_8	Super Spirit Bomb
+b2_cap_80	Volleyball Fist
+b2_cap_81	Jackhammer Fist Flash
+b2_cap_82	Domination Blast
+b2_cap_83	Machinegun Fist
+b2_cap_84	Jackhammer Fist
+b2_cap_85	Kamehameha
+b2_cap_86	Wolf Fang Fist
+b2_cap_87	Spirit Ball Attack
+b2_cap_88	Wolf Slice Fist
+b2_cap_89	Wolf Fang Blast
+b2_cap_9	Zanku Fist
+b2_cap_90	Tiger Jackhammer
+b2_cap_91	Justice Punch
+b2_cap_92	Justice Kick
+b2_cap_93	Justice Pose
+b2_cap_94	Justice Fimisher
+b2_cap_95	Justice Flash
+b2_cap_96	Justice Carmval
+b2_cap_97	Justice Dynamite
+b2_cap_98	High Tension
+b2_cap_99	Dynamite Kick
+b2_loc_0_28	Get the Dragon Balls before Nappa!
+b2_loc_1_1	Defeat Frieza!
+b2_loc_1_15	Defeat Frieza!
+b2_loc_2_0	Defeat Frieza!
+b2_loc_3_0	Defeat Dr. Gero!
+b2_loc_3_1	Defeat the Androids!
+b2_loc_3_37	Defeat Cell!
+b2_loc_4_0	Defeat the Supreme Kai?!
+b2_loc_4_1	Prevent Buu's Resurrection! Get to where Buu's Cocoon is!
+b2_loc_4_17	Prevent Buu's Resurrection! Get to Buu's Cocoon before the Kili meter gets full, (3 Battles fill up the meter)
+b2_loc_5_0	Defeat Babidi!
+b2_loc_5_1	Defeat Majin Buu!
+b2_loc_6_0	Defeat Majin Buu!
+b2_loc_6_5	Defeat Majin Buu within 10 turns!
+b2_loc_7_0	Defeat Majin Buu! Get the Potaras from Supreme Kai!
+b2_loc_7_8	Defeat Majin Buu! Meet Vegeta to Fuse using the Potaras!
+b2_loc_8_0	Defeat Majin Buu for good!
+b2_objective_0	Get the Dragon Balls before Nappa!
+b2_objective_1	Defeat Frieza!
+b2_objective_2	Defeat Frieza!
+b2_objective_3	Defeat Dr. Gero!
+b2_objective_4	Defeat the Supreme Kai?!
+b2_objective_5	Defeat Babidi!
+b2_objective_6	Defeat Majin Buu!
+b2_objective_7	Defeat Majin Buu! Get the Potaras from Supreme Kai!
+b2_objective_8	Defeat Majin Buu for good!
+b2_shen_0	I shall grant you any one thing from among these.
+b2_shen_1	Very well, I understand.
+b2_shen_2	To wish for more is beyond my power to grant.
+b2_shen_3	It is beyond my power to grant that wish, Goku...
+b2_shen_4	You have collected all 7 Dragon Balls, but I cannot grant you a wish, Goku...
+b2_shen_5	I must go now. I shall wait for you to call on me again.
+b2_shen_6	You who have gathered the 7 Dragon Balls...
+b2_wish_0	Babidi's Spaceship Portal
+b2_wish_1	Bulma's Costume (2)
+b2_wish_10	Potara <Kibitoshin>
+b2_wish_11	Breakthrough (Goku)
+b2_wish_12	Breakthrough (Teen Gohan)
+b2_wish_13	Breakthrough (Gohan)
+b2_wish_14	Breakthrough (Goten)
+b2_wish_15	Breakthrough (Vegeta)
+b2_wish_16	Breakthrough (Kid Trunks)
+b2_wish_17	Breakthrough (Trunks)
+b2_wish_18	Breakthrough (Piccolo)
+b2_wish_19	Breakthrough (Krillin)
+b2_wish_2	Bulma's Costume (3)
+b2_wish_20	Breakthrough (Tien)
+b2_wish_21	Breakthrough (Yamcha)
+b2_wish_22	Breakthrough (Gt. Saiyaman)
+b2_wish_23	Breakthrough (Hercule)
+b2_wish_24	Breakthrough (Videl)
+b2_wish_25	Breakthrough (Supreme Kai)
+b2_wish_26	Breakthrough (Raditz)
+b2_wish_27	Breakthrough (Nappa)
+b2_wish_28	Breakthrough (Recoome)
+b2_wish_29	Breakthrough (Captain Ginyu)
+b2_wish_3	Bulma's Costume (4)
+b2_wish_30	Breakthrough (Frieza)
+b2_wish_31	Breakthrough (Android 16)
+b2_wish_32	Breakthrough (Android 17)
+b2_wish_33	Breakthrough (Android 18)
+b2_wish_34	Breakthrough (Dr. Gero)
+b2_wish_35	Breakthrough (Cell)
+b2_wish_36	Breakthrough (Dabura)
+b2_wish_37	Breakthrough (Majin Buu)
+b2_wish_38	Breakthrough (Super Buu)
+b2_wish_39	Breakthrough (Kid Buu)
+b2_wish_4	Bulma's Costume (5)
+b2_wish_5	Bulma's Costume (6)
+b2_wish_6	Fusion <Tiencha>
+b2_wish_7	Potara <Vegito> (Vegeta)
+b2_wish_8	Potara <Gokule> (Goku)
+b2_wish_9	Potara <Gokule> (Hercule)

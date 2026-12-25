@@ -217,6 +217,18 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     // JvmName: evita o conflito com o setter privado da propriedade (mesma assinatura JVM).
     @JvmName("changeCheckUpdatesOnStart")
     fun setCheckUpdatesOnStart(v: Boolean) { checkUpdatesOnStart = v; prefs.checkUpdatesOnStart = v }
+    var budokaiAccess by mutableStateOf(prefs.budokaiAccess)
+        private set
+    @JvmName("changeBudokaiAccess")
+    fun setBudokaiAccess(v: Boolean) { budokaiAccess = v; prefs.budokaiAccess = v }
+    var budokaiDistanceSound by mutableStateOf(com.dfdx047.dragonfury.game.BudokaiAccess.distanceSound(getApplication()))
+        private set
+    @JvmName("changeBudokaiDistanceSound")
+    fun setBudokaiDistanceSound(v: String) { budokaiDistanceSound = v; com.dfdx047.dragonfury.game.BudokaiAccess.setDistanceSound(getApplication(), v) }
+    var budokaiSpeechVoice by mutableStateOf(com.dfdx047.dragonfury.game.BudokaiAccess.speechVoice(getApplication()))
+        private set
+    @JvmName("changeBudokaiSpeechVoice")
+    fun setBudokaiSpeechVoice(v: String) { budokaiSpeechVoice = v; com.dfdx047.dragonfury.game.BudokaiAccess.setSpeechVoice(getApplication(), v) }
 
     var config by mutableStateOf(GameConfig())
         private set
