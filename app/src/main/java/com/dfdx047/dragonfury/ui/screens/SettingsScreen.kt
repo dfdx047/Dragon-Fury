@@ -25,10 +25,13 @@ import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.dfdx047.dragonfury.R
 import com.dfdx047.dragonfury.data.AppLanguage
@@ -42,6 +45,7 @@ import com.dfdx047.dragonfury.ui.components.SettingDropdown
 import com.dfdx047.dragonfury.ui.components.SettingSegmented
 import com.dfdx047.dragonfury.ui.components.SettingSlider
 import com.dfdx047.dragonfury.ui.components.SettingSwitch
+import com.dfdx047.dragonfury.ui.components.TitleWithHint
 import kotlin.math.roundToInt
 
 /**
@@ -72,11 +76,24 @@ fun SettingsScreen(vm: LauncherViewModel) {
             ) { v -> vm.updateConfig { it.copy(masterVolume = v.toDouble()) } }
             SettingSwitch(stringResource(R.string.settings_mute), checked = c.mute) { on -> vm.updateConfig { it.copy(mute = on) } }
             if (isB3) {
-                SettingSwitch(
-                    stringResource(R.string.settings_b3access_reader),
-                    stringResource(R.string.settings_b3access_reader_sub),
-                    checked = vm.budokaiAccess,
-                ) { on -> vm.setBudokaiAccess(on) }
+                // The reader's switch is laid out like SettingSwitch, but
+                // the switch itself carries the title as its content
+                // description, so TalkBack announces the labelled switch
+                // ("Budokai 3 Access reader", on/off) instead of an
+                // unlabelled switch beside separate text.
+                val readerTitle = stringResource(R.string.settings_b3access_reader)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    TitleWithHint(
+                        readerTitle,
+                        stringResource(R.string.settings_b3access_reader_sub),
+                        Modifier.weight(1f).padding(end = 12.dp),
+                    )
+                    Switch(
+                        checked = vm.budokaiAccess,
+                        onCheckedChange = { on -> vm.setBudokaiAccess(on) },
+                        modifier = Modifier.semantics { contentDescription = readerTitle },
+                    )
+                }
                 SettingSegmented(
                     title = stringResource(R.string.settings_b3access_distance),
                     subtitle = stringResource(R.string.settings_b3access_distance_sub),
