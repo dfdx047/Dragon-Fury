@@ -1,0 +1,102 @@
+--- a/src/launcher/ui_kit.cpp	2026-12-25 14:23:36.072363758 +0000
++++ b/src/launcher/ui_kit.cpp	2026-12-25 14:57:37.629365141 +0000
+@@ -98,6 +98,12 @@
+ 
+ void LoadFonts(ImFontAtlas* atlas) {
+   const std::string regular = FirstExisting({
++#if defined(__ANDROID__)
++      "/system/fonts/Roboto-Regular.ttf",
++      "/system/fonts/RobotoStatic-Regular.ttf",
++      "/system/fonts/DroidSans.ttf",
++      "/system/fonts/NotoSans-Regular.ttf",
++#endif
+       "C:\\Windows\\Fonts\\segoeui.ttf",
+       "/usr/share/fonts/liberation-sans/LiberationSans-Regular.ttf",
+       "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+@@ -119,6 +125,12 @@
+     return;
+   }
+   const std::string semibold = FirstExisting({
++#if defined(__ANDROID__)
++      "/system/fonts/Roboto-Medium.ttf",
++      "/system/fonts/Roboto-Bold.ttf",
++      "/system/fonts/RobotoStatic-Bold.ttf",
++      "/system/fonts/DroidSans-Bold.ttf",
++#endif
+       "C:\\Windows\\Fonts\\seguisb.ttf",
+       "C:\\Windows\\Fonts\\segoeuib.ttf",
+       "/usr/share/fonts/liberation-sans/LiberationSans-Bold.ttf",
+@@ -131,6 +143,11 @@
+       "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+   });
+   const std::string black = FirstExisting({
++#if defined(__ANDROID__)
++      "/system/fonts/Roboto-Black.ttf",
++      "/system/fonts/Roboto-Bold.ttf",
++      "/system/fonts/RobotoStatic-Bold.ttf",
++#endif
+       "C:\\Windows\\Fonts\\seguibl.ttf",
+       "C:\\Windows\\Fonts\\segoeuib.ttf",
+   });
+@@ -139,8 +156,13 @@
+       "C:\\Windows\\Fonts\\segmdl2.ttf",
+   });
+   const std::string bold_path = semibold.empty() ? regular : semibold;
+-  g_jp_path = FirstExisting({"C:\\Windows\\Fonts\\YuGothM.ttc", "C:\\Windows\\Fonts\\meiryo.ttc",
+-                             "C:\\Windows\\Fonts\\msgothic.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"});
++  g_jp_path = FirstExisting({
++#if defined(__ANDROID__)
++      "/system/fonts/NotoSansCJK-Regular.ttc",
++      "/system/fonts/DroidSansJapanese.ttf",
++#endif
++      "C:\\Windows\\Fonts\\YuGothM.ttc", "C:\\Windows\\Fonts\\meiryo.ttc",
++      "C:\\Windows\\Fonts\\msgothic.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"});
+   {
+     std::set<uint32_t> cps = {0x65E5, 0x672C, 0x8A9E};
+     if (dbz3::settings::Language() == 2) {
+--- a/src/ingame/tagteam_panel.cpp	2026-12-25 14:23:36.066363757 +0000
++++ b/src/ingame/tagteam_panel.cpp	2026-12-25 14:57:37.636440019 +0000
+@@ -322,9 +322,21 @@
+ }
+ 
+ std::string Name(int id) {
++  static constexpr std::pair<int, const char*> kPtNames[] = {
++      {1, "Goku Criança"}, {2, "Gohan Criança"}, {3, "Gohan Jovem"}, {5, "Grande Saiyaman"},
++      {9, "Trunks Criança"}, {10, "Kuririn"}, {12, "Tenshinhan"}, {14, "Mr. Satan"},
++      {16, "Supremo Senhor Kaioh"}, {20, "Capitão Ginyu"}, {27, "Freeza"},
++      {28, "Androide 16"}, {29, "Androide 17"}, {30, "Androide 18"},
++      {34, "Majin Boo"}, {35, "Super Boo"}, {36, "Kid Boo"},
++      {41, "Ômega Shenlong"},
++  };
+   for (const auto& f : kFighters) {
+     if (f.id != id) continue;
+     const std::string lang = T::LangCode();   // el idioma de los textos del juego (dbz3_language)
++    if (lang == "pt") {
++      for (const auto& p : kPtNames) if (p.first == id) return p.second;
++      return f.en;
++    }
+     return lang == "es" ? f.es : lang == "fr" ? f.fr : lang == "de" ? f.de : lang == "it" ? f.it : f.en;
+   }
+   if (const auto& ports = PortRoster(); ports.count(id) && !ports.at(id).name.empty()) return ports.at(id).name;
+--- a/res/ingame_ui/i18n_modos.toml	2026-12-25 14:23:36.059363757 +0000
++++ b/res/ingame_ui/i18n_modos.toml	2026-12-25 14:57:37.656439938 +0000
+@@ -26509,3 +26509,19 @@
+ it = "Zarbon/Dodoria assenti: installa il DLC B1 (Gioco > Contenuti dei tuoi giochi PS2)"
+ pt = "Zarbon/Dodoria ausentes: instale o DLC de B1 (Jogo > Conteúdo dos seus jogos de PS2)"
+ ja = "ザーボン／ドドリアがいません。B1 DLCをインストールしてください（ゲーム > PS2ゲームのコンテンツ）"
++
++# Dragon Fury Android Gateway PT-BR additions
++["Stories and missions from Budokai 2 and Infinite World. Some need your copy of the game: import it in the app, Settings > Gateway."]
++pt = "Histórias e missões de Budokai 2 e Infinite World. Algumas precisam da sua cópia do jogo: importe-a no app, em Ajustes > Gateway."
++
++["Needs your copy of Dragon Ball Z Budokai (PS2). Import it in the app: Settings > Gateway."]
++pt = "Precisa da sua cópia de Dragon Ball Z Budokai (PS2). Importe-a no app: Ajustes > Gateway."
++
++["Needs Zarbon from the PC Mod Kit: not available on Android yet."]
++pt = "Precisa do Zarbon do Mod Kit de PC: ainda não disponível no Android."
++
++["Needs the Buu costumes from the PC Mod Kit: not available on Android yet."]
++pt = "Precisa dos trajes do Majin Boo do Mod Kit de PC: ainda não disponível no Android."
++
++["Needs Fat Gotenks from the PC Mod Kit: not available on Android yet."]
++pt = "Precisa do Gotenks gordo do Mod Kit de PC: ainda não disponível no Android."

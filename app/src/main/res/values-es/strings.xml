@@ -586,4 +586,6 @@
     <string name="filter_sgsr_fast">Snapdragon SGSR (Rápido)</string>
     <string name="filter_sgsr_hq">Snapdragon SGSR (Calidad)</string>
     <string name="settings_sgsr_sharpness">Nitidez de SGSR</string>
+    <string name="settings_ptbr_translation">Traducción al Portugués (PT-BR)</string>
+    <string name="settings_ptbr_translation_sub">Traduce el HUB, Gateway (PS2), modos extra, luchadores, escenarios, tutoriales y menús al Portugués de Brasil (activable en cualquier momento).</string>
 </resources>

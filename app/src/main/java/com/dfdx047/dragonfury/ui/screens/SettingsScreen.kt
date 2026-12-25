@@ -75,13 +75,20 @@ fun SettingsScreen(vm: LauncherViewModel) {
 
         // ------------------------------------------------------------------ jogo
         SectionCard(stringResource(R.string.settings_game), Icons.Filled.SportsEsports) {
-            SettingDropdown(
-                title = stringResource(R.string.settings_game_language),
-                subtitle = stringResource(R.string.settings_game_language_sub),
-                options = listOf(1 to "English", 2 to "日本語", 3 to "Deutsch", 4 to "Français", 5 to "Español", 6 to "Italiano"),
-                selected = c.gameLanguage,
-                onSelect = { v -> vm.updateConfig { it.copy(gameLanguage = v) } },
-            )
+            SettingSwitch(
+                stringResource(R.string.settings_ptbr_translation),
+                stringResource(R.string.settings_ptbr_translation_sub),
+                checked = c.ptBrTranslation,
+            ) { on -> vm.updateConfig { it.copy(ptBrTranslation = on) } }
+            if (!c.ptBrTranslation) {
+                SettingDropdown(
+                    title = stringResource(R.string.settings_game_language),
+                    subtitle = stringResource(R.string.settings_game_language_sub),
+                    options = listOf(1 to "English", 2 to "日本語", 3 to "Deutsch", 4 to "Français", 5 to "Español", 6 to "Italiano"),
+                    selected = c.gameLanguage,
+                    onSelect = { v -> vm.updateConfig { it.copy(gameLanguage = v) } },
+                )
+            }
             if (isB3) {
                 SettingSwitch(
                     stringResource(R.string.settings_tag_team),
