@@ -218,6 +218,17 @@
     <string name="settings_audio">Áudio</string>
     <string name="settings_volume">Volume</string>
     <string name="settings_mute">Sem som</string>
+    <string name="settings_b3access_reader">Budokai 3 Access reader</string>
+    <string name="settings_b3access_reader_sub">BlindChallengerX\'s reader, spoken with Android text to speech: menus and screen text, character and stage select, fight distance tones and health, Dragon Universe places. L3 describes, R3 reads or cycles; a keyboard gets F2, F5, F6, F8, F12 and Page Up/Down. Takes effect the next time the game starts.</string>
+    <string name="settings_b3access_distance">Budokai 3 Access distance sound</string>
+    <string name="settings_b3access_distance_sub">How the reader tells you how far your opponent is in a fight. Steady tone is the clear Tekken-style tone, high when you\'re touching and low when they\'re far. Subtle hum is the same idea much lower and softer. Off silences only the distance; the ring edge knock, the Ultimate meter and the Dragon Universe guide keep playing. The PC mod cycles this with Shift+F6; here you can change it without a keyboard, and it takes effect when the game next comes to the foreground.</string>
+    <string name="settings_b3access_distance_steady">Steady tone</string>
+    <string name="settings_b3access_distance_subtle">Subtle hum</string>
+    <string name="settings_b3access_distance_off">Off</string>
+    <string name="settings_b3access_voice">Budokai 3 Access voice</string>
+    <string name="settings_b3access_voice_sub">Google TTS speaks reader lines itself, with no limits. SandFly says them in your own SandFly voice, rate and pitch instead, through SandFly\'s speech API for other apps. SandFly asks first: turn on Let other apps speak under Apps in SandFly, then allow Dragon Fury when its notification appears — choosing SandFly here sends one test line so that notification shows up. SandFly lets an app speak in short bursts and then about once a second, so in a fast burst a line can arrive a little late rather than being dropped. Takes effect the next time the game starts.</string>
+    <string name="settings_b3access_voice_google">Google TTS</string>
+    <string name="settings_b3access_voice_sandfly">SandFly</string>
     <string name="settings_game">Jogo</string>
     <string name="settings_game_language">Idioma do jogo</string>
     <string name="settings_game_language_sub">Textos e menus (o jogo não tem português).</string>
