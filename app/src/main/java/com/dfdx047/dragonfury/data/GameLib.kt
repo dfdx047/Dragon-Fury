@@ -47,6 +47,20 @@ object GameLib {
     @JvmStatic
     private external fun nativeXexImage(path: String, titleOut: IntArray, errorOut: Array<String?>): ByteArray?
 
+    @JvmStatic
+    private external fun nativeExtractXdbf(path: String): ByteArray?
+
+    /** Extrai o bloco XDBF (conquistas, textos e icones PNG) do executavel instalado do jogo. */
+    fun extractXdbf(context: Context, xex: File): ByteArray? {
+        if (!xex.isFile) return null
+        return try {
+            NativeLibs.loadMain(context)
+            nativeExtractXdbf(xex.absolutePath)
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
     /**
      * Le o executavel instalado do jogo, deriva a chave e desencripta o libgame dele para getFilesDir(). Executavel de
      * outra versao: ImportException UNSUPPORTED_VERSION com o title ID e o SHA-1 esperados.

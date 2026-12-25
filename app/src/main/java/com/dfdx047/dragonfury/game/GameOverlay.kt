@@ -23,6 +23,10 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.dfdx047.dragonfury.R
+import com.dfdx047.dragonfury.achievements.AchievementRepository
+import com.dfdx047.dragonfury.achievements.AchievementSoundPlayer
+import com.dfdx047.dragonfury.achievements.AchievementToastEvent
+import com.dfdx047.dragonfury.achievements.AchievementToastOverlay
 import com.dfdx047.dragonfury.controls.ControlAction
 import com.dfdx047.dragonfury.controls.ControlElement
 import com.dfdx047.dragonfury.controls.ControlLayoutStore
@@ -60,6 +64,9 @@ class GameOverlay(private val activity: Activity) : InputManager.InputDeviceList
     private var pauseButton: ImageView? = null
     private var layoutButton: ImageView? = null
     private var compose: ComposeView? = null
+    private var toastCompose: ComposeView? = null
+    private val activeToast = mutableStateOf<AchievementToastEvent?>(null)
+    private val pendingToasts = java.util.ArrayDeque<AchievementToastEvent>()
     private val owner = OverlayOwner()
     private val screen = mutableStateOf(InGameScreen.CLOSED)
     /** Aba e linha do menu do jogo (navegacao pelo comando). */
@@ -74,6 +81,37 @@ class GameOverlay(private val activity: Activity) : InputManager.InputDeviceList
 
     private val attachRunnable = Runnable { attachPad() }
     private var gpuStats: GpuStatsSampler? = null
+
+    private val hideToastRunnable = Runnable {
+        activeToast.value = null
+        main.postDelayed({ showNextToast() }, 350)
+    }
+
+    private val pollAchievementsRunnable = object : Runnable {
+        override fun run() {
+            var pulled = 0
+            while (pulled < 4) {
+                val raw = NativeGameState.pollAchievementToast() ?: break
+                val ev = AchievementToastEvent.fromJson(raw)
+                if (ev != null) {
+                    pendingToasts.addLast(ev)
+                    pulled++
+                }
+            }
+            if (activeToast.value == null && pendingToasts.isNotEmpty()) {
+                showNextToast()
+            }
+            main.postDelayed(this, 250)
+        }
+    }
+
+    private fun showNextToast() {
+        val next = pendingToasts.pollFirst() ?: return
+        activeToast.value = next
+        AchievementSoundPlayer.play(activity.applicationContext, next.tier)
+        main.removeCallbacks(hideToastRunnable)
+        main.postDelayed(hideToastRunnable, if (next.platinum) 5200L else 4200L)
+    }
 
     /**
      * Testes por adb: carrega botoes no comando virtual (o mesmo dos controles da tela), em qualquer aparelho e
@@ -267,6 +305,38 @@ class GameOverlay(private val activity: Activity) : InputManager.InputDeviceList
             ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT),
         )
         compose = c
+
+        // Overlay de toast de conquistas: sempre acima do jogo, 100% transparente a toques e foco (nunca trava controles).
+        val tc = ComposeView(activity).apply {
+            setViewTreeLifecycleOwner(owner)
+            setViewTreeSavedStateRegistryOwner(owner)
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindowOrReleasedFromPool)
+            isClickable = false
+            isFocusable = false
+            isFocusableInTouchMode = false
+            setContent {
+                DragonFuryTheme(themeMode = ThemeMode.DRAGON, darkMode = DarkMode.DARK) {
+                    AchievementToastOverlay(activeToast.value)
+                }
+            }
+        }
+        val toastHost = object : FrameLayout(activity) {
+            override fun dispatchTouchEvent(ev: MotionEvent?): Boolean = false
+            override fun onInterceptTouchEvent(ev: MotionEvent?): Boolean = false
+        }.apply {
+            setViewTreeLifecycleOwner(owner)
+            setViewTreeSavedStateRegistryOwner(owner)
+            isClickable = false
+            isFocusable = false
+            addView(tc, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+        activity.addContentView(
+            toastHost,
+            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT),
+        )
+        toastCompose = tc
+        Thread({ AchievementRepository.ensureIconsExtracted(activity.applicationContext) }, "DragonFuryAchIcons").start()
+        main.postDelayed(pollAchievementsRunnable, 1500)
 
         inputManager.registerInputDeviceListener(this, main)
         updateVisibility()
@@ -477,6 +547,8 @@ class GameOverlay(private val activity: Activity) : InputManager.InputDeviceList
         gpuStats?.stop()
         NativeGameState.forceResume()
         main.removeCallbacks(attachRunnable)
+        main.removeCallbacks(pollAchievementsRunnable)
+        main.removeCallbacks(hideToastRunnable)
         try {
             activity.unregisterReceiver(testPad)
         } catch (_: IllegalArgumentException) {
@@ -486,6 +558,7 @@ class GameOverlay(private val activity: Activity) : InputManager.InputDeviceList
         DragonFuryPad.detach()
         owner.destroy()
         view = null
+        toastCompose = null
     }
 
     /** Back do Android com um menu aberto: volta um nivel. Devolve true se tratou. */

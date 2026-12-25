@@ -17,6 +17,8 @@ import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.dfdx047.dragonfury.R
+import com.dfdx047.dragonfury.achievements.AchievementRepository
+import com.dfdx047.dragonfury.achievements.AchievementSummary
 import com.dfdx047.dragonfury.data.AppLanguage
 import com.dfdx047.dragonfury.data.AppLog
 import com.dfdx047.dragonfury.data.SystemCheck
@@ -295,6 +297,18 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     var install by mutableStateOf<GameInstall?>(null)
         private set
 
+    var achievements by mutableStateOf(AchievementSummary(emptyList(), gameInstalled = false))
+        private set
+
+    fun refreshAchievements() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val ctx = getApplication<Application>()
+            val lang = ctx.resources.configuration.locales[0].language
+            val loaded = AchievementRepository.load(ctx, lang)
+            withContext(Dispatchers.Main) { achievements = loaded }
+        }
+    }
+
     /** Ao voltar ao launcher: o menu rapido do jogo pode ter mudado o toml. */
     fun reloadAfterGame() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -304,6 +318,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
             runtimeTextureLog = TexturePacks.runtimeLog()
             checkGameExit()
         }
+        refreshAchievements()
     }
 
     /** Se o processo do jogo terminou com erro desde a ultima vez, diz porque. */
@@ -998,6 +1013,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         refreshInstall(false)
         refreshMods()
         refreshDrivers()
+        refreshAchievements()
     }
 
     companion object {

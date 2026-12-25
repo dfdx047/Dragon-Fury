@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Gamepad
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Tv
@@ -78,6 +79,11 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import com.dfdx047.dragonfury.R
+import com.dfdx047.dragonfury.achievements.AchievementEntry
+import com.dfdx047.dragonfury.achievements.AchievementIconBox
+import com.dfdx047.dragonfury.achievements.AchievementRepository
+import com.dfdx047.dragonfury.achievements.AchievementSummary
+import com.dfdx047.dragonfury.achievements.accentColor
 import com.dfdx047.dragonfury.controls.ControlsEditor
 import com.dfdx047.dragonfury.controls.LayoutKind
 import com.dfdx047.dragonfury.data.AppLog
@@ -175,6 +181,7 @@ private enum class MenuTab(val title: Int, val icon: ImageVector) {
     VIDEO(R.string.ingame_tab_video, Icons.Filled.Tv),
     AUDIO(R.string.ingame_tab_audio, Icons.Filled.VolumeUp),
     CONTROLS(R.string.ingame_tab_controls, Icons.Filled.Gamepad),
+    ACHIEVEMENTS(R.string.tab_achievements, Icons.Filled.EmojiEvents),
     DEBUG(R.string.ingame_tab_debug, Icons.Filled.BugReport),
 }
 
@@ -199,12 +206,22 @@ private fun GameMenuPanel(prefs: LauncherPrefs, actions: InGameActions, nav: Men
     var confirmExit by remember { mutableStateOf(false) }
     var selfTestRefused by remember { mutableStateOf(false) }
     var logStatus by remember { mutableStateOf<String?>(null) }
+    var achSummary by remember { mutableStateOf(AchievementSummary(emptyList(), gameInstalled = true)) }
     val scope = rememberCoroutineScope()
 
     val tabs = MenuTab.entries
     nav.tabCount = tabs.size
     val tab = tabs[nav.tab.intValue.coerceIn(0, tabs.size - 1)]
     val off = stringResource(R.string.off)
+
+    LaunchedEffect(tab) {
+        if (tab == MenuTab.ACHIEVEMENTS) {
+            val lang = context.resources.configuration.locales[0].language
+            achSummary = withContext(Dispatchers.IO) {
+                AchievementRepository.loadLive(context.applicationContext, NativeGameState.achievementsSnapshot(), lang)
+            }
+        }
+    }
 
     // ------------------------------------------------------------ linhas de cada aba
     val items: List<MItem> = when (tab) {
@@ -473,6 +490,7 @@ private fun GameMenuPanel(prefs: LauncherPrefs, actions: InGameActions, nav: Men
             })
             add(MItem.Action(stringResource(R.string.ingame_edit_touch)) { actions.openEditor() })
         }
+        MenuTab.ACHIEVEMENTS -> emptyList()
         MenuTab.DEBUG -> buildList {
             val saving = stringResource(R.string.ingame_saving)
             add(
@@ -625,8 +643,54 @@ private fun GameMenuPanel(prefs: LauncherPrefs, actions: InGameActions, nav: Men
                     .padding(horizontal = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                itemsIndexed(items) { i, item ->
-                    MenuRow(item, selected = pad && i == sel) { nav.row.intValue = i }
+                if (tab == MenuTab.ACHIEVEMENTS) {
+                    item {
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(cs.surfaceContainerHigh)
+                                .padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                stringResource(
+                                    R.string.ach_progress_line,
+                                    achSummary.unlockedCount,
+                                    achSummary.totalCount,
+                                    achSummary.percent,
+                                    achSummary.unlockedGamerscore,
+                                    achSummary.totalGamerscore,
+                                ),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = cs.primary,
+                            )
+                            androidx.compose.material3.LinearProgressIndicator(
+                                progress = { achSummary.progress },
+                                modifier = Modifier.fillMaxWidth().height(6.dp),
+                                color = DfColors.Gold,
+                            )
+                        }
+                    }
+                    if (achSummary.entries.isEmpty()) {
+                        item {
+                            Text(
+                                stringResource(R.string.ach_empty),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = cs.onSurfaceVariant,
+                                modifier = Modifier.padding(12.dp),
+                            )
+                        }
+                    } else {
+                        itemsIndexed(achSummary.entries) { _, ach ->
+                            InGameAchievementRow(ach)
+                        }
+                    }
+                } else {
+                    itemsIndexed(items) { i, item ->
+                        MenuRow(item, selected = pad && i == sel) { nav.row.intValue = i }
+                    }
                 }
                 item { Spacer(Modifier.height(10.dp)) }
             }
@@ -798,4 +862,52 @@ private fun SliderControl(item: MItem.Slider, onSelect: () -> Unit) {
 /** Numeros para cvars (ponto decimal, sem notacao cientifica). */
 private object TomlNum {
     fun d(x: Double): String = String.format(java.util.Locale.ROOT, "%.4f", x)
+}
+
+@Composable
+private fun InGameAchievementRow(ach: AchievementEntry) {
+    val cs = MaterialTheme.colorScheme
+    val accent = ach.tier.accentColor()
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(if (ach.unlocked) cs.surfaceContainerHigh else cs.surfaceContainer)
+            .border(1.dp, if (ach.unlocked) accent.copy(alpha = 0.65f) else cs.outline.copy(alpha = 0.25f), shape)
+            .padding(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        AchievementIconBox(iconFile = ach.iconFile, tier = ach.tier, unlocked = ach.unlocked, sizeDp = 40)
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    ach.label,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = if (ach.unlocked) FontWeight.Bold else FontWeight.Medium,
+                    color = if (ach.unlocked) cs.onSurface else cs.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    "${ach.gamerscore}G",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = if (ach.unlocked) accent else cs.onSurfaceVariant,
+                )
+            }
+            if (ach.description.isNotBlank()) {
+                Text(
+                    ach.description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = cs.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
 }

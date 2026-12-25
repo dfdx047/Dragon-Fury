@@ -589,4 +589,25 @@
     <string name="settings_sgsr_sharpness">SGSR sharpness</string>
     <string name="settings_ptbr_translation">Brazilian Portuguese translation (PT-BR)</string>
     <string name="settings_ptbr_translation_sub">Translates HUB, Gateway (PS2), extra modes, fighters, stages, tutorials and overlays to PT-BR (toggleable anytime).</string>
+    <string name="tab_achievements">Achievements</string>
+    <string name="more_achievements_desc">Xbox 360 achievements, Gamerscore and unlock progress.</string>
+    <string name="ach_title">Achievements</string>
+    <string name="ach_subtitle">Xbox 360 achievements extracted from your disc (Budokai HD Collection)</string>
+    <string name="ach_import_first">Import Budokai 3 or Budokai 1 first to load the achievement list.</string>
+    <string name="ach_progress_line">%1$d / %2$d unlocked (%3$d%%) · %4$d / %5$d G</string>
+    <string name="ach_tier_gold_count">Gold: %1$d</string>
+    <string name="ach_tier_silver_count">Silver: %1$d</string>
+    <string name="ach_tier_bronze_count">Bronze: %1$d</string>
+    <string name="ach_filter_all">All (%1$d)</string>
+    <string name="ach_filter_unlocked">Unlocked (%1$d)</string>
+    <string name="ach_filter_locked">Locked (%1$d)</string>
+    <string name="ach_none_unlocked">No achievements unlocked yet. Play to start unlocking!</string>
+    <string name="ach_all_unlocked">All achievements unlocked!</string>
+    <string name="ach_empty">No achievements found.</string>
+    <string name="ach_unlocked_at">Unlocked on %1$s</string>
+    <string name="ach_unlocked_badge">Unlocked</string>
+    <string name="ach_locked_badge">Locked</string>
+    <string name="ach_toast_header">ACHIEVEMENT UNLOCKED</string>
+    <string name="ach_toast_platinum_header">ALL ACHIEVEMENTS COMPLETE</string>
+    <string name="ach_platinum_title">Budokai HD Master</string>
 </resources>

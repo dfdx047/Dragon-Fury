@@ -18,4 +18,7 @@ struct XexImage {
 // Lê o XEX da memória. Só a chave retail (é o disco do jogador).
 XexImage ReadXexImage(const uint8_t* xex, size_t size);
 
+// Extrai o recurso XDBF (conquistas, strings e ícones PNG) de um XEX2 (yae3_xenon.xex / yae1_xenon.xex).
+std::vector<uint8_t> ExtractXexXdbf(const uint8_t* xex, size_t size, uint32_t* title_id_out = nullptr);
+
 }  // namespace dragonfury

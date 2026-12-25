@@ -208,4 +208,27 @@ object NativeGameState {
 
     @JvmStatic
     private external fun nativeSyncPause(overlayOpen: Boolean, pauseQuickMenu: Boolean): Boolean
+
+    /** Consome o proximo toast de conquista desbloqueada (JSON), ou null se nao houver. */
+    fun pollAchievementToast(): String? {
+        if (!available) return null
+        return try {
+            nativePollAchievementToast()
+        } catch (_: UnsatisfiedLinkError) {
+            null
+        }
+    }
+
+    /** Estado ao vivo de todas as conquistas do jogo (JSON array), ou null sem runtime. */
+    fun achievementsSnapshot(): String? {
+        if (!available) return null
+        return try {
+            nativeAchievementsSnapshot()
+        } catch (_: UnsatisfiedLinkError) {
+            null
+        }
+    }
+
+    @JvmStatic private external fun nativePollAchievementToast(): String?
+    @JvmStatic private external fun nativeAchievementsSnapshot(): String?
 }

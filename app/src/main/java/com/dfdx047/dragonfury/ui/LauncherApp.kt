@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Gamepad
 import androidx.compose.material.icons.filled.Home
@@ -72,6 +73,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.dfdx047.dragonfury.R
 import com.dfdx047.dragonfury.ui.screens.AboutScreen
+import com.dfdx047.dragonfury.ui.screens.AchievementsScreen
 import com.dfdx047.dragonfury.ui.screens.CheatsScreen
 import com.dfdx047.dragonfury.ui.screens.DebugScreen
 import com.dfdx047.dragonfury.ui.screens.ControlsScreen
@@ -97,6 +99,7 @@ enum class LauncherTab(@StringRes val title: Int, val icon: ImageVector, val mai
     CONTROLS(R.string.tab_controls, Icons.Filled.Gamepad, true),
     SETTINGS(R.string.tab_settings, Icons.Filled.Settings, true),
     MORE(R.string.tab_more, Icons.Filled.Apps, true),
+    ACHIEVEMENTS(R.string.tab_achievements, Icons.Filled.EmojiEvents, false, R.string.more_achievements_desc),
     DRIVERS(R.string.tab_drivers, Icons.Filled.Memory, false, R.string.more_drivers_desc),
     MODS(R.string.tab_mods, Icons.Filled.Extension, false, R.string.more_mods_desc),
     TEXTURES(R.string.tab_textures, Icons.Filled.Texture, false, R.string.more_textures_desc),
@@ -487,6 +490,7 @@ private fun TabContent(tab: LauncherTab, vm: LauncherViewModel, goTo: (LauncherT
             LauncherTab.HOME -> HomeScreen(vm, goTo)
             LauncherTab.PERFORMANCE -> PerformanceScreen(vm)
             LauncherTab.CONTROLS -> ControlsScreen(vm)
+            LauncherTab.ACHIEVEMENTS -> AchievementsScreen(vm)
             LauncherTab.MODS -> ModsScreen(vm)
             LauncherTab.TEXTURES -> TexturesScreen(vm)
             LauncherTab.CHEATS -> CheatsScreen(vm)

@@ -588,4 +588,25 @@
     <string name="settings_sgsr_sharpness">Nitidez de SGSR</string>
     <string name="settings_ptbr_translation">Traducción al Portugués (PT-BR)</string>
     <string name="settings_ptbr_translation_sub">Traduce el HUB, Gateway (PS2), modos extra, luchadores, escenarios, tutoriales y menús al Portugués de Brasil (activable en cualquier momento).</string>
+    <string name="tab_achievements">Logros</string>
+    <string name="more_achievements_desc">Logros de Xbox 360, Gamerscore y progreso de desbloqueo.</string>
+    <string name="ach_title">Logros</string>
+    <string name="ach_subtitle">Logros de Xbox 360 extraídos de tu disco (Budokai HD Collection)</string>
+    <string name="ach_import_first">Importa Budokai 3 o Budokai 1 primero para cargar la lista de logros.</string>
+    <string name="ach_progress_line">%1$d / %2$d desbloqueados (%3$d%%) · %4$d / %5$d G</string>
+    <string name="ach_tier_gold_count">Oro: %1$d</string>
+    <string name="ach_tier_silver_count">Plata: %1$d</string>
+    <string name="ach_tier_bronze_count">Bronce: %1$d</string>
+    <string name="ach_filter_all">Todos (%1$d)</string>
+    <string name="ach_filter_unlocked">Desbloqueados (%1$d)</string>
+    <string name="ach_filter_locked">Bloqueados (%1$d)</string>
+    <string name="ach_none_unlocked">Aún no hay logros desbloqueados. ¡Juega para empezar!</string>
+    <string name="ach_all_unlocked">¡Todos los logros desbloqueados!</string>
+    <string name="ach_empty">No se encontraron logros.</string>
+    <string name="ach_unlocked_at">Desbloqueado el %1$s</string>
+    <string name="ach_unlocked_badge">Desbloqueado</string>
+    <string name="ach_locked_badge">Bloqueado</string>
+    <string name="ach_toast_header">LOGRO DESBLOQUEADO</string>
+    <string name="ach_toast_platinum_header">100% DE LOGROS</string>
+    <string name="ach_platinum_title">Maestro de Budokai HD</string>
 </resources>
