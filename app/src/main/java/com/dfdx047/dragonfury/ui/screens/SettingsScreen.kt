@@ -71,6 +71,25 @@ fun SettingsScreen(vm: LauncherViewModel) {
                 label = { v -> "${(v * 100).roundToInt()}%" },
             ) { v -> vm.updateConfig { it.copy(masterVolume = v.toDouble()) } }
             SettingSwitch(stringResource(R.string.settings_mute), checked = c.mute) { on -> vm.updateConfig { it.copy(mute = on) } }
+            if (isB3) {
+                SettingSwitch(
+                    "Budokai 3 Access reader",
+                    "BlindChallengerX's reader, spoken with Android text to speech: menus and screen text, character and stage select, fight distance tones and health, Dragon Universe places. L3 describes, R3 reads or cycles; a keyboard gets F2, F5, F6, F8, F12 and Page Up/Down. Takes effect the next time the game starts.",
+                    checked = vm.budokaiAccess,
+                ) { on -> vm.setBudokaiAccess(on) }
+                SettingSegmented(
+                    title = "Budokai 3 Access distance sound",
+                    subtitle = "How the reader tells you how far your opponent is in a fight. Steady tone is the clear Tekken-style tone, high when you're touching and low when they're far. Subtle hum is the same idea much lower and softer. Off silences only the distance; the ring edge knock, the Ultimate meter and the Dragon Universe guide keep playing. The PC mod cycles this with Shift+F6; here you can change it without a keyboard, and it takes effect when the game next comes to the foreground.",
+                    options = listOf("steady" to "Steady tone", "subtle" to "Subtle hum", "off" to "Off"),
+                    selected = vm.budokaiDistanceSound,
+                ) { v -> vm.setBudokaiDistanceSound(v) }
+                SettingSegmented(
+                    title = "Budokai 3 Access voice",
+                    subtitle = "Google TTS speaks reader lines itself, with no limits. SandFly says them in your own SandFly voice, rate and pitch instead, through SandFly's speech API for other apps. SandFly asks first: turn on Let other apps speak under Apps in SandFly, then allow Dragon Fury when its notification appears — choosing SandFly here sends one test line so that notification shows up. SandFly lets an app speak in short bursts and then about once a second, so in a fast burst a line can arrive a little late rather than being dropped. Takes effect the next time the game starts.",
+                    options = listOf("google" to "Google TTS", "sandfly" to "SandFly"),
+                    selected = vm.budokaiSpeechVoice,
+                ) { v -> vm.setBudokaiSpeechVoice(v) }
+            }
         }
 
         // ------------------------------------------------------------------ jogo

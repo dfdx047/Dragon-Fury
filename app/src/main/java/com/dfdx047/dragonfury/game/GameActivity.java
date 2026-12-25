@@ -195,6 +195,7 @@ public class GameActivity extends SDLActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        BudokaiAccess.INSTANCE.resume();
         mActivityPaused = false;
         updateBackground();
         if (mRenut) {
@@ -207,6 +208,7 @@ public class GameActivity extends SDLActivity {
 
     @Override
     protected void onPause() {
+        BudokaiAccess.INSTANCE.stopSpeech();
         mActivityPaused = true;
         updateBackground();
         if (mRenut) {  // saiu normalmente: nao e crash, e a contagem de crashes seguidos volta a zero
@@ -295,6 +297,11 @@ public class GameActivity extends SDLActivity {
     /** Com o menu dos controles aberto, o Back do Android fecha o menu (nao vai para o jogo). */
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        // The reader's own keyboard commands (F2/F5/F6/F8/F11/F12, Page
+        // Up/Down) never reach the game.
+        if (mGame == com.dfdx047.dragonfury.data.Game.B3 && BudokaiAccess.INSTANCE.handleKey(event)) {
+            return true;
+        }
         if (mOverlay != null) {
             mOverlay.onPhysicalInput(event);
         }
@@ -590,6 +597,13 @@ public class GameActivity extends SDLActivity {
             throw err;
         }
         System.load(com.dfdx047.dragonfury.data.GameLib.INSTANCE.file(this, mGame).getAbsolutePath());
+        // Budokai 3 Access reader: only for Budokai 3, and only when its
+        // switch is on. The native side waits for the game's first frame on
+        // its own thread.
+        if (mGame == com.dfdx047.dragonfury.data.Game.B3
+                && new com.dfdx047.dragonfury.data.LauncherPrefs(this).getBudokaiAccess()) {
+            BudokaiAccess.INSTANCE.start(this);
+        }
     }
 
     @Override

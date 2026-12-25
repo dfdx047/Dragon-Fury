@@ -277,6 +277,25 @@ add_library(game_b3 SHARED ${DBZ3_SOURCES} ${GENERATED_SOURCES})
 set(DBZ3_GENERATED_SOURCES ${GENERATED_SOURCES})
 
 # Hooks especificos do port Android (desempenho). Ver android_hooks.cpp.
+# Budokai 3 Access reader (BlindChallengerX, MIT). The seven
+# logic files in b3access/core are the reader's own, unchanged apart from
+# gptr() in access.h; b3access/shim is the small Win32 surface they use, and
+# platform_android.c + b3access_glue.cpp are the Android side. C, not C++,
+# and only for these files: the shim must never leak into the rest of the game.
+set(B3ACCESS_C
+    "${CMAKE_CURRENT_LIST_DIR}/b3access/core/menus.c"
+    "${CMAKE_CURRENT_LIST_DIR}/b3access/core/fight.c"
+    "${CMAKE_CURRENT_LIST_DIR}/b3access/core/du.c"
+    "${CMAKE_CURRENT_LIST_DIR}/b3access/core/text.c"
+    "${CMAKE_CURRENT_LIST_DIR}/b3access/core/tasks.c"
+    "${CMAKE_CURRENT_LIST_DIR}/b3access/core/buttons.c"
+    "${CMAKE_CURRENT_LIST_DIR}/b3access/core/game.c"
+    "${CMAKE_CURRENT_LIST_DIR}/b3access/platform_android.c")
+set_source_files_properties(${B3ACCESS_C} PROPERTIES
+    COMPILE_OPTIONS "-I${CMAKE_CURRENT_LIST_DIR}/b3access/shim;-I${CMAKE_CURRENT_LIST_DIR}/b3access/core;-Wno-unused-function")
+target_sources(game_b3 PRIVATE ${B3ACCESS_C}
+    "${CMAKE_CURRENT_LIST_DIR}/b3access/b3access_glue.cpp")
+
 target_sources(game_b3 PRIVATE
     "${CMAKE_CURRENT_LIST_DIR}/android_hooks.cpp"
     # Estado do combate para os controles por toque (JNI, ver NativeGameState.kt).

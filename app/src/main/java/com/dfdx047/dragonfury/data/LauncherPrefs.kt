@@ -152,6 +152,11 @@ class LauncherPrefs(context: Context) {
         get() = prefs.getLong(KEY_LAST_GAME_EXIT, 0L)
         set(v) = prefs.edit().putLong(KEY_LAST_GAME_EXIT, v).apply()
 
+    /** Budokai 3 Access reader (spoken menus, fights and Dragon Universe). Off by default; opt-in in Settings. */
+    var budokaiAccess: Boolean
+        get() = prefs.getBoolean(KEY_BUDOKAI_ACCESS, false)
+        set(v) = prefs.edit().putBoolean(KEY_BUDOKAI_ACCESS, v).apply()
+
     var checkUpdatesOnStart: Boolean
         get() = prefs.getBoolean(KEY_CHECK_UPDATES, true)
         set(v) = prefs.edit().putBoolean(KEY_CHECK_UPDATES, v).apply()
@@ -201,6 +206,7 @@ class LauncherPrefs(context: Context) {
         const val KEY_BILINEAR_MIGRATED = "bilinear_default_061"
         const val KEY_LAST_GAME_EXIT = "last_game_exit_seen"
         const val KEY_CHECK_UPDATES = "check_updates"
+        const val KEY_BUDOKAI_ACCESS = "budokai_access"
         const val KEY_SKIPPED_UPDATE = "skipped_update"
         const val KEY_NOTIFIED_UPDATE = "notified_update_version"
         const val KEY_CACHED_UPDATE = "cached_update_json"
