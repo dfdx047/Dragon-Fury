@@ -115,11 +115,33 @@ android {
         }
     }
 
+    signingConfigs {
+        create("release") {
+            val ksProps = Properties()
+            val ksFile = rootProject.file("keystore.properties")
+            if (ksFile.isFile) {
+                ksFile.inputStream().use { ksProps.load(it) }
+                val path = ksProps.getProperty("storeFile")
+                if (!path.isNullOrBlank()) {
+                    storeFile = rootProject.file(path)
+                    storePassword = ksProps.getProperty("storePassword")
+                    keyAlias = ksProps.getProperty("keyAlias")
+                    keyPassword = ksProps.getProperty("keyPassword")
+                }
+            }
+        }
+    }
+
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
-            // Assinado com a chave de debug por enquanto, para instalar direto.
-            signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+            val rel = signingConfigs.getByName("release")
+            signingConfig = if (rel.storeFile?.isFile == true) rel else signingConfigs.getByName("debug")
         }
     }
 
@@ -155,6 +177,7 @@ dependencies {
     implementation("androidx.documentfile:documentfile:1.1.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.2")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.2")
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

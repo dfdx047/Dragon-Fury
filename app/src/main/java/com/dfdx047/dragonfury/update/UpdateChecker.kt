@@ -26,6 +26,40 @@ data class UpdateInfo(
         "es" -> changelogEs.ifBlank { changelogEn }
         else -> changelogEn.ifBlank { changelogPt }
     }
+
+    fun toJson(): String = JSONObject()
+        .put("version", version)
+        .put("title", title)
+        .put("changelogPt", changelogPt)
+        .put("changelogEn", changelogEn)
+        .put("changelogEs", changelogEs)
+        .put("pageUrl", pageUrl)
+        .put("apkUrl", apkUrl ?: JSONObject.NULL)
+        .put("apkSize", apkSize)
+        .toString()
+
+    companion object {
+        fun fromJson(raw: String?): UpdateInfo? {
+            if (raw.isNullOrBlank()) return null
+            return try {
+                val j = JSONObject(raw)
+                val v = j.optString("version")
+                if (v.isBlank()) return null
+                UpdateInfo(
+                    version = v,
+                    title = j.optString("title", v),
+                    changelogPt = j.optString("changelogPt", ""),
+                    changelogEn = j.optString("changelogEn", ""),
+                    changelogEs = j.optString("changelogEs", ""),
+                    pageUrl = j.optString("pageUrl", ""),
+                    apkUrl = if (j.isNull("apkUrl")) null else j.optString("apkUrl").takeIf { it.isNotBlank() },
+                    apkSize = j.optLong("apkSize", 0L),
+                )
+            } catch (_: Exception) {
+                null
+            }
+        }
+    }
 }
 
 /**

@@ -15,6 +15,11 @@ import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -115,9 +120,33 @@ fun DebugScreen(vm: LauncherViewModel) {
             }
         }
 
-        // ------------------------------------------------------------ Turnip (A/B, apenas Adreno)
+        // ------------------------------------------------------------ Turnip (A/B e workarounds avancados, apenas Adreno)
         if (vm.isAdreno) {
             SectionCard(stringResource(R.string.turnip_compat_title), Icons.Filled.Build, subtitle = stringResource(R.string.turnip_compat_sub)) {
+                val active = vm.activeDriver
+                if (active != null && !c.useRenut && com.dfdx047.dragonfury.data.TurnipCompat.isTurnip(active) && com.dfdx047.dragonfury.data.TurnipCompat.isAdreno6xx()) {
+                    var allowed by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(com.dfdx047.dragonfury.data.TurnipCompat.a6xxAllowed(context)) }
+                    SettingSwitch(stringResource(R.string.turnip_a6xx_allow), stringResource(R.string.turnip_a6xx_notice), checked = allowed) {
+                        allowed = it
+                        com.dfdx047.dragonfury.data.TurnipCompat.setA6xxAllowed(context, it)
+                    }
+                }
+                if (active != null && com.dfdx047.dragonfury.data.TurnipCompat.isTurnip(active)) {
+                    var level by androidx.compose.runtime.remember(active) { androidx.compose.runtime.mutableIntStateOf(com.dfdx047.dragonfury.data.TurnipCompat.level(context, active)) }
+                    if (level > 0) {
+                        androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            com.dfdx047.dragonfury.ui.components.TitleWithHint(
+                                stringResource(R.string.turnip_auto_short, level),
+                                stringResource(R.string.turnip_auto_text, active, level),
+                                Modifier.weight(1f),
+                            )
+                            androidx.compose.material3.TextButton(onClick = {
+                                com.dfdx047.dragonfury.data.TurnipCompat.reset(context, active)
+                                level = 0
+                            }) { Text(stringResource(R.string.turnip_auto_reset)) }
+                        }
+                    }
+                }
                 listOf(
                     1 to R.string.turnip_compat_single_buffer,
                     8 to R.string.turnip_compat_bc,

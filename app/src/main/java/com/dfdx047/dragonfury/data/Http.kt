@@ -20,9 +20,17 @@ object Http {
         }
 
     fun getText(url: String): String {
-        val c = open(url)
+        var c = open(url)
         try {
-            val code = c.responseCode
+            // Segue redirects explicitos (301/302/303/307/308), inclusive repos renomeados no GitHub.
+            var code = c.responseCode
+            var hops = 0
+            while (code in 300..399 && hops++ < 5) {
+                val loc = c.getHeaderField("Location") ?: break
+                c.disconnect()
+                c = open(loc)
+                code = c.responseCode
+            }
             if (code !in 200..299) throw IOException("HTTP $code")
             return c.inputStream.bufferedReader().use { it.readText() }
         } finally {
@@ -36,7 +44,6 @@ object Http {
         val part = File(target.parentFile, target.name + ".part")
         var c = open(url).apply { setRequestProperty("Accept", "application/octet-stream") }
         try {
-            // GitHub redireciona os assets para outro dominio (HttpURLConnection nao segue https->https entre hosts sempre).
             var code = c.responseCode
             var hops = 0
             while (code in 300..399 && hops++ < 5) {

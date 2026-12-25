@@ -10,13 +10,20 @@ import org.json.JSONObject
 import java.io.File
 import java.util.zip.ZipInputStream
 
+/** Familia de driver Vulkan suportada no Android. */
+enum class DriverFamily { TURNIP, PANVK, RADV }
+
 /**
- * Drivers Vulkan alternativos (Turnip/Mesa) no formato do AdrenoTools: um .zip
- * com meta.json e a .so. O GameActivity carrega a .so que estiver em
- * <appDir>/driver/ (via libadrenotools); sem nada la usa o driver do sistema.
- * Nenhum e ativado por omissao: o usuario escolhe.
+ * Drivers Vulkan alternativos (Mesa Turnip para Adreno, PanVK para Mali, RADV para Xclipse)
+ * no formato AdrenoTools (.zip com meta.json e .so). O GameActivity carrega a .so ativa em
+ * <appDir>/driver/; sem nada la usa o driver do sistema.
  */
-data class DriverSource(val owner: String, val repo: String, val label: String) {
+data class DriverSource(
+    val owner: String,
+    val repo: String,
+    val label: String,
+    val family: DriverFamily,
+) {
     val apiUrl get() = "https://api.github.com/repos/$owner/$repo/releases?per_page=20"
     val pageUrl get() = "https://github.com/$owner/$repo/releases"
 }
@@ -42,25 +49,49 @@ class DriverException(val reason: Reason, detail: String = "") : Exception(detai
 
 object DriverRepository {
     val SOURCES = listOf(
-        DriverSource("MrPurple666", "purple-turnip", "Mr. Purple — Purple Turnip"),
-        DriverSource("StevenMXZ", "freedreno_turnip-CI", "StevenMXZ — Turnip CI"),
-        DriverSource("K11MCH1", "AdrenoToolsDrivers", "K11MCH1 — AdrenoTools Drivers"),
+        // Turnip (Qualcomm Adreno)
+        DriverSource("MrPurple666", "purple-turnip", "Mr. Purple — Purple Turnip", DriverFamily.TURNIP),
+        DriverSource("StevenMXZ", "Adreno-Tools-Drivers", "StevenMXZ — AdrenoTools Turnip", DriverFamily.TURNIP),
+        DriverSource("K11MCH1", "AdrenoToolsDrivers", "K11MCH1 — AdrenoTools Drivers", DriverFamily.TURNIP),
+        DriverSource("whitebelyash", "freedreno_turnip-CI", "whitebelyash — Turnip CI", DriverFamily.TURNIP),
+        // PanVK (ARM Mali)
+        DriverSource("JimVulkan", "mali-panvk", "JimVulkan — Mali PanVK", DriverFamily.PANVK),
+        DriverSource("FristOneRR", "FristOneRR-Panvk-Driver", "FristOneRR — PanVK Driver", DriverFamily.PANVK),
+        DriverSource("zenithblue-oss", "panvk-kbase-android", "zenithblue — PanVK Kbase", DriverFamily.PANVK),
+        // RADV (Samsung Xclipse)
+        DriverSource("JimVulkan", "radv-xclipse", "JimVulkan — RADV Xclipse", DriverFamily.RADV),
     )
+
+    fun sourcesFor(family: DriverFamily): List<DriverSource> = SOURCES.filter { it.family == family }
+
+    fun detectedFamily(): DriverFamily = when (gpuProfile().vendor) {
+        GpuVendor.MALI -> DriverFamily.PANVK
+        GpuVendor.XCLIPSE -> DriverFamily.RADV
+        else -> DriverFamily.TURNIP
+    }
+
+    fun defaultSource(): DriverSource =
+        sourcesFor(detectedFamily()).firstOrNull() ?: SOURCES.first()
 
     /** Perfil completo da GPU (Mali, Adreno, Xclipse + tier). */
     fun gpuProfile(forceRefresh: Boolean = false): GpuProfile = GpuDetector.detect(forceRefresh)
 
-    /** Adreno (Qualcomm)? Os drivers Turnip so servem para Adreno. */
     fun isAdreno(): Boolean = gpuProfile().vendor == GpuVendor.ADRENO
-
-    /** GPU Mali / Immortalis (Arm)? */
     fun isMali(): Boolean = gpuProfile().vendor == GpuVendor.MALI
-
-    /** GPU Samsung Xclipse (AMD RDNA mobile)? */
     fun isXclipse(): Boolean = gpuProfile().vendor == GpuVendor.XCLIPSE
 
     fun socName(): String =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) "${Build.SOC_MANUFACTURER} ${Build.SOC_MODEL}" else Build.HARDWARE
+
+    private fun isAndroidDriverAsset(name: String): Boolean {
+        val low = name.lowercase()
+        if (!low.endsWith(".zip") && !low.endsWith(".so")) return false
+        // Ignora pacotes de desktop Linux (glibc/wayland/x86_64) incompativeis com Android Bionic.
+        if ("glibc" in low || "wayland" in low || "x86_64" in low || "amd64" in low || "win32" in low || "win64" in low) {
+            return false
+        }
+        return true
+    }
 
     fun fetchReleases(source: DriverSource): List<DriverRelease> {
         val json = try {
@@ -73,7 +104,7 @@ object DriverRepository {
             val r = json.getJSONObject(i)
             val assets = r.optJSONArray("assets") ?: JSONArray()
             val list = (0 until assets.length()).map { assets.getJSONObject(it) }
-                .filter { a -> a.optString("name").let { it.endsWith(".zip", true) || it.endsWith(".so") } }
+                .filter { a -> isAndroidDriverAsset(a.optString("name")) }
                 .map { DriverAsset(it.optString("name"), it.optString("browser_download_url"), it.optLong("size")) }
             if (list.isEmpty()) continue
             out += DriverRelease(
@@ -130,7 +161,6 @@ object DriverRepository {
                     while (true) {
                         val e = zip.nextEntry ?: break
                         if (e.isDirectory) continue
-                        // So ficheiros soltos (meta.json, .so): achata as pastas e evita zip-slip.
                         val name = e.name.substringAfterLast('/')
                         if (name.isEmpty() || name.startsWith(".")) continue
                         File(dest, name).outputStream().use { zip.copyTo(it) }
@@ -180,7 +210,6 @@ object DriverRepository {
     fun installed(): List<InstalledDriver> =
         AppPaths.driversDir.listFiles()?.filter { it.isDirectory }?.mapNotNull(::readInstalled)?.sortedBy { it.name }.orEmpty()
 
-    /** Pasta do driver ativo (ficheiro .source no driver/ guarda a origem). */
     fun activeDir(): String? {
         val so = AppPaths.activeDriverDir.listFiles()?.firstOrNull { it.name.endsWith(".so") } ?: return null
         val src = File(AppPaths.activeDriverDir, ".source")
@@ -191,9 +220,6 @@ object DriverRepository {
         val dir = AppPaths.activeDriverDir
         dir.deleteRecursively()
         dir.mkdirs()
-        // Todos os .so do pacote: os drivers da Qualcomm empacotados para o AdrenoTools trazem
-        // bibliotecas auxiliares (ex. libllvm-*.so, libgsl.so) que tem de estar na mesma pasta
-        // da principal, senao o dlopen falha e o jogo volta ao driver do sistema.
         driver.dir.listFiles()?.filter { it.isFile && it.name.endsWith(".so") }?.forEach {
             it.copyTo(File(dir, it.name), overwrite = true)
         }
@@ -207,24 +233,18 @@ object DriverRepository {
 
     private val statusFile get() = File(AppPaths.logsDir, "vulkan_driver_status.txt")
 
-    /**
-     * Estado do driver alternativo no ultimo arranque do jogo: o runtime testa-o (instancia
-     * Vulkan + GPUs) e, se nao servir para esta GPU, usa o do sistema e escreve aqui o motivo.
-     */
     fun lastStatus(): DriverStatus? {
         val lines = statusFile.takeIf { it.isFile }?.readLines() ?: return null
         if (lines.size < 2) return null
         return DriverStatus(lines[0].trim() == "ok", lines[1].trim(), lines.getOrNull(2)?.trim().orEmpty())
     }
 
-    /** Nome da biblioteca principal do driver ativo (ficheiro .library), ou o primeiro .so. */
     fun activeLibraryName(): String? {
         val lib = File(AppPaths.activeDriverDir, ".library")
         if (lib.isFile) return lib.readText().trim()
         return AppPaths.activeDriverDir.listFiles()?.firstOrNull { it.name.endsWith(".so") }?.name
     }
 
-    /** Volta ao driver do sistema. */
     fun deactivate() {
         AppPaths.activeDriverDir.deleteRecursively()
         statusFile.delete()

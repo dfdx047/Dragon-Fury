@@ -2,6 +2,7 @@ package com.dfdx047.dragonfury
 
 import android.app.Application
 import com.dfdx047.dragonfury.data.AppPaths
+import com.dfdx047.dragonfury.update.UpdateNotifier
 
 class DragonFuryApp : Application() {
     override fun onCreate() {
@@ -13,16 +14,21 @@ class DragonFuryApp : Application() {
             BuildConfig.VERSION_NAME,
             getProcessName() ?: "?",
         )
+        // Agenda checagem periodica de atualizacoes apenas no processo do launcher.
+        if (getProcessName()?.endsWith(":game") != true) {
+            UpdateNotifier.ensureChannel(this)
+            UpdateNotifier.schedulePeriodic(this)
+        }
     }
 
     companion object {
         /** Repositorio do port (pagina "Sobre" e verificacao de atualizacoes). */
         const val GITHUB_OWNER = "dfdx047"
-        const val GITHUB_REPO = "DBZ3-Android"
+        const val GITHUB_REPO = "Dragon-Fury"
         const val GITHUB_URL = "https://github.com/$GITHUB_OWNER/$GITHUB_REPO"
         const val DEVELOPER = "dfdx047"
         const val ORIGINAL_PROJECT_URL = "https://github.com/novapowers0/DBZ-Budokai-3-HD-Collection"
-        const val ORIGINAL_VERSION = "1.4.5.1"
+        const val ORIGINAL_VERSION = "1.5.7.2"
 
         /** Redes do desenvolvedor (aba Inicio). */
         const val YOUTUBE_URL = "https://www.youtube.com/@DFDX47"

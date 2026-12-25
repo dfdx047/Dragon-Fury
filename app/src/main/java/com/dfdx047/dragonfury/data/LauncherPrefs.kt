@@ -161,6 +161,21 @@ class LauncherPrefs(context: Context) {
         get() = prefs.getString(KEY_SKIPPED_UPDATE, null)
         set(v) = prefs.edit().putString(KEY_SKIPPED_UPDATE, v).apply()
 
+    /** Ultima versao para a qual a notificacao Android ja foi enviada. */
+    var notifiedUpdateVersion: String?
+        get() = prefs.getString(KEY_NOTIFIED_UPDATE, null)
+        set(v) = prefs.edit().putString(KEY_NOTIFIED_UPDATE, v).apply()
+
+    /** Cache da ultima atualizacao detectada (para abrir o dialogo direto ao tocar na notificacao). */
+    var cachedUpdateJson: String?
+        get() = prefs.getString(KEY_CACHED_UPDATE, null)
+        set(v) = prefs.edit().putString(KEY_CACHED_UPDATE, v).apply()
+
+    /** Ja pediu permissao de notificacao (Android 13+) uma vez. */
+    var notifPermissionAsked: Boolean
+        get() = prefs.getBoolean(KEY_NOTIF_ASKED, false)
+        set(v) = prefs.edit().putBoolean(KEY_NOTIF_ASKED, v).apply()
+
     companion object {
         const val PREFS_NAME = "dragonfury"
         const val KEY_GAME = "game"
@@ -187,5 +202,8 @@ class LauncherPrefs(context: Context) {
         const val KEY_LAST_GAME_EXIT = "last_game_exit_seen"
         const val KEY_CHECK_UPDATES = "check_updates"
         const val KEY_SKIPPED_UPDATE = "skipped_update"
+        const val KEY_NOTIFIED_UPDATE = "notified_update_version"
+        const val KEY_CACHED_UPDATE = "cached_update_json"
+        const val KEY_NOTIF_ASKED = "notif_permission_asked"
     }
 }

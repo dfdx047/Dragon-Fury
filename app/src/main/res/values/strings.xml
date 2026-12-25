@@ -610,4 +610,12 @@
     <string name="ach_toast_header">ACHIEVEMENT UNLOCKED</string>
     <string name="ach_toast_platinum_header">ALL ACHIEVEMENTS COMPLETE</string>
     <string name="ach_platinum_title">Budokai HD Master</string>
+    <string name="drivers_mali_hint">ARM Mali GPU: PanVK (Mesa) drivers can be tested on supported devices, or keep the system driver.</string>
+    <string name="drivers_family_mismatch">Selected driver family differs from the detected GPU. Only install if you know it is compatible.</string>
+    <string name="msg_driver_installed_active">Driver installed and activated: %1$s</string>
+    <string name="update_current_to_new">v%1$s → v%2$s</string>
+    <string name="update_notif_channel_name">App updates</string>
+    <string name="update_notif_channel_desc">Notifies when a new Dragon Fury release is available on GitHub.</string>
+    <string name="update_notif_title">Dragon Fury v%1$s available</string>
+    <string name="update_notif_body">Update ready (v%1$s → v%2$s). Tap to see the changelog and download.</string>
 </resources>

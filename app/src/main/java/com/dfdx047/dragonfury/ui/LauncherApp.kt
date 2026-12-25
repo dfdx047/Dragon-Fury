@@ -519,8 +519,9 @@ private fun UpdateDialog(vm: LauncherViewModel) {
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                val sizeStr = if (info.apkSize > 0L) " · " + com.dfdx047.dragonfury.ui.components.formatBytes(info.apkSize) else ""
                 Text(
-                    stringResource(R.string.update_current, com.dfdx047.dragonfury.BuildConfig.VERSION_NAME),
+                    stringResource(R.string.update_current_to_new, com.dfdx047.dragonfury.BuildConfig.VERSION_NAME, info.version) + sizeStr,
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Text(stringResource(R.string.update_changelog), style = MaterialTheme.typography.titleSmall)

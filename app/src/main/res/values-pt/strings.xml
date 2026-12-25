@@ -609,4 +609,12 @@
     <string name="ach_toast_header">CONQUISTA DESBLOQUEADA</string>
     <string name="ach_toast_platinum_header">100% DAS CONQUISTAS</string>
     <string name="ach_platinum_title">Mestre de Budokai HD</string>
+    <string name="drivers_mali_hint">GPU ARM Mali: drivers PanVK (Mesa) podem ser testados em aparelhos compatíveis, ou mantenha o driver do sistema.</string>
+    <string name="drivers_family_mismatch">A família escolhida é diferente da GPU detectada. Instale apenas se souber que é compatível.</string>
+    <string name="msg_driver_installed_active">Driver instalado e ativado: %1$s</string>
+    <string name="update_current_to_new">v%1$s → v%2$s</string>
+    <string name="update_notif_channel_name">Atualizações do app</string>
+    <string name="update_notif_channel_desc">Avisa quando houver uma nova versão do Dragon Fury no GitHub.</string>
+    <string name="update_notif_title">Dragon Fury v%1$s disponível</string>
+    <string name="update_notif_body">Nova versão pronta (v%1$s → v%2$s). Toque para ver as novidades e baixar.</string>
 </resources>

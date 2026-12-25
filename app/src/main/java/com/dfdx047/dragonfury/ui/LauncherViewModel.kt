@@ -772,7 +772,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     /** Resultado do teste do driver alternativo no ultimo arranque (null = sem informacao). */
     var activeDriverStatus by mutableStateOf<com.dfdx047.dragonfury.drivers.DriverStatus?>(null)
         private set
-    var driverSource by mutableStateOf(DriverRepository.SOURCES.first())
+    var driverSource by mutableStateOf(DriverRepository.defaultSource())
         private set
     var driverReleases by mutableStateOf<List<DriverRelease>>(emptyList())
         private set
@@ -822,8 +822,10 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
                 val d = DriverRepository.download(asset) { done, total ->
                     busy = Busy(R.string.busy_downloading_driver, asset.name, if (total > 0) done.toFloat() / total else null)
                 }
+                // Auto-ativa imediatamente apos baixar e instalar.
+                DriverRepository.activate(d)
                 AppLog.i(R.string.log_driver_installed, d.name)
-                say(R.string.msg_driver_installed, d.name)
+                say(R.string.msg_driver_installed_active, d.name)
             } catch (e: DriverException) {
                 AppLog.e(R.string.log_driver_failed, e, e.reason.name, e.message ?: "-")
                 fail(R.string.err_title_driver, driverError(e), e.message ?: "-", detail = "${e.reason} · ${asset.name}")
@@ -845,8 +847,10 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
             AppLog.i(R.string.log_driver_import, name)
             try {
                 val d = DriverRepository.importUri(ctx, uri, name)
+                // Auto-ativa imediatamente apos importar.
+                DriverRepository.activate(d)
                 AppLog.i(R.string.log_driver_installed, d.name)
-                say(R.string.msg_driver_installed, d.name)
+                say(R.string.msg_driver_installed_active, d.name)
             } catch (e: DriverException) {
                 AppLog.e(R.string.log_driver_failed, e, e.reason.name, e.message ?: "-")
                 fail(R.string.err_title_driver, driverError(e), e.message ?: "-", detail = "${e.reason} · $name")
@@ -931,13 +935,28 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
                 AppLog.i(R.string.log_update_result, info?.version ?: "-")
                 updateInfo = info
                 updateState = if (info == null) UpdateState.UP_TO_DATE else UpdateState.AVAILABLE
-                if (info != null && (manual || prefs.skippedUpdate != info.version)) showUpdateDialog = true
+                if (info != null) {
+                    com.dfdx047.dragonfury.update.UpdateNotifier.notifyIfNeeded(getApplication(), info)
+                    if (manual || prefs.skippedUpdate != info.version) showUpdateDialog = true
+                }
                 if (info == null && manual) say(R.string.msg_up_to_date)
             } catch (e: Exception) {
                 updateState = UpdateState.FAILED
                 AppLog.e(R.string.log_update_failed, e, e.message ?: "-")
                 if (manual) fail(R.string.err_title_update, R.string.err_update_check, cause = e)
             }
+        }
+    }
+
+    /** Abre o dialogo de atualizacao direto ao tocar na notificacao Android. */
+    fun openUpdateFromNotification() {
+        val cached = UpdateInfo.fromJson(prefs.cachedUpdateJson)
+        if (cached != null && UpdateChecker.isNewer(cached.version, UpdateChecker.currentVersion())) {
+            updateInfo = cached
+            updateState = UpdateState.AVAILABLE
+            showUpdateDialog = true
+        } else {
+            checkUpdates(manual = true)
         }
     }
 
