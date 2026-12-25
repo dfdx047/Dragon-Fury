@@ -3,6 +3,31 @@
 All notable changes to Dragon Fury. Release notes in three languages are in
 [`docs/releases/`](docs/releases/). Detailed engineering log (Portuguese): [`docs/ESTADO.md`](docs/ESTADO.md).
 
+## 0.9.0 — 2026-12-25
+
+**Trilingual release notes:** [`docs/releases/v0.9.0.md`](docs/releases/v0.9.0.md) (PT-BR / EN / ES).
+Signed Universal APK (**ARMv8.2 + ARMv8.0**) supporting **Android 10–17 (API 29–37)**, `versionCode 39`.
+
+### PT-BR — Resumo
+- **Upstream v1.5.7.2 (100% offline)** portado para Android com Dragon HUB completo (*Tag Team*, *Combate Rápido*, *Torre*, *Sobrevivência*, *Kumite*, *Modo Herói*, *Dragon Tactics*, *Dragon Rogue*, *Dragon Budokai Survivors* e **Portal / Gateway PS2**).
+- **Gateway PS2 100% funcional no Android** (*Budokai 1 — Lenda do Mr. Satan*, *Budokai 2 — Dragon World 3D & Nave de Babidi* e *Infinite World — Missão do Dragão* a 60 FPS): formato swapchain Android `R8G8B8A8_UNORM` (`renut/0230`), blend aditivo por hardware (`renut/0228`), samplers `WRAP` (`renut/0229`) e `VtxOffset` >65.535 vértices (`0084`).
+- **ZeroFG v1.3.0** (`ReallyZero` e `Zero`): **120,0 FPS cravados** em 1080p no AYN Odin 3 (Adreno 830) e **90,8–107,6 FPS** em 720p no POCO X6 Pro (Mali-G615).
+- **Qualcomm SGSR 1.0 (Fast/HQ)** + **900p / 1080p** + **FP16 em pixel shaders** + **5 perfis rápidos de GPU** (Mínimo / Leve / Equilibrado / Alto / Ultra) + `kMinTextureDescriptorCount = 1024` (Mali de entrada).
+- **Tradução PT-BR completa** com fonte Android Roboto acentuada (`game/0007`) e interruptor dedicado em Ajustes.
+- **Conquistas Xbox 360 completas**: extração automática de metadados e 43 ícones reais do XDBF, aba no Launcher e no Menu In-Game (`0 / 1000 G`), filtros, toast não-bloqueante e sons de troféu.
+- **Drivers para todas as GPUs** (Turnip / PanVK / RADV, 8 repositórios ativos, filtro Android, redirects HTTP 301/302 e ativação automática) + **Auto-Updater em segundo plano (WorkManager 12h)** + R8/ProGuard + assinatura Release.
+- **UI polida**: `SettingDropdown` responsivo (sem quebra de título em portrait) e contraste de status corrigido no Tema Claro.
+
+### EN — Summary
+- **Upstream v1.5.7.2 offline base** ported to Android with full Dragon HUB and **PS2 Gateway** (*Budokai 1*, *Budokai 2 Dragon World 3D*, *Infinite World* at 60 FPS) via Android `R8G8B8A8_UNORM` swapchain fix, hardware additive blending, `WRAP` samplers, and `VtxOffset` (>65,535 vertices).
+- **ZeroFG v1.3.0** frame generation (`ReallyZero` / `Zero` — locked **120.0 FPS** at 1080p on AYN Odin 3; **90.8–107.6 FPS** at 720p on POCO X6 Pro Mali-G615), **Qualcomm SGSR 1.0 (Fast/HQ)**, **900p/1080p**, **FP16 pixel shaders**, **5 quick GPU presets**, and `kMinTextureDescriptorCount = 1024`.
+- **Full PT-BR translation** with accented Android Roboto font and dedicated toggle in Settings.
+- **Complete Xbox 360 Achievements** (automatic XDBF metadata & 43 real icons, Launcher & In-Game tabs, Gamerscore, filters, non-blocking toast, trophy audio), **Turnip / PanVK / RADV Drivers tab** (8 live repos, HTTP redirect fix, auto-activate), **12h WorkManager Auto-Updater**, R8/ProGuard, Release signing, and Android 10–17 W^X compliance.
+
+### ES — Resumen
+- **Base upstream v1.5.7.2 offline** portada a Android con Dragon HUB completo y **Pasarela PS2** (*Budokai 1*, *Budokai 2 Dragon World 3D* e *Infinite World* a 60 FPS) con corrección de swapchain Android `R8G8B8A8_UNORM`, blend aditivo, samplers `WRAP` y `VtxOffset` (>65.535 vértices).
+- **ZeroFG v1.3.0** (**120,0 FPS** a 1080p en AYN Odin 3; **90,8–107,6 FPS** a 720p en POCO X6 Pro Mali-G615), **Qualcomm SGSR 1.0 (Fast/HQ)**, **900p/1080p**, **FP16**, **5 perfiles de GPU**, traducción **PT-BR** completa, **Logros Xbox 360** (XDBF + 43 iconos + toast + audio), **Drivers Turnip/PanVK/RADV**, **Auto-Updater 12h** y soporte Android 10–17 (ARMv8.2 + ARMv8.0).
+
 ## 0.8.0 — 2026-11-28
 
 Installs over 0.7.x without uninstalling: same package and signature, higher version code (38). Saves,

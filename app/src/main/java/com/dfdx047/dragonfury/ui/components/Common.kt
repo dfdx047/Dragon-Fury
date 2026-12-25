@@ -247,26 +247,56 @@ fun <T> SettingSegmented(title: String, options: List<Pair<T, String>>, selected
     }
 }
 
-/** Escolha numa lista maior (menu). */
+/** Escolha numa lista maior (menu). Empilha quando o rotulo da opcao e longo para nunca quebrar o titulo. */
 @Composable
 fun <T> SettingDropdown(title: String, options: List<Pair<T, String>>, selected: T, subtitle: String? = null, onSelect: (T) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        TitleWithHint(title, subtitle, Modifier.weight(1f).padding(end = 12.dp))
-        Box {
-            OutlinedButton(onClick = { open = true }) {
-                Text(options.firstOrNull { it.first == selected }?.second ?: "-", maxLines = 1)
-                Icon(Icons.Filled.ArrowDropDown, null)
-            }
-            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                options.forEach { (value, label) ->
-                    DropdownMenuItem(
-                        text = { Text(label, fontWeight = if (value == selected) FontWeight.Bold else FontWeight.Normal) },
-                        onClick = {
-                            open = false
-                            onSelect(value)
-                        },
+    val selectedLabel = options.firstOrNull { it.first == selected }?.second ?: "-"
+    val stack = selectedLabel.length > 14 || options.any { it.second.length > 18 }
+    if (stack) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (title.isNotEmpty()) TitleWithHint(title, subtitle)
+            Box(Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        selectedLabel,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
                     )
+                    Icon(Icons.Filled.ArrowDropDown, null)
+                }
+                DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                    options.forEach { (value, label) ->
+                        DropdownMenuItem(
+                            text = { Text(label, fontWeight = if (value == selected) FontWeight.Bold else FontWeight.Normal) },
+                            onClick = {
+                                open = false
+                                onSelect(value)
+                            },
+                        )
+                    }
+                }
+            }
+        }
+    } else {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            TitleWithHint(title, subtitle, Modifier.weight(1f).padding(end = 12.dp))
+            Box {
+                OutlinedButton(onClick = { open = true }) {
+                    Text(selectedLabel, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Icon(Icons.Filled.ArrowDropDown, null)
+                }
+                DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                    options.forEach { (value, label) ->
+                        DropdownMenuItem(
+                            text = { Text(label, fontWeight = if (value == selected) FontWeight.Bold else FontWeight.Normal) },
+                            onClick = {
+                                open = false
+                                onSelect(value)
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -295,7 +325,7 @@ fun Pill(text: String, color: Color, modifier: Modifier = Modifier) {
 
 /** Linha de aviso/erro com uma bolinha de cor. */
 @Composable
-fun StatusLine(text: String, level: Level) {
+fun StatusLine(text: String, level: Level, textColor: Color = Color.Unspecified) {
     Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
         Box(
             Modifier
@@ -304,7 +334,7 @@ fun StatusLine(text: String, level: Level) {
                 .background(level.color(), RoundedCornerShape(50)),
         )
         Spacer(Modifier.width(8.dp))
-        Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+        Text(text, style = MaterialTheme.typography.bodySmall, color = textColor, modifier = Modifier.weight(1f))
     }
 }
 

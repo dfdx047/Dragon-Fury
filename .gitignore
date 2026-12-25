@@ -33,4 +33,7 @@ captures/
 
 # Saidas locais (builds de ferramentas, shaders do Renut, backups dos aparelhos, medicoes)
 /out/
+/dumps/
+/APK/
+/reports/
 __pycache__/

@@ -243,7 +243,7 @@ private fun GameCard(
             color = if (selected) DfColors.Gold else Color.White,
         )
         val (text, level) = installStatus(install)
-        StatusLine(text, level)
+        StatusLine(text, level, textColor = Color.White.copy(alpha = 0.88f))
         Text(
             stringResource(if (selected) R.string.game_selected else R.string.game_select),
             style = MaterialTheme.typography.labelMedium,

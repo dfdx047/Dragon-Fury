@@ -101,6 +101,7 @@ android {
             java.srcDir("../external/rexglue-sdk-0.10/thirdparty/sdl3/android-project/app/src/main/java")
             // libgame_b3/b1.zdat + .json: o codigo de cada jogo encriptado (tools/pack-libgame.py, chamado pelo CMake).
             assets.srcDir("build/dragonfury-assets")
+            assets.srcDir(layout.buildDirectory.dir("dragonfury-res-assets"))
         }
     }
 
@@ -243,7 +244,7 @@ val legacyNativeBuild = tasks.register("legacyNativeBuild") {
 // Recursos auxiliares do Budokai 3 v1.5.7+ (res/datos, res/heroe e ingame_ui).
 val stageDbz3Res = tasks.register<Sync>("stageDbz3Res") {
     val srcRes = rootProject.file("external/dbz3/res")
-    into(layout.buildDirectory.dir("dragonfury-assets/dbz3_res"))
+    into(layout.buildDirectory.dir("dragonfury-res-assets/dbz3_res"))
     from(File(srcRes, "datos")) { into("res/datos") }
     from(File(srcRes, "heroe")) { into("res/heroe") }
     from(File(srcRes, "ingame_ui")) { into("ingame_ui") }
@@ -251,6 +252,9 @@ val stageDbz3Res = tasks.register<Sync>("stageDbz3Res") {
 
 // Os assets juntam-se depois do CMake (que escreve os libgame_*.zdat).
 tasks.configureEach {
+    if (name.contains("lint", ignoreCase = true)) {
+        dependsOn(stageDbz3Res)
+    }
     val m = Regex("merge(\\w+)Assets").matchEntire(name)
     if (m != null) {
         dependsOn(stageDbz3Res)
