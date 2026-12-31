@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 DFD (dfdx047)
+// Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 // Dragon Fury - Budokai 1 (yae1_xenon.xex do disco da HD Collection).
 //
 // O Budokai 1 HD e o mesmo motor do Budokai 3 HD (as mesmas 180 importacoes do kernel, o mesmo Direct3D do XDK

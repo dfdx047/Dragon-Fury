@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 # Shaders do Renut (renderizador nativo do mgr-nx-deko), gerados no PC a partir dos executaveis do jogador:
 #
 #   yae3_xenon.xex / yae1_xenon.xex (tools/renut/extract_budokai_shaders.py: 108 contentores Xenos diferentes cada, no

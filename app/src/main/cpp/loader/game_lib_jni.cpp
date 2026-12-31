@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 DFD (dfdx047)
+// Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 // libmain.so: a imagem PE do executável do jogador (yae1_xenon.xex ou yae3_xenon.xex) para o GameLib.kt (a chave do libgame.so é o SHA-256 dela).
 // Sem dependências do jogo nem do runtime: o launcher carrega-a só para isto.
 

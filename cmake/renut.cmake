@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 # Renut: o renderizador nativo de Direct3D do mgr-nx-deko (reNut + plume, Vulkan), escolhido no arranque com
 # swordman_renderer = renut. Vem do Dragon Burst (cmake/renut.cmake de la, que vem do Zandatsu): os patches dele
 # (patches/renut/0001-0026 do Zandatsu, 0100-0119 do Burst Limit) e por cima o 0200 dos Budokai HD (layout do device do

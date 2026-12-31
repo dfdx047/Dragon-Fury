@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 # Traz para o SDK (external/rexglue-sdk-0.10) os ficheiros do overlay do projeto
 # original (external/dbz3/patches/rexglue-sdk/) que mudaram depois de o SDK ter
 # sido preparado e que os patches Android NAO tocam. Assim nao se perde nenhum

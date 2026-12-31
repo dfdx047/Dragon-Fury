@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 """Contentores de shaders Xenos do Budokai 3 HD / Budokai 1 HD, para o XenosRecomp (Renut).
 
     python3 -I tools/renut/extract_budokai_shaders.py <b3|b1> <yaeN_xenon.xex> <pasta us do disco | -> <pasta de saida>

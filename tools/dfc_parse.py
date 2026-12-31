@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 """Le uma captura de frames (logs/capture/*.dfc, patch 0027) e imprime o mapa de passes:
 draws agrupados por render target, resolves, texturas lidas e shaders usados.
 

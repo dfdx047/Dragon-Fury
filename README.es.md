@@ -48,6 +48,14 @@ Port nativo para Android de **Dragon Ball Z: Budokai 3 HD** y **Dragon Ball Z: B
 - **Android 10–17 (API 29–37)**, ARM64 (APK universal ARMv8.2 + ARMv8.0), Vulkan 1.1+, ~3 GB libres y tu copia legal **USA (NTSC-U)** de *Dragon Ball Z: Budokai HD Collection*.
 - Descarga el APK en [Releases](https://github.com/dfdx047/Dragon-Fury/releases/latest), importa tu `.iso` o carpeta extraída, añade opcionalmente tus ISOs de PS2 en **Ajustes → Pasarela**, elige un perfil de rendimiento y pulsa **JUGAR**.
 
+## Cómo dar crédito
+
+Si haces fork, redistribuyes o reutilizas código escrito por **DFD (dfdx047)** en Dragon Fury, conserva [LICENSE](LICENSE), [NOTICE](NOTICE), los encabezados de copyright/SPDX en los archivos de autoría de **DFD (dfdx047)** y la atribución en la pantalla **Acerca de** (término adicional de la **Sección 7(b)** de la GPLv3 solo para la parte de DFD (dfdx047) — consulta [NOTICE](NOTICE)), acreditando a **DFD (dfdx047)** ([https://github.com/dfdx047/Dragon-Fury](https://github.com/dfdx047/Dragon-Fury)) junto con los proyectos upstream.
+
+## Licencia
+
+Distribuido bajo **GNU General Public License v3.0 o posterior (GPL-3.0-or-later)** ([LICENSE](LICENSE)), con término adicional de la Sección 7(b) en [NOTICE](NOTICE) solo para la parte de DFD (dfdx047).
+
 ## Aviso legal y Créditos
 
 No se incluyen archivos ni ISOs de juegos. Proyecto de fans sin fines comerciales; *Dragon Ball* pertenece a Bird Studio/Shueisha, Toei Animation y Bandai Namco.

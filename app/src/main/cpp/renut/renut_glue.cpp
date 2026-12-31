@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 DFD (dfdx047)
+// Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 // Renut (renderizador nativo de Direct3D do mgr-nx-deko) no Dragon Fury, a partir da cola do Dragon Burst (que vem da
 // do Zandatsu): a escolha no arranque e os hooks que o Renut partilha com a cola (Swap e DrawIndexedVertices), nos
 // enderecos de cada Budokai (budokai_hook_map.h, docs/renut/HOOKMAP_BUDOKAI.md). Compilado so com DF_RENUT

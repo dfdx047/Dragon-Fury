@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 # Aplica as alteracoes Android do Renut (patches/renut/NNNN-*.patch, por ordem) ao external/mgr-nx-deko (clone do upstream),
 # fixo no commit do upstream.
 #

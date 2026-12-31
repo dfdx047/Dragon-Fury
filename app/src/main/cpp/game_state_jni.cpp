@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 DFD (dfdx047)
+// Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 // DBZ3-Android / Dragon Fury - estado do combate para os controles por toque.
 //
 // O botao "carregar ki" precisa de saber o que e "para tras" para o P1. O jogo

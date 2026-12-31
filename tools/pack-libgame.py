@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 """libgame_<jogo>.so -> assets/<nome>.zdat (encriptado) + <nome>.json. Chamado pelo CMake depois de ligar cada jogo
 (Dragon Fury: libgame_b3 com a chave do yae3_xenon.xex, libgame_b1 com a do yae1_xenon.xex).
 

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 DFD (dfdx047)
+// Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 // Renut nas apps do Dragon Fury (Budokai 3: patches/game; Budokai 1: b1/dbz1_app.cpp): o que o MgrApp do Zandatsu faz nas fases da app,
 // em funcoes que as apps chamam. So com DF_RENUT (cmake/renut.cmake); swordman_renderer = renut escolhe-o.
 #pragma once

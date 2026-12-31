@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 # Gera um patch novo do Renut (patches/renut/NNNN-*.patch) a partir das alteracoes feitas a mao no submodulo
 # external/mgr-nx-deko: o diff de cada ficheiro dado contra o estado "commit do submodulo + todos os outros patches".
 # Se o patch de saida ja existe, e refeito (os outros patches continuam a base) e o cabecalho dele e mantido.

@@ -1,0 +1,39 @@
+Dragon Fury
+Copyright (c) 2026 DFD (dfdx047)
+Repository: https://github.com/dfdx047/Dragon-Fury
+
+Licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later;
+see LICENSE).
+
+================================================================================
+Additional Terms under GPLv3 Section 7(b) (DFD (dfdx047) contributions only)
+================================================================================
+
+Pursuant to Section 7(b) of the GNU General Public License version 3, the
+following additional requirement applies ONLY to the code and contributions
+authored by DFD (dfdx047) in this repository:
+
+  Redistributions and modified versions must preserve reasonable legal notices
+  and author attributions for DFD (dfdx047) — including copyright/SPDX headers
+  in the source files authored by DFD (dfdx047) and the author/project
+  attribution displayed in the application's "About" ("Sobre") screen.
+
+This Section 7(b) requirement applies strictly to DFD (dfdx047)'s own original
+contributions and does NOT add restrictions to, nor alter the licenses of, any
+third-party components.
+
+================================================================================
+Third-Party Components and Credits
+================================================================================
+
+- DBZ-Budokai-3-HD-Collection (novapowers0) — MIT (upstream PC recompilation base)
+- ReXGlue SDK (Tom Clay) & Xenia — BSD-3-Clause
+- AMD FidelityFX FSR 1 / CAS (`third_party/fidelityfx`) — MIT
+- ZeroFG (`third_party/zerofg`) — Apache-2.0 OR GPL-2.0-or-later (used under GPL-2.0-or-later)
+- mgr-nx-deko / reNut / plume — GPL-3.0 / MIT
+- libadrenotools (bylaws) — BSD-2-Clause
+- SDL3 — Zlib
+- Mesa / Turnip drivers — MIT
+- AndroidX / Jetpack Compose — Apache-2.0
+
+No copyrighted game files from Dragon Ball Z: Budokai HD Collection are included.

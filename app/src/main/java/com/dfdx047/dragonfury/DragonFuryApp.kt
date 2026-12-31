@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 DFD (dfdx047)
+// Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 package com.dfdx047.dragonfury
 
 import android.app.Application
@@ -26,7 +30,7 @@ class DragonFuryApp : Application() {
         const val GITHUB_OWNER = "dfdx047"
         const val GITHUB_REPO = "Dragon-Fury"
         const val GITHUB_URL = "https://github.com/$GITHUB_OWNER/$GITHUB_REPO"
-        const val DEVELOPER = "dfdx047"
+        const val DEVELOPER = "DFD (dfdx047)"
         const val ORIGINAL_PROJECT_URL = "https://github.com/novapowers0/DBZ-Budokai-3-HD-Collection"
         const val ORIGINAL_VERSION = "1.5.7.2"
 
