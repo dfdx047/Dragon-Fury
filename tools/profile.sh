@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 # Mede onde o jogo gasta CPU, com o simpleperf do Android.
 #
 # Uso (com o jogo aberto no aparelho, a meio de uma luta):

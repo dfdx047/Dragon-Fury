@@ -97,6 +97,14 @@ Measured in live 3D combat (*Dueling 1P vs COM*, World Tournament arena) with th
 - **Android 10–17 (API 29–37)**, 64-bit ARM (`arm64-v8a`, universal ARMv8.2 + ARMv8.0 APK), Vulkan 1.1+, ~3 GB free storage, and your own legal **USA (NTSC-U)** copy of *Dragon Ball Z: Budokai HD Collection*.
 - Download the latest APK from [Releases](https://github.com/dfdx047/Dragon-Fury/releases/latest), import your `.iso` or extracted folder, optionally add your PS2 ISOs in **Settings → Gateway**, pick a Performance preset, and tap **PLAY**.
 
+## How to Credit
+
+If you fork, redistribute, or reuse code authored by **DFD (dfdx047)** from Dragon Fury, keep [LICENSE](LICENSE), [NOTICE](NOTICE), the copyright/SPDX headers in files authored by **DFD (dfdx047)**, and the attribution in the **About** screen (GPLv3 **Section 7(b)** additional term for DFD (dfdx047)'s contributions only — see [NOTICE](NOTICE)), crediting **DFD (dfdx047)** ([https://github.com/dfdx047/Dragon-Fury](https://github.com/dfdx047/Dragon-Fury)) alongside all upstream projects.
+
+## License
+
+Licensed under **GNU General Public License v3.0 or later (GPL-3.0-or-later)** ([LICENSE](LICENSE)), with Section 7(b) additional term in [NOTICE](NOTICE) for DFD (dfdx047)'s contributions only.
+
 ## Legal & Credits
 
 No game data or ISOs are included. Dump your own legal discs. Non-commercial fan project; *Dragon Ball* belongs to Bird Studio/Shueisha, Toei Animation, and Bandai Namco.

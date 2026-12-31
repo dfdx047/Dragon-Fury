@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 """Mapa de hooks do Renut nos Budokai HD (B3 e B1): gera budokai_hook_map.h (patch renut/0200).
 
 Para cada endereco: os 64 bytes da imagem original e o FNV-32 deles (como o mgr_hook_map.h do mgr-nx-deko), para o

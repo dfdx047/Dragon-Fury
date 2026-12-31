@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 """Texturas lidas de volta numa captura (registos TEXTURE, patch 0068).
 
 Para cada textura carregada no 1.o frame da captura ha duas leituras da GPU:

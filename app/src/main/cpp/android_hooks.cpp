@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 DFD (dfdx047)
+// Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 // DBZ3-Android - hooks de desempenho especificos do Android (build US/NA)
 //
 // sub_82235918 e a espera do Direct3D do Xbox 360 por espaco no ring buffer da

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 """Mapa das funcoes da biblioteca D3D do XDK no executavel recompilado.
 
 Le o codigo gerado pelo codegen do ReXGlue (external/dbz3/generated/*.cpp), que

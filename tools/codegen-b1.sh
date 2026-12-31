@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 # Codigo recompilado do Budokai 1 (external/dbz1/generated), a partir do yae1_xenon.xex do disco da HD Collection.
 #
 # O executavel do jogador (nunca no git) vai para external/dbz1/yae1_xenon.xex; o manifesto e a config (funcoes que a

@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 """Gera hooks de rastreio das funcoes D3D candidatas (confirmacao em tempo real).
 
 Entrada: perf/d3d/d3d_map.json (tools/d3d_map.py). Saida: um .cpp com um

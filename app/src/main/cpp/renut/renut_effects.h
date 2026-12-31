@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 DFD (dfdx047)
+// Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 // Dragon Fury: efeitos dos Budokai no Renut (dbz3_fx_fxaa, dbz3_fx_dof, dbz3_fx_bloom).
 // Os hooks legados do MGR (patches/renut/0016: ShadowsOff/BloomOff/NoteResolve/IsShadow*/IsBloomShader)
 // ficam como no-ops inline de custo zero para manter compatibilidade com o patch 0016 sem cvars nem hashes mortos.

@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 DFD (dfdx047)
+// Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 // Dragon Fury: widescreen nas telas mais largas que 16:9, com o Renut (como o Dragon Burst, renut 0118), nos dois jogos.
 //
 // O jogo continua a desenhar o seu quadro de 1280x720, mas com uma vista mais larga (Hor+): a funcao de frustum

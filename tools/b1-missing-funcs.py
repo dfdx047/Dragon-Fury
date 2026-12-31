@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 DFD (dfdx047)
+# Additional terms under GPLv3 Section 7(b) apply to DFD (dfdx047) contributions; see NOTICE.
+
 """Ponteiros para codigo que o codegen do Budokai 1 nao separou em funcoes.
 
 Le a imagem PE (out/host/xex-image <xex> <img>) e o codigo gerado (DEFINE_REX_FUNC), procura nas seccoes de dados

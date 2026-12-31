@@ -134,6 +134,14 @@ bash tools/codegen.sh /caminho/para/yae3_xenon.xex
 ./gradlew assembleRelease
 ```
 
+## Como dar crédito
+
+Se você fizer fork, redistribuir ou reutilizar código escrito por **DFD (dfdx047)** no Dragon Fury, mantenha [LICENSE](LICENSE), [NOTICE](NOTICE), os cabeçalhos de copyright/SPDX nos arquivos de autoria de **DFD (dfdx047)** e a atribuição na tela **Sobre** do app (termo adicional da **Seção 7(b)** da GPLv3 apenas para a parte de DFD (dfdx047) — veja [NOTICE](NOTICE)), creditando **DFD (dfdx047)** ([https://github.com/dfdx047/Dragon-Fury](https://github.com/dfdx047/Dragon-Fury)) junto aos projetos upstream.
+
+## Licença
+
+Distribuído sob a **GNU General Public License v3.0 ou posterior (GPL-3.0-or-later)** ([LICENSE](LICENSE)), com termo adicional da Seção 7(b) em [NOTICE](NOTICE) apenas para a parte de DFD (dfdx047).
+
 ## Aviso legal & Créditos
 
 Nenhum arquivo de jogo ou ISO é distribuído com este projeto. Use sempre suas próprias cópias legais. Projeto de fã, sem fins comerciais. *Dragon Ball* pertence a Bird Studio/Shueisha, Toei Animation e Bandai Namco.
